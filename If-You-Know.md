@@ -139,7 +139,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## EMNLP
 
-- EMNLP 2026 valid Main/Findings submission counts. Official author-roster counts of 2,710 Main and 2,487 Findings papers are recorded as of October 2. Author-reported 17,669 submissions and 15.4%/14.3% rates still need review-pool clarification.
+- EMNLP 2026 valid Main/Findings submission count. The chairs report 2,704 Main and 2,478 Findings acceptances. Their denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals. The number withdrawn before substantive review remains unknown.
 - EMNLP 2003 valid submission count (28 research papers recorded; an official report gives 121 submissions without resolving rejection-before-review filtering)
 - EMNLP 2001 main-track submission and accepted counts
 - EMNLP 2000 submission count (27 published research papers recorded; presentation programs list 26)
@@ -463,6 +463,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## POPL
 
+- POPL 2027 reviewed Research Papers submission count (108 accepted papers recorded).
 - POPL 1995
 - POPL 1985
 - POPL 1984
@@ -529,7 +530,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## SIGGRAPH Asia
 
-- SIGGRAPH Asia 2026 valid Technical Papers submission and final accepted counts. Official sources report 1,303 versus 1,315 submissions at different dates, and the official PDF lists 322 conditionally accepted papers. Final counts and the submission discrepancy remain unresolved.
+- SIGGRAPH Asia 2026 valid Technical Papers submission count. Of 1,315 full submissions, 1,313 entered the paper sort. How many entered substantive review? The chair confirms 322 final acceptances.
 
 
 ## SIGIR
@@ -580,7 +581,8 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## SODA
 
-- SODA 2026 submission count
+- SODA 2027 reviewed submission count (287 accepted papers recorded).
+- SODA 2026 reviewed submission count. The chairs report 809 total submissions and 243 acceptances.
 - SODA 2008 main-track counts and withdrawal treatment (a researcher reports 455 submitted, 135 accepted, and 5 withdrawn; the review-pool scope and final accepted count still need confirmation)
 - SODA 2001 Long/Short submission counts (95 Long and 32 Short accepted papers recorded; the preface totals 313 submissions versus 299 in a researcher table)
 - SODA 1999

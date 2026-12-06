@@ -14,6 +14,18 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "41st",
+          "location": "Montreal, Canada",
+          "location_status": "announced",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 5545,
+            "num_sub": 42024
+          },
+          "note": "The denominator is the reported number of complete Main Technical Track submissions. The reports do not specify whether desk rejections are included."
+        },
+        {
           "year": 2026,
           "ordinal": "40th",
           "location": "Singapore, Singapore",
@@ -5417,6 +5429,18 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "20th",
+          "location": "Hong Kong, China",
+          "location_status": "announced",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 277,
+            "num_sub": 1756
+          },
+          "note": "Of 1,796 submissions, 1,756 entered review. The 277 acceptances count Main Conference papers only."
+        },
+        {
           "year": 2026,
           "ordinal": "19th",
           "location": "Boise, USA",
@@ -10211,12 +10235,12 @@
           "year": 2026,
           "location": "Budapest, Hungary",
           "main_track": {
-            "num_acc": 2710
+            "num_acc": 2704
           },
           "second_track": {
-            "num_acc": 2487
+            "num_acc": 2478
           },
-          "note": "Counts from the official author roster as of October 2; includes virtual papers and Findings papers marked Not Presenting. Submission counts remain unverified."
+          "note": "Final Main and Findings counts come from the program chairs. Their denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals at different review stages."
         },
         {
           "year": 2025,
@@ -21316,6 +21340,15 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "54th",
+          "location": "Mexico City, Mexico",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 108
+          }
+        },
+        {
           "year": 2026,
           "ordinal": "53rd",
           "location": "Rennes, France",
@@ -24309,11 +24342,20 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "38th",
+          "location": "Philadelphia, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 287
+          }
+        },
+        {
           "year": 2026,
           "ordinal": "37th",
           "location": "Vancouver, Canada",
           "main_track": {
-            "num_acc": 154
+            "num_acc": 243
           }
         },
         {
@@ -27691,7 +27733,11 @@
         {
           "year": 2026,
           "ordinal": "19th",
-          "location": "Kuala Lumpur, Malaysia"
+          "location": "Kuala Lumpur, Malaysia",
+          "main_track": {
+            "num_acc": 322
+          },
+          "note": "Technical Papers includes 94 journal papers and 228 conference papers accepted for publication."
         },
         {
           "year": 2025,

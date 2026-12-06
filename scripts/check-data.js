@@ -119,6 +119,10 @@ for (const conference of formalConferences) {
       addError(`${eventLabel}: location should include city and country separated by a comma when present.`);
     }
 
+    if (hasOwn(event, 'location_status') && (!hasLocation || event.location_status !== 'announced')) {
+      addError(`${eventLabel}: location_status must be "announced" and accompany a location.`);
+    }
+
     const mainTrack = validateTrack(event.main_track, eventLabel, 'main_track');
     const secondTrack = validateTrack(event.second_track, eventLabel, 'second_track');
     const hasOrdinal = typeof event.ordinal === 'string' && event.ordinal.trim() !== '';

@@ -177,6 +177,8 @@ Once both `num_acc` and `num_sub` are known, the record automatically becomes co
 
 ### Canonical locations
 
+For an edition recorded before it takes place, add `"location_status": "announced"` alongside its verified `location`. The generated pages then describe the announced venue.
+
 Every location used in `data/conf.json` must match a canonical display name in `data/locations.json`. Reuse an existing name whenever possible. For a new city, verify the venue on the official conference website, add one canonical `City, Country` display name to `canonical_locations`, and then use that exact value in `conf.json`. Common non-canonical forms belong in `aliases`; the location check reports the required replacement.
 
 Run the location check directly with:

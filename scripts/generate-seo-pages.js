@@ -103,6 +103,12 @@ function formatRate(event) {
   return rate === null ? 'N/A' : `${(rate * 100).toFixed(1)}%`;
 }
 
+function locationPhrase(event) {
+  return event.location_status === 'announced'
+    ? `lists ${event.location} as its venue`
+    : `was held in ${event.location}`;
+}
+
 function eventSummary(conference, event) {
   const series = conference.series;
   const accepted = event.main_track?.num_acc;
@@ -115,7 +121,7 @@ function eventSummary(conference, event) {
     if (isKnownCount(accepted)) facts.push(`has ${formatNumber(accepted)} accepted papers recorded`);
     if (isKnownCount(submitted)) facts.push(`received ${formatNumber(submitted)} submissions`);
   }
-  if (event.location) facts.push(`was held in ${event.location}`);
+  if (event.location) facts.push(locationPhrase(event));
 
   if (facts.length === 0) {
     return `${series} ${event.year} has a partial record in CS Conf Stats.`;
@@ -552,7 +558,7 @@ function renderYearPage(conference, event, events) {
 <section class="mb-8">
   <h1 class="text-3xl md:text-5xl text-uestc mb-4">${escapeHTML(series)} ${event.year} ${hasCompleteTrack ? 'Acceptance Rate' : 'Conference Statistics'}</h1>
   <p>${escapeHTML(description)}</p>
-${event.location ? `  <p>${escapeHTML(fullTitle)} ${event.year}${event.ordinal ? ` (${escapeHTML(event.ordinal)})` : ''} was held in ${escapeHTML(event.location)}.</p>` : ''}
+${event.location ? `  <p>${escapeHTML(fullTitle)} ${event.year}${event.ordinal ? ` (${escapeHTML(event.ordinal)})` : ''} ${escapeHTML(locationPhrase(event))}.</p>` : ''}
   <p>${escapeHTML(comparisonSentence(conference, event, olderEvent))}</p>
   ${renderChartLink(series)}
 </section>

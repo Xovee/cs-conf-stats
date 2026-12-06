@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-09-17.
+Last reviewed: 2026-12-06.
 
 ## Purpose
 
@@ -10,9 +10,25 @@ This is the operational research ledger for partial records, source links, unres
 
 Keep this file specific to current evidence and work status. It must not override the policy.
 
+## 2027 Records
+
+Reviewed on December 6, 2026.
+
+- **AAAI, complete.** The maintainer approved 5,545 accepted papers out of 42,024 complete Main Technical Track submissions (13.19%). Both universities report the same pair. Their reports do not specify desk-rejection treatment. The conference confirms the November 30 final decision date, 41st edition and Montréal venue. [AAAI](https://aaai.org/conference/aaai/aaai-27/), [Wuhan University of Science and Technology](https://www.wust.edu.cn/info/1571/482052.htm), [Chang'an University](https://wljtxy.chd.edu.cn/info/1022/2632.htm).
+- **WSDM, complete.** Shiga University distinguishes 1,796 submissions received from 1,756 sent for review and reports 277 Main Conference acceptances (15.77%). A separate group at UNIST reports the same 277/1,756 pair. Findings and Short papers are outside the recorded track. The conference confirms the 20th edition and Hong Kong venue. [WSDM](https://www.wsdm-conference.org/2027/), [Full Paper call](https://www.wsdm-conference.org/2027/cffp.html), [Shiga University](https://dsaic.shiga-u.ac.jp/information/7255/), [UNIST group](https://sites.google.com/view/dm-unist/home).
+- **SODA, partial.** The SIAM Accepted Papers list contains 287 distinct titles, matching the total reported by Japan's National Institute of Informatics. The 38th edition is in Philadelphia. The reviewed-submission count remains open. [SIAM list](https://www.siam.org/conferences-events/siam-conferences/soda27/program/accepted-papers/), [SIAM event](https://www.siam.org/conferences-events/siam-conferences/soda27/), [submission site](https://soda27.hotcrp.com/), [NII](https://www.nii.ac.jp/en/news/2026/1117.html).
+- **POPL, partial.** The Research Papers track's Accepted Papers table contains 108 distinct event IDs and 108 distinct titles. The count excludes keynotes, co-located events and guest presentations in the program. ACM identifies the 54th edition in Mexico City. The reviewed-submission count remains open. [Research Papers list](https://popl27.sigplan.org/track/POPL-2027-popl-research-papers#event-overview), [POPL](https://popl27.sigplan.org/), [ACM event listing](https://supportletters.acm.org/).
+- **KDD, awaiting the second cycle.** The November 14 Research Track notification covers the first cycle. Both cycles feed the 2027 edition, and a resubmit decision can carry a paper into the second cycle. Annual counts remain open. [Research Track call](https://kdd2027.kdd.org/research-track-call-for-papers/), [KDD FAQ](https://kdd2027.kdd.org/frequently-asked-questions/).
+
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
+
+### Targeted follow-up: 2026-12-06
+
+- **SODA.** SIAM's accepted-paper list contains 243 distinct titles. The proceedings preface independently confirms 243 acceptances and explains that four pairs shared talk slots. The September 1 count used six excerpts with gaps: 155 headings included one email-alert footer, leaving 154 visible paper titles and missing 89. The recount covered the entire list. The preface reports 809 submissions in total and does not identify the substantive-review pool. [SIAM list](https://www.siam.org/conferences-events/past-event-archive/soda26/program/accepted-papers/), [chairs' preface, p. 1](https://epubs.siam.org/doi/pdf/10.1137/1.9781611978971.fm#page=1).
+- **EMNLP.** The program chairs report 2,704 final Main acceptances (2,626 long and 78 short) and 2,478 final Findings acceptances (2,380 long and 98 short). These replace the October 2 author-roster counts of 2,710 and 2,487. The chairs' denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals before or after three reviews. The report does not split withdrawals by stage, so the valid denominator remains open for both tracks. [Program chairs' report, p. viii](https://aclanthology.org/2026.emnlp-main.0.pdf#page=8).
+- **SIGGRAPH Asia.** The Technical Papers chair confirms 322 final acceptances for publication, comprising 94 journal and 228 conference papers. The editorial reports 1,315 full submissions and two withdrawals before 1,313 papers entered the paper sort. The review rules allow rejection without review at the sort and during the subsequent screening step. The substantive-review count remains open. [Chair's editorial](https://doi.org/10.1145/3842938), [review process](https://asia.siggraph.org/2026/submissions/technical-papers/).
 
 ### Targeted follow-up: 2026-10-22
 
@@ -149,8 +165,7 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 - PODS 2026: 41 accepted research papers; submission count missing.
   Source: https://2026.sigmod.org/pods_papers.shtml
-- SODA 2026: 154 accepted papers counted from the official accepted-paper list; submission count missing.
-  Source: https://www.siam.org/conferences-events/past-event-archive/soda26/program/accepted-papers/
+- SODA 2026: 243 accepted papers. The substantive-review count remains open; see the [December 6 follow-up](#targeted-follow-up-2026-12-06).
 - RSS 2026: 203 accepted papers; submission count missing.
   Source: https://roboticsconference.org/program/papers/
 - RECOMB 2026: 65 accepted papers; submission count missing.
