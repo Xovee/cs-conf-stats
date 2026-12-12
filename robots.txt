@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://csconfstats.xoveexu.com/sitemap.xml

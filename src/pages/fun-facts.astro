@@ -1,0 +1,548 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatNumber, SITE_URL } from '../lib/conferences';
+import { buildFunFactsPayload } from '../lib/fun-facts';
+
+const data = buildFunFactsPayload();
+const { summary, submissionGrowth } = data;
+
+const chapters = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'trends', label: 'Global & Trends' },
+  { id: 'growth', label: 'Growth Table' },
+  { id: 'geography', label: 'Geography' },
+  { id: 'disciplines', label: 'Disciplines' },
+  { id: 'scatter', label: 'Scatter' },
+  { id: 'rankings', label: 'Rankings' },
+  { id: 'longevity', label: 'Longevity' },
+];
+
+const kpiCards = [
+  { label: 'Conferences', value: formatNumber(summary.numVenues), accent: 'brand' },
+  { label: 'Recorded Editions', value: formatNumber(summary.numEvents), accent: 'brand' },
+  { label: 'Countries / Regions', value: formatNumber(summary.numCountries), accent: 'ink' },
+  { label: 'Host Cities', value: formatNumber(summary.numCities), accent: 'ink' },
+  { label: 'Total Accepted', value: formatNumber(summary.totalAccepted), accent: 'accent' },
+  { label: 'Total Submitted', value: formatNumber(summary.totalSubmitted), accent: 'brand' },
+  { label: 'Weighted Acc. Rate', value: `${summary.overallAcceptanceRate.toFixed(2)}%`, accent: 'brand' },
+  { label: 'Top Host Country', value: summary.popularCountry, accent: 'ink' },
+  { label: 'Top Host City', value: summary.popularCity, accent: 'ink' },
+  { label: 'Largest Subfield', value: summary.topSubject, accent: 'accent' },
+  { label: 'Most Submitted Venue', value: summary.topConference, accent: 'brand' },
+  { label: 'Biggest Single Edition', value: `${summary.biggestEventName} (${formatNumber(summary.biggestEventAccepted)})`, accent: 'accent' },
+  { label: 'Most Selective Edition', value: `${summary.mostSelectiveName} (${summary.mostSelectiveRate.toFixed(1)}%)`, accent: 'brand' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Fun Facts & Global Visualizations of CS Conferences',
+  url: `${SITE_URL}/fun-facts/`,
+  description: 'Macro statistics, rankings, submission growth trends, and geographic distribution across top-tier computer science conferences.',
+  isAccessibleForFree: true,
+};
+---
+
+<BaseLayout
+  title="Fun Facts & Global CS Conference Insights | CS Conf Stats"
+  description={`Explore macro trends, fastest-growing venues, most selective conferences, top host cities, and discipline distributions across ${summary.numVenues} top-tier CS conferences.`}
+  canonicalPath="/fun-facts/"
+  ogImage={`${SITE_URL}/img/fun-fact-intro.jpg`}
+  activeNav="fun-facts"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-line bg-surface/65">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div class="editorial-kicker">Macro Data Journalism · Precomputed Analytics</div>
+      <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Fun Facts of CS Conferences
+      </h1>
+      <p class="mt-2.5 max-w-3xl text-base text-ink-secondary">
+        Global patterns across {formatNumber(summary.numVenues)} top-tier computer science venues and{' '}
+        {formatNumber(summary.numEvents)} editions — all based on main Research / Long Paper tracks.
+        Charts render lazily as you scroll for instant page loads.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sticky Chapter Nav -->
+  <nav
+    aria-label="Fun Facts chapters"
+    class="sticky top-[57px] z-30 border-b border-line bg-canvas/90 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 no-scrollbar sm:px-6 lg:px-8">
+      {chapters.map((ch) => (
+        <a
+          href={`#${ch.id}`}
+          class="shrink-0 rounded-lg border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+        >
+          {ch.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <div class="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. Overview KPIs -->
+    <section id="overview" class="scroll-mt-32">
+      <div class="editorial-kicker">At a Glance</div>
+      <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink sm:text-3xl">General Statistics</h2>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {kpiCards.map((card) => (
+          <div class="editorial-card p-4 sm:p-5">
+            <div class="text-sm font-medium text-ink-secondary">
+              {card.label}
+            </div>
+            <div
+              class:list={[
+                'mt-1.5 font-mono text-lg font-bold tabular-nums sm:text-xl break-words',
+                card.accent === 'brand' ? 'text-brand' : card.accent === 'accent' ? 'text-accent' : 'text-ink',
+              ]}
+            >
+              {card.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. Global Yearly & Trending Quadrant -->
+    <section id="trends" class="scroll-mt-32 space-y-6">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="editorial-kicker">Long-Term Surge</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">
+              Yearly Submitted &amp; Accepted Papers Across All Venues
+            </h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Aggregate main-track submissions, acceptances, and weighted acceptance rate across all tracked venues by year.
+            </p>
+          </div>
+          <button type="button" data-download-chart="viz-yearly-num" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-yearly-num" data-lazy-chart="viz-yearly-num" class="mt-4 h-[440px] w-full sm:h-[500px]"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="editorial-kicker">New · Trending Dynamics</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">
+              Trending Stats: Submission Growth vs. Acceptance Rate Shift
+            </h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Each conference plotted by 5-event submission growth (horizontal) vs. acceptance-rate change in percentage points (vertical). Bubble size reflects latest submission volume.
+            </p>
+          </div>
+          <button type="button" data-download-chart="viz-trending-quadrant" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-trending-quadrant" data-lazy-chart="viz-trending-quadrant" class="mt-4 h-[460px] w-full sm:h-[520px]"></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Growth Table -->
+    <section id="growth" class="scroll-mt-32">
+      <div class="editorial-card overflow-hidden">
+        <div class="flex flex-col gap-3 border-b border-line bg-surface-subtle/40 px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+          <div>
+            <div class="editorial-kicker">Recent Momentum</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">
+              Submission Growth Over Recent 5 Editions
+            </h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Change from each conference's 5th-latest recorded submission count to its latest recorded edition.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="growth-search"
+              type="search"
+              placeholder="Filter conference..."
+              class="w-48 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
+            />
+            <select
+              id="growth-sort"
+              class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink focus:border-brand focus:outline-none"
+            >
+              <option value="growth-desc">Highest Growth</option>
+              <option value="growth-asc">Lowest / Negative Growth</option>
+              <option value="latest-desc">Largest Latest Sub.</option>
+              <option value="alpha">Name (A → Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="max-h-[540px] overflow-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Conference</th>
+                <th>Field</th>
+                <th class="text-right">Growth</th>
+                <th class="text-right">5th-Latest Sub.</th>
+                <th class="text-right">Latest Sub.</th>
+              </tr>
+            </thead>
+            <tbody id="growth-table-body">
+              {submissionGrowth.map((row) => (
+                <tr
+                  data-growth-row
+                  data-series={row.series.toLowerCase()}
+                  data-disc={row.discipline.toLowerCase()}
+                  data-growth={row.growth !== null ? String(row.growth) : ''}
+                  data-latest={row.latestSubmissions !== null ? String(row.latestSubmissions) : ''}
+                >
+                  <td class="font-semibold whitespace-nowrap">
+                    <a href={`/conferences/${row.slug}/`} class="text-brand hover:underline no-underline">
+                      {row.series}
+                    </a>
+                  </td>
+                  <td class="text-sm font-medium text-ink-secondary whitespace-nowrap">{row.discipline}</td>
+                  <td class="text-right font-mono text-sm font-semibold tabular-nums whitespace-nowrap">
+                    {row.growth !== null ? (
+                      <span class={row.growth >= 0 ? 'text-accent' : 'text-emerald-600 dark:text-emerald-400'}>
+                        {row.growth >= 0 ? '+' : ''}{row.growth.toFixed(1)}%
+                      </span>
+                    ) : (
+                      <span class="text-ink-muted">N/A</span>
+                    )}
+                  </td>
+                  <td class="text-right font-mono text-sm text-ink-secondary tabular-nums whitespace-nowrap">
+                    {row.baselineSubmissions !== null ? `${formatNumber(row.baselineSubmissions)} (${row.baselineYear})` : '—'}
+                  </td>
+                  <td class="text-right font-mono text-sm text-ink tabular-nums whitespace-nowrap">
+                    {row.latestSubmissions !== null ? `${formatNumber(row.latestSubmissions)} (${row.latestYear})` : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Geography -->
+    <section id="geography" class="scroll-mt-32 grid gap-6 lg:grid-cols-2">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Host Nations</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Frequent Countries / Regions</h2>
+          </div>
+          <button type="button" data-download-chart="viz-country" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-country" data-lazy-chart="viz-country" class="mt-4 h-[560px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Conference Hotspots</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Top 40 Host Cities</h2>
+            <p class="mt-1 text-xs text-ink-muted">Hover any city to see the conferences hosted there.</p>
+          </div>
+          <button type="button" data-download-chart="viz-city" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-city" data-lazy-chart="viz-city" class="mt-4 h-[920px] w-full"></div>
+      </div>
+    </section>
+
+    <!-- 5. Disciplines & Conference Share -->
+    <section id="disciplines" class="scroll-mt-32 grid gap-6 lg:grid-cols-2">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Subfield Share</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Discipline Distribution (# Accepted Papers)</h2>
+          </div>
+          <button type="button" data-download-chart="viz-discipline" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-discipline" data-lazy-chart="viz-discipline" class="mt-4 h-[520px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Volume Leaders</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Top 25 Conferences by Accepted Papers</h2>
+          </div>
+          <button type="button" data-download-chart="viz-conference-paper" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-conference-paper" data-lazy-chart="viz-conference-paper" class="mt-4 h-[640px] w-full"></div>
+      </div>
+    </section>
+
+    <!-- 6. Scatter Plots -->
+    <section id="scatter" class="scroll-mt-32 space-y-6">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Interactive Comparison</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Scatter Plot of Selected Conferences</h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Toggle conferences in the legend below or click <code>All</code> / <code>Inv</code> to customize your view.
+            </p>
+          </div>
+          <button type="button" data-download-chart="viz-scatter" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-scatter" data-lazy-chart="viz-scatter" class="mt-4 h-[540px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Current Landscape</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Latest Edition Scale vs. Selectivity</h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Only the latest complete edition of each conference series is plotted (log-scaled submissions vs. acceptance rate).
+            </p>
+          </div>
+          <button type="button" data-download-chart="viz-scatter-latest" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-scatter-latest" data-lazy-chart="viz-scatter-latest" class="mt-4 h-[480px] w-full"></div>
+      </div>
+    </section>
+
+    <!-- 7. Selectivity & Size Rankings -->
+    <section id="rankings" class="scroll-mt-32 grid gap-6 lg:grid-cols-2">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Selectivity</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Picky Conferences (All-Time Avg)</h2>
+          </div>
+          <button type="button" data-download-chart="viz-picky" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-picky" data-lazy-chart="viz-picky" class="mt-4 h-[540px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Single-Year Records</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Picky Single Editions</h2>
+          </div>
+          <button type="button" data-download-chart="viz-picky-single" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-picky-single" data-lazy-chart="viz-picky-single" class="mt-4 h-[540px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Higher Acceptance</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Generous Conferences (All-Time Avg)</h2>
+          </div>
+          <button type="button" data-download-chart="viz-generous" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-generous" data-lazy-chart="viz-generous" class="mt-4 h-[620px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Scale</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Largest Conferences in History</h2>
+          </div>
+          <button type="button" data-download-chart="viz-large" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-large" data-lazy-chart="viz-large" class="mt-4 h-[620px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6 lg:col-span-2">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Boutique Venues</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Smallest Conferences (Average Yearly Accepted Papers)</h2>
+          </div>
+          <button type="button" data-download-chart="viz-small" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-small" data-lazy-chart="viz-small" class="mt-4 h-[520px] w-full"></div>
+      </div>
+    </section>
+
+    <!-- 8. Longevity -->
+    <section id="longevity" class="scroll-mt-32 grid gap-6 lg:grid-cols-2">
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Heritage</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Oldest Conferences</h2>
+            <p class="mt-1 text-xs italic text-ink-muted">"A year goes by in a blink, but wisdom takes a lifetime."</p>
+          </div>
+          <button type="button" data-download-chart="viz-old" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-old" data-lazy-chart="viz-old" class="mt-4 h-[620px] w-full"></div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="editorial-kicker">Rising Venues</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Youngest Conferences</h2>
+            <p class="mt-1 text-xs italic text-ink-muted">"Every oak was once an acorn—take your time growing strong."</p>
+          </div>
+          <button type="button" data-download-chart="viz-young" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
+            PNG
+          </button>
+        </div>
+        <div id="viz-young" data-lazy-chart="viz-young" class="mt-4 h-[560px] w-full"></div>
+      </div>
+    </section>
+
+    <p class="text-xs leading-relaxed text-ink-muted">
+      Note: Charts reflect recorded main research/long paper tracks only. Historical coverage varies across conferences;
+      contributions and corrections are welcome on{' '}
+      <a href="https://github.com/Xovee/cs-conf-stats" target="_blank" rel="noopener noreferrer" class="underline">GitHub</a>.
+    </p>
+  </div>
+
+  <script>
+    import type { FunFactsPayload } from '../lib/types';
+    import { onThemeChange, type EChartsInstance } from '../lib/echarts-core';
+    import { FUN_FACT_RENDERERS } from '../lib/fun-facts-charts';
+    import { downloadChartPng } from '../lib/export-utils';
+
+    let payloadPromise: Promise<FunFactsPayload> | null = null;
+    const mountedCharts = new Map<string, EChartsInstance>();
+
+    function getPayload(): Promise<FunFactsPayload> {
+      if (!payloadPromise) {
+        payloadPromise = fetch('/api/fun-facts.json').then((r) => r.json() as Promise<FunFactsPayload>);
+      }
+      return payloadPromise;
+    }
+
+    async function mountChart(chartId: string, el: HTMLElement) {
+      const renderer = FUN_FACT_RENDERERS[chartId];
+      if (!renderer) return;
+      const data = await getPayload();
+      const instance = renderer(el, data, mountedCharts.get(chartId) ?? null);
+      mountedCharts.set(chartId, instance);
+    }
+
+    const chartElements = Array.from(document.querySelectorAll<HTMLElement>('[data-lazy-chart]'));
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            const chartId = el.dataset.lazyChart;
+            if (chartId && !mountedCharts.has(chartId)) {
+              mountChart(chartId, el);
+            }
+            observer.unobserve(el);
+          }
+        },
+        { rootMargin: '240px 0px' }
+      );
+      chartElements.forEach((el) => observer.observe(el));
+    } else {
+      chartElements.forEach((el) => {
+        if (el.dataset.lazyChart) mountChart(el.dataset.lazyChart, el);
+      });
+    }
+
+    // PNG Download buttons
+    document.querySelectorAll<HTMLButtonElement>('button[data-download-chart]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.downloadChart;
+        if (!id) return;
+        const el = document.getElementById(id);
+        if (!mountedCharts.has(id) && el) {
+          await mountChart(id, el);
+        }
+        downloadChartPng(mountedCharts.get(id) ?? null, `${id}.png`);
+      });
+    });
+
+    // Re-render mounted charts on theme change
+    onThemeChange(async () => {
+      if (mountedCharts.size === 0) return;
+      const data = await getPayload();
+      for (const [id, instance] of mountedCharts.entries()) {
+        const el = document.getElementById(id);
+        const renderer = FUN_FACT_RENDERERS[id];
+        if (el && renderer) {
+          mountedCharts.set(id, renderer(el, data, instance));
+        }
+      }
+    });
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        for (const chart of mountedCharts.values()) chart.resize();
+      }, 200);
+    });
+
+    // Growth table filter & sort
+    const growthSearch = document.getElementById('growth-search') as HTMLInputElement | null;
+    const growthSort = document.getElementById('growth-sort') as HTMLSelectElement | null;
+    const growthBody = document.getElementById('growth-table-body');
+    const growthRows = Array.from(growthBody?.querySelectorAll<HTMLTableRowElement>('tr[data-growth-row]') || []);
+
+    function parseNum(v: string | undefined, fallback: number): number {
+      if (!v) return fallback;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function updateGrowthTable() {
+      if (!growthBody) return;
+      const q = (growthSearch?.value || '').trim().toLowerCase();
+      const mode = growthSort?.value || 'growth-desc';
+
+      for (const row of growthRows) {
+        const match = !q || (row.dataset.series || '').includes(q) || (row.dataset.disc || '').includes(q);
+        row.classList.toggle('hidden', !match);
+      }
+
+      const sorted = [...growthRows].sort((a, b) => {
+        if (mode === 'growth-asc') return parseNum(a.dataset.growth, 99999) - parseNum(b.dataset.growth, 99999);
+        if (mode === 'latest-desc') return parseNum(b.dataset.latest, -1) - parseNum(a.dataset.latest, -1);
+        if (mode === 'alpha') return (a.dataset.series || '').localeCompare(b.dataset.series || '');
+        return parseNum(b.dataset.growth, -99999) - parseNum(a.dataset.growth, -99999);
+      });
+
+      const frag = document.createDocumentFragment();
+      for (const row of sorted) frag.appendChild(row);
+      growthBody.appendChild(frag);
+    }
+
+    growthSearch?.addEventListener('input', updateGrowthTable);
+    growthSort?.addEventListener('change', updateGrowthTable);
+  </script>
+</BaseLayout>

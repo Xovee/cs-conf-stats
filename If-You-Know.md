@@ -18,7 +18,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ACM MM
 
-- ACM MM 2026 submission-scope verification (7,053 retained from the existing record; the checked source does not identify the Main Track substantive-review pool)
 - Before 1997
 - ACM MM 1998-1999
 
@@ -44,10 +43,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 - ASPLOS I 1982
 
-## Asiacrypt
-
-- Asiacrypt 2026 submission count. The official accepted-paper list contains 197 papers.
-
 ## CASES
 
 - CASES 2026 full-paper submission count. The official ESWEEK program lists 45 full papers; HotCRP reports 52/197 across an unspecified pool while receiving both Journal and Late-Breaking papers. Separate Journal Track counts are needed.
@@ -72,10 +67,6 @@ First, we need **ALL** new stats in the upcoming years.
 - CCC 1989
 - CCC 1988
 
-## CCS
-
-- CCS 2026 unique annual submission count (482 accepted papers recorded from the official list; the main-conference schedule lists 483)
-
 ## CIKM 
 
 - Before 1997
@@ -89,7 +80,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## COLT
 
-- COLT 2026 exact submission count. The official accepted-paper list contains 191 papers; one institutional announcement says nearly 650 submissions.
 - COLT 2011 submission count (36 accepted papers recorded, excluding 6 open problems)
 - COLT 1992-1998
 - COLT 1988
@@ -107,7 +97,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## DAC 
 
-- DAC 2026 Research Manuscript submission count. The official accepted-ID page lists 544 accepted papers.
 - DAC 2014-2017
 - DAC 2012
 - DAC 2000-2001
@@ -119,7 +108,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ECIR
 
-- ECIR 2026 full/short paper submission counts. Official proceedings report 46 full papers and 37 short papers, and Springer reports 530 total submissions across all tracks. We still need the full-paper and short-paper submission split before adding this year to the ECIR data.
+- ECIR 2026 Full Paper submission count (46 accepted). The Short Paper track is complete.
 - Before 2002
 
 ## ECOOP
@@ -139,7 +128,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## EMNLP
 
-- EMNLP 2026 valid Main/Findings submission count. The chairs report 2,704 Main and 2,478 Findings acceptances. Their denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals. The number withdrawn before substantive review remains unknown.
 - EMNLP 2003 valid submission count (28 research papers recorded; an official report gives 121 submissions without resolving rejection-before-review filtering)
 - EMNLP 2001 main-track submission and accepted counts
 - EMNLP 2000 submission count (27 published research papers recorded; presentation programs list 26)
@@ -254,13 +242,8 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ICDE
 
-- ICDE 2026 research-paper submission count
 - ICDE 1990
 - ICDE 1988
-
-## ICDM
-
-- ICDM 2026 Research Track submission and accepted counts
 
 ## ICFP
 
@@ -275,7 +258,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ICML
 
-- ICML 2013 submission count
 - ICML 1999-2000 substantive-review submission counts (54 and 151 accepted papers recorded; reported received totals 152 and 349 need scope verification)
 - ICML 1996-1997 main-track submission and accepted counts (editions and locations recorded)
 - ICML 1994-1995 submission counts (42 and 68 contributed papers recorded)
@@ -463,7 +445,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## POPL
 
-- POPL 2027 reviewed Research Papers submission count (108 accepted papers recorded).
 - POPL 1995
 - POPL 1985
 - POPL 1984
@@ -508,7 +489,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## SDM 
 
-- SDM 2026 submission and accepted counts
+- SDM 2026 research papers sent for review (53 accepted).
 - SDM 2019 submission count
 - SDM 2012-2014
 - SDM 2008-2010

@@ -1,0 +1,822 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  DEFAULT_CONFERENCE,
+  displaySeriesName,
+  formatNumber,
+  formatRate,
+  getConferenceBySeries,
+  getDisciplineGroups,
+  getGlobalSummaryCounts,
+  getSearchIndex,
+  SITE_URL,
+} from '../lib/conferences';
+
+const defaultConf = getConferenceBySeries(DEFAULT_CONFERENCE)!;
+const disciplineGroups = getDisciplineGroups();
+const defaultGroup = disciplineGroups.find((g) => g.discipline === defaultConf.discipline)!;
+const { totalConferences, totalEvents, totalDisciplines } = getGlobalSummaryCounts();
+const searchIndex = getSearchIndex();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Computer Science Conference Statistics',
+  alternateName: 'CS Conf Stats',
+  url: `${SITE_URL}/`,
+  description: `Explore historical acceptance rates, submission volumes, and venues across ${totalConferences} top-tier computer science conferences.`,
+  creator: {
+    '@type': 'Person',
+    name: 'Xovee Xu',
+    url: 'https://www.xoveexu.com',
+  },
+};
+
+const initialDataJson = JSON.stringify(defaultConf).replace(/</g, '\\u003c');
+const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="Computer Science Conference Statistics — Acceptance Rates & Submissions"
+  description={`Explore historical acceptance rates, submission counts, and venue statistics for ${totalConferences} top-tier computer science conferences across ${totalDisciplines} subfields.`}
+  canonicalPath="/"
+  activeNav="main"
+  jsonLd={jsonLd}
+>
+  <!-- Editorial Hero -->
+  <section class="border-b border-line bg-surface/65">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-11">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <div class="editorial-kicker">Open Academic Data · Curated From Official Proceedings</div>
+          <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Computer Science Conference Statistics
+          </h1>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+            Track yearly submission volumes, acceptance rates, and historical trends across top-tier CS venues.
+            Created and maintained by{' '}
+            <a href="https://www.xoveexu.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line-strong hover:text-brand">
+              Xovee Xu
+            </a>{' '}
+            at UESTC.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:col-span-4">
+          <div class="editorial-card px-3.5 py-3">
+            <div id="hero-conf-count" class="font-mono text-xl font-bold text-brand tabular-nums sm:text-2xl">
+              {totalConferences}
+            </div>
+            <div class="mt-0.5 text-sm font-medium text-ink-secondary">Conferences</div>
+          </div>
+          <div class="editorial-card px-3.5 py-3">
+            <div id="hero-event-count" class="font-mono text-xl font-bold text-brand tabular-nums sm:text-2xl">
+              {totalEvents.toLocaleString('en-US')}
+            </div>
+            <div class="mt-0.5 text-sm font-medium text-ink-secondary">Editions</div>
+          </div>
+          <div class="editorial-card px-3.5 py-3">
+            <div class="font-mono text-xl font-bold text-accent tabular-nums sm:text-2xl">
+              {totalDisciplines}
+            </div>
+            <div class="mt-0.5 text-sm font-medium text-ink-secondary">Subfields</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workbench -->
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Conference Selector -->
+    <section class="editorial-card p-4 sm:p-6" aria-label="Conference selector">
+      <form id="workbench-search-form" class="relative w-full max-w-xl">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="workbench-search-input"
+          type="search"
+          list="workbench-conference-list"
+          placeholder="Search a conference (e.g. CVPR, NeurIPS, SIGMOD)"
+          autocomplete="off"
+          class="w-full rounded-lg border border-line-strong bg-canvas py-2.5 pl-10 pr-20 text-sm text-ink placeholder:text-ink-muted transition focus:border-brand focus:bg-surface focus:outline-none"
+        />
+        <datalist id="workbench-conference-list">
+          {searchIndex.map((item) => (
+            <option value={item.series} label={item.fullTitle} />
+          ))}
+        </datalist>
+        <button
+          type="submit"
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md bg-brand px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-hover dark:text-canvas"
+        >
+          Load
+        </button>
+      </form>
+
+      <!-- Discipline Tabs -->
+      <div class="mt-5 border-t border-line pt-4">
+        <div class="mb-2.5 text-sm font-semibold text-ink-secondary">Subfields</div>
+        <div id="discipline-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter by discipline">
+          {disciplineGroups.map((group) => (
+            <button
+              type="button"
+              role="tab"
+              data-discipline={group.discipline}
+              data-discipline-label={group.label}
+              title={group.label}
+              aria-selected={group.discipline === defaultConf.discipline ? 'true' : 'false'}
+              class:list={[
+                'subfield-tab',
+                group.discipline === defaultConf.discipline && 'is-active',
+              ]}
+            >
+              {group.discipline}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-4 border-t border-line/70 pt-3.5">
+          <div id="active-discipline-heading" class="text-sm font-semibold text-ink-secondary">
+            {defaultGroup.label}
+          </div>
+        </div>
+
+        <div
+          id="discipline-conference-list"
+          class="mt-2.5 flex flex-wrap gap-2"
+        >
+          {defaultGroup.conferences.map((conf) => (
+            <button
+              type="button"
+              data-select-conf={conf.series}
+              title={conf.fullTitle}
+              class:list={[
+                'rounded-lg border px-3.5 py-1.5 text-sm font-semibold transition',
+                conf.series === defaultConf.series
+                  ? 'border-brand bg-brand text-white dark:text-canvas'
+                  : 'border-line bg-canvas/70 text-ink-secondary hover:border-brand hover:bg-surface hover:text-brand',
+              ]}
+            >
+              {displaySeriesName(conf.series)}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Conference Dashboard -->
+    <section class="mt-6 editorial-card overflow-hidden" aria-live="polite">
+      <!-- Top Bar -->
+      <div class="flex flex-col gap-4 border-b border-line bg-surface-subtle/40 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 id="active-conf-series" class="font-editorial text-2xl font-semibold leading-none text-ink sm:text-3xl">
+              {displaySeriesName(defaultConf.series)}
+            </h2>
+            <span id="active-conf-discipline" class="-translate-y-[1.5px] inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold leading-none text-brand">
+              {defaultConf.discipline}
+            </span>
+            <span id="active-conf-loading" class="hidden font-mono text-xs text-accent">Loading…</span>
+          </div>
+          <p id="active-conf-title" class="mt-1 text-sm text-ink-secondary sm:text-base">
+            {defaultConf.fullTitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            id="active-conf-dossier-link"
+            href={`/conferences/${defaultConf.slug}/`}
+            class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
+          >
+            Full Dossier
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            id="active-conf-compare-link"
+            href={`/compare/?confs=${encodeURIComponent(defaultConf.series)}`}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+          >
+            Compare
+          </a>
+          <button
+            id="export-png-btn"
+            type="button"
+            class="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+            title="Download high-res PNG chart"
+          >
+            PNG
+          </button>
+          <button
+            id="export-csv-btn"
+            type="button"
+            class="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+            title="Download conference CSV"
+          >
+            CSV
+          </button>
+          <button
+            id="copy-link-btn"
+            type="button"
+            class="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+            title="Copy shareable link"
+          >
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div id="active-kpi-grid" class="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
+        <div class="bg-surface px-5 py-4">
+          <div class="text-sm font-medium text-ink-secondary">
+            Latest Rate {defaultConf.latestComplete ? `(${defaultConf.latestComplete.year})` : ''}
+          </div>
+          <div class="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums">
+            {formatRate(defaultConf.latestComplete?.acc_rate)}
+          </div>
+          <div class="mt-1 text-sm text-ink-muted tabular-nums">
+            {defaultConf.latestComplete
+              ? `${formatNumber(defaultConf.latestComplete.num_acc)} / ${formatNumber(defaultConf.latestComplete.num_sub)}`
+              : 'No complete edition yet'}
+          </div>
+        </div>
+        <div class="bg-surface px-5 py-4">
+          <div class="text-sm font-medium text-ink-secondary">
+            {defaultConf.recentFiveCount}-Event Avg
+          </div>
+          <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
+            {formatRate(defaultConf.recentFiveAvgRate, 1)}
+          </div>
+          <div class="mt-1 text-sm text-ink-muted tabular-nums">
+            Overall avg: {formatRate(defaultConf.overallAvgRate, 1)}
+          </div>
+        </div>
+        <div class="bg-surface px-5 py-4">
+          <div class="text-sm font-medium text-ink-secondary">
+            Submission Trend
+          </div>
+          <div class="mt-1.5 font-mono text-2xl font-bold text-accent tabular-nums">
+            {defaultConf.submissionTrend
+              ? `${defaultConf.submissionTrend.delta >= 0 ? '+' : ''}${defaultConf.submissionTrend.percentChange.toFixed(1)}%`
+              : 'N/A'}
+          </div>
+          <div class="mt-1 text-sm text-ink-muted tabular-nums">
+            {defaultConf.submissionTrend
+              ? `${defaultConf.submissionTrend.baselineYear}–${defaultConf.submissionTrend.latestYear}: ${formatNumber(defaultConf.submissionTrend.baselineSubmissions)} → ${formatNumber(defaultConf.submissionTrend.latestSubmissions)}`
+              : 'Need at least 2 recorded years'}
+          </div>
+        </div>
+        <div class="bg-surface px-5 py-4">
+          <div class="text-sm font-medium text-ink-secondary">
+            Recorded History
+          </div>
+          <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
+            {defaultConf.totalEvents} <span class="text-sm font-normal text-ink-muted">editions</span>
+          </div>
+          <div class="mt-1 text-sm text-ink-muted tabular-nums">
+            {defaultConf.completeEvents} complete{defaultConf.foundingYear ? ` · Since ${defaultConf.foundingYear}` : ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Switcher + Chart -->
+      <div class="px-4 py-5 sm:px-6">
+        <div id="track-switcher" class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div id="track-buttons" class="flex flex-wrap items-center gap-2"></div>
+          <div class="text-sm text-ink-muted">
+            Hover bars for exact counts, location &amp; notes
+          </div>
+        </div>
+        <div id="main-chart" class="h-[400px] w-full sm:h-[450px]"></div>
+      </div>
+    </section>
+
+    <!-- Conference Metadata Cards -->
+    <section id="active-meta-grid" class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></section>
+
+    <!-- Feature Callouts: Compare & Fun Facts -->
+    <section class="mt-12 grid gap-5 md:grid-cols-2">
+      <a
+        href="/compare/"
+        class="editorial-card-interactive group flex flex-col justify-between p-6 no-underline"
+      >
+        <div>
+          <div class="editorial-kicker">Multi-Venue Comparison Studio</div>
+          <h3 class="mt-2 font-editorial text-2xl font-semibold text-ink group-hover:text-brand">
+            Compare Top Conferences Side by Side
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Overlay submission growth, accepted volume, and acceptance rate curves for up to 6 conferences
+            simultaneously — with one-click presets for AI, CV, NLP, Systems, Security, and Theory.
+          </p>
+        </div>
+        <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+          Launch Comparison Studio
+          <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a
+        href="/fun-facts/"
+        class="editorial-card-interactive group flex flex-col justify-between p-6 no-underline"
+      >
+        <div>
+          <div class="editorial-kicker">Macro Analytics &amp; Rankings</div>
+          <h3 class="mt-2 font-editorial text-2xl font-semibold text-ink group-hover:text-brand">
+            Fun Facts &amp; Global Visual Insights
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Discover the most selective conferences, fastest-growing venues, top host cities and countries,
+            discipline shares, and historical longevity across {totalEvents.toLocaleString('en-US')} editions.
+          </p>
+        </div>
+        <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+          Explore Visual Insights
+          <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- FAQ & Acknowledgments -->
+    <section class="mt-12 grid gap-4 lg:grid-cols-3">
+      <div class="lg:col-span-2 editorial-card p-6">
+        <div class="editorial-kicker">Methodology</div>
+        <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Frequently Asked Questions</h2>
+        <div class="mt-4 divide-y divide-line">
+          <details class="group py-3.5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
+              <span>Where do the statistics come from, and how accurate are they?</span>
+              <span class="font-mono text-ink-muted transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              Numbers are gathered primarily from official conference proceedings, PC chair reports, and official
+              announcements. When an official source is unavailable, at least two independent sources must verify
+              the same scope; otherwise the figure is withheld and tracked in{' '}
+              <a href="https://github.com/Xovee/cs-conf-stats/blob/main/If-You-Know.md" target="_blank" rel="noopener noreferrer" class="underline">
+                If-You-Know.md
+              </a>.
+            </p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
+              <span>What is included in the submission denominator and track scope?</span>
+              <span class="font-mono text-ink-muted transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              By default we track the main Research / Technical / Full Paper track, using the valid substantive
+              review pool as the denominator (excluding desk rejections, invalid, and duplicate submissions where
+              reported). Selected venues also include a secondary major track such as Short Paper or Applied Track.
+            </p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
+              <span>How are journal-like or rolling-review conferences handled?</span>
+              <span class="font-mono text-ink-muted transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              For venues with multiple submission cycles or journal proceedings (such as VLDB, ACL, CSCW, or
+              PACMPL/PACMMOD venues), papers are mapped to a single conference edition using official volume, issue,
+              or cycle statements, and only verified fields are recorded. See the full{' '}
+              <a href="https://github.com/Xovee/cs-conf-stats/blob/main/docs/data-collection-policy.md" target="_blank" rel="noopener noreferrer" class="underline">
+                data collection policy
+              </a>.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <div class="editorial-card flex flex-col justify-between p-6">
+        <div>
+          <div class="editorial-kicker">Community</div>
+          <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Contribute &amp; Credits</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Missing an edition or spotted a correction? Open an issue or pull request on GitHub, or check the public
+            wishlist of missing historical statistics.
+          </p>
+          <div class="mt-4 border-t border-line pt-4">
+            <div class="text-sm font-semibold text-ink-secondary">Contributors</div>
+            <p class="mt-1.5 text-sm text-ink-secondary">
+              Thanks to{' '}
+              <a href="https://github.com/axtonsun" target="_blank" rel="noopener noreferrer" class="underline">axtonsun</a>,{' '}
+              <a href="https://github.com/ghalandar" target="_blank" rel="noopener noreferrer" class="underline">ghalandar</a>, and{' '}
+              <a href="https://github.com/ronpay" target="_blank" rel="noopener noreferrer" class="underline">ronpay</a>.
+            </p>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <a
+            href="/conferences/"
+            class="inline-flex items-center rounded-lg border border-line-strong bg-canvas px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand no-underline"
+          >
+            Browse All {totalConferences} Venues →
+          </a>
+          <a
+            href="https://github.com/Xovee/cs-conf-stats"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-accent hover:text-brand no-underline"
+          >
+            <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            Star on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="initial-conference-data" type="application/json" set:html={initialDataJson} />
+  <script id="workbench-search-index" type="application/json" set:html={searchIndexJson} />
+
+  <script>
+    import type { ConferenceDetailPayload, SearchIndexItem } from '../lib/types';
+    import { escapeHtml, onThemeChange, type EChartsInstance } from '../lib/echarts-core';
+    import { renderSingleConferenceChart } from '../lib/conference-chart-renderer';
+    import { copyToClipboard, downloadChartPng, downloadCsv } from '../lib/export-utils';
+
+    const initialDataEl = document.getElementById('initial-conference-data');
+    const searchIndexEl = document.getElementById('workbench-search-index');
+
+    const indexList: SearchIndexItem[] = searchIndexEl ? JSON.parse(searchIndexEl.textContent || '[]') : [];
+    const defaultConf: ConferenceDetailPayload | null = initialDataEl
+      ? JSON.parse(initialDataEl.textContent || 'null')
+      : null;
+
+    const confCache = new Map<string, ConferenceDetailPayload>();
+    if (defaultConf) {
+      confCache.set(defaultConf.slug, defaultConf);
+    }
+
+    const byLookup = new Map<string, SearchIndexItem>();
+    for (const item of indexList) {
+      byLookup.set(item.series.toLowerCase(), item);
+      byLookup.set(item.slug.toLowerCase(), item);
+      for (const alias of item.aliases) {
+        byLookup.set(alias.toLowerCase(), item);
+      }
+    }
+
+    const chartEl = document.getElementById('main-chart') as HTMLElement | null;
+    const seriesEl = document.getElementById('active-conf-series');
+    const disciplineEl = document.getElementById('active-conf-discipline');
+    const titleEl = document.getElementById('active-conf-title');
+    const loadingEl = document.getElementById('active-conf-loading');
+    const dossierLink = document.getElementById('active-conf-dossier-link') as HTMLAnchorElement | null;
+    const compareLink = document.getElementById('active-conf-compare-link') as HTMLAnchorElement | null;
+    const kpiGrid = document.getElementById('active-kpi-grid');
+    const metaGrid = document.getElementById('active-meta-grid');
+    const trackButtonsEl = document.getElementById('track-buttons');
+    const disciplineTabsEl = document.getElementById('discipline-tabs');
+    const disciplineHeadingEl = document.getElementById('active-discipline-heading');
+    const disciplineListEl = document.getElementById('discipline-conference-list');
+    const searchForm = document.getElementById('workbench-search-form');
+    const searchInput = document.getElementById('workbench-search-input') as HTMLInputElement | null;
+    const exportPngBtn = document.getElementById('export-png-btn');
+    const exportCsvBtn = document.getElementById('export-csv-btn');
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+
+    let activeConf: ConferenceDetailPayload | null = defaultConf;
+    let activeTrack: 'main' | 'second' = 'main';
+    let chartInstance: EChartsInstance | null = null;
+
+    function fmtNum(val: number | null | undefined): string {
+      return typeof val === 'number' && Number.isFinite(val) ? val.toLocaleString('en-US') : 'N/A';
+    }
+
+    function fmtRate(val: number | null | undefined, digits = 1): string {
+      return typeof val === 'number' && Number.isFinite(val) ? `${val.toFixed(digits)}%` : 'N/A';
+    }
+
+    function displayName(series: string): string {
+      return series === 'CODES-ISSS' ? 'CODES+ISSS' : series;
+    }
+
+    function renderDisciplineConferences(discipline: string, selectedSeries: string) {
+      if (!disciplineListEl) return;
+
+      let disciplineLabel = discipline;
+      disciplineTabsEl?.querySelectorAll<HTMLButtonElement>('button[data-discipline]').forEach((btn) => {
+        const isCurrent = btn.dataset.discipline === discipline;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+        if (isCurrent && btn.dataset.disciplineLabel) {
+          disciplineLabel = btn.dataset.disciplineLabel;
+        }
+      });
+
+      const items = indexList.filter((i) => i.discipline === discipline);
+      if (disciplineHeadingEl) {
+        disciplineHeadingEl.textContent = disciplineLabel;
+      }
+
+      disciplineListEl.innerHTML = items
+        .map((item) => {
+          const isSelected = item.series === selectedSeries;
+          return `
+            <button
+              type="button"
+              data-select-conf="${escapeHtml(item.series)}"
+              title="${escapeHtml(item.fullTitle)}"
+              class="rounded-lg border px-3.5 py-1.5 text-sm font-semibold transition ${
+                isSelected
+                  ? 'border-brand bg-brand text-white dark:text-canvas'
+                  : 'border-line bg-canvas/70 text-ink-secondary hover:border-brand hover:bg-surface hover:text-brand'
+              }"
+            >
+              ${escapeHtml(displayName(item.series))}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderMetadataCards(conf: ConferenceDetailPayload) {
+      if (!metaGrid) return;
+      const cards: string[] = [];
+
+      if (conf.mainDisciplines.length > 0 || conf.otherDisciplines.length > 0) {
+        const mainTags = conf.mainDisciplines
+          .map((d) => `<span class="inline-flex rounded-md bg-brand-soft px-2.5 py-1 text-sm font-semibold text-brand">${escapeHtml(d)}</span>`)
+          .join('');
+        const otherTags = conf.otherDisciplines
+          .map((d) => `<span class="inline-flex rounded-md bg-accent-soft px-2.5 py-1 text-sm font-medium text-accent">${escapeHtml(d)}</span>`)
+          .join('');
+        cards.push(`
+          <div class="editorial-card p-5">
+            <div class="text-sm font-semibold text-ink-secondary">Disciplines &amp; Topics</div>
+            <div class="mt-3 flex flex-wrap gap-2">${mainTags}${otherTags}</div>
+          </div>
+        `);
+      }
+
+      if (conf.parentOrgs.length > 0 || conf.aliases.length > 0) {
+        cards.push(`
+          <div class="editorial-card p-5">
+            <div class="text-sm font-semibold text-ink-secondary">Organization &amp; Identity</div>
+            ${conf.parentOrgs.length > 0 ? `<div class="mt-2.5 text-sm font-medium text-ink">${escapeHtml(conf.parentOrgs.join(', '))}</div>` : ''}
+            ${conf.aliases.length > 0 ? `<div class="mt-2 text-sm text-ink-muted">Also known as: <strong class="text-ink-secondary">${escapeHtml(conf.aliases.join(', '))}</strong></div>` : ''}
+            ${conf.foundingYear ? `<div class="mt-1.5 text-sm text-ink-muted tabular-nums">Since ${conf.foundingYear}</div>` : ''}
+          </div>
+        `);
+      }
+
+      if (conf.websites.length > 0 || conf.proceedings.length > 0) {
+        const links = [...conf.websites, ...conf.proceedings]
+          .slice(0, 5)
+          .map(
+            (url) =>
+              `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="block truncate text-sm text-brand hover:underline">${escapeHtml(url)}</a>`
+          )
+          .join('');
+        cards.push(`
+          <div class="editorial-card p-5">
+            <div class="text-sm font-semibold text-ink-secondary">Official Links &amp; Proceedings</div>
+            <div class="mt-2.5 space-y-1.5">${links}</div>
+          </div>
+        `);
+      }
+
+      if (conf.partialEvents.length > 0) {
+        const rows = conf.partialEvents
+          .slice(0, 6)
+          .map((ev) => {
+            const parts: string[] = [];
+            if (ev.ordinal) parts.push(escapeHtml(ev.ordinal));
+            if (ev.location) parts.push(escapeHtml(ev.location));
+            if (ev.num_acc) parts.push(`${fmtNum(ev.num_acc)} acc`);
+            if (ev.num_sub) parts.push(`${fmtNum(ev.num_sub)} sub`);
+            return `<div class="text-sm leading-relaxed text-ink-secondary"><a href="/conferences/${encodeURIComponent(conf.slug)}/${ev.year}/" class="font-mono font-semibold text-brand hover:underline">${ev.year}</a>: ${parts.join(' · ')}</div>`;
+          })
+          .join('');
+        cards.push(`
+          <div class="editorial-card p-5">
+            <div class="text-sm font-semibold text-ink-secondary">Partial / Upcoming Records (${conf.partialEvents.length})</div>
+            <div class="mt-2.5 space-y-1">${rows}</div>
+          </div>
+        `);
+      }
+
+      if (conf.note) {
+        cards.push(`
+          <div class="editorial-card p-5 md:col-span-2 lg:col-span-1">
+            <div class="text-sm font-semibold text-ink-secondary">Curation Note</div>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">${escapeHtml(conf.note)}</p>
+          </div>
+        `);
+      }
+
+      metaGrid.innerHTML = cards.join('');
+    }
+
+    function renderConference(conf: ConferenceDetailPayload) {
+      activeConf = conf;
+      activeTrack = 'main';
+
+      if (seriesEl) seriesEl.textContent = displayName(conf.series);
+      if (disciplineEl) disciplineEl.textContent = conf.discipline;
+      if (titleEl) titleEl.textContent = conf.fullTitle;
+      if (dossierLink) dossierLink.href = `/conferences/${encodeURIComponent(conf.slug)}/`;
+      if (compareLink) compareLink.href = `/compare/?confs=${encodeURIComponent(conf.series)}`;
+
+      if (kpiGrid) {
+        const trend = conf.submissionTrend;
+        const trendStr = trend ? `${trend.delta >= 0 ? '+' : ''}${trend.percentChange.toFixed(1)}%` : 'N/A';
+        const trendColor = !trend ? 'text-ink-muted' : trend.delta >= 0 ? 'text-accent' : 'text-emerald-600 dark:text-emerald-400';
+        const trendSub = trend
+          ? `${trend.baselineYear}–${trend.latestYear}: ${fmtNum(trend.baselineSubmissions)} → ${fmtNum(trend.latestSubmissions)}`
+          : 'Need at least 2 recorded years';
+
+        kpiGrid.innerHTML = `
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              Latest Rate ${conf.latestComplete ? `(${conf.latestComplete.year})` : ''}
+            </div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums">${fmtRate(conf.latestComplete?.acc_rate)}</div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">
+              ${conf.latestComplete ? `${fmtNum(conf.latestComplete.num_acc)} / ${fmtNum(conf.latestComplete.num_sub)}` : 'No complete edition yet'}
+            </div>
+          </div>
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              ${conf.recentFiveCount}-Event Avg
+            </div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">${fmtRate(conf.recentFiveAvgRate, 1)}</div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">Overall avg: ${fmtRate(conf.overallAvgRate, 1)}</div>
+          </div>
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">Submission Trend</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold tabular-nums ${trendColor}">${trendStr}</div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">${escapeHtml(trendSub)}</div>
+          </div>
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">Recorded History</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">${conf.totalEvents} <span class="text-sm font-normal text-ink-muted">editions</span></div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">${conf.completeEvents} complete${conf.foundingYear ? ` · Since ${conf.foundingYear}` : ''}</div>
+          </div>
+        `;
+      }
+
+      if (trackButtonsEl) {
+        if (conf.secondTrackName && conf.secondTrack.length > 0) {
+          trackButtonsEl.innerHTML = `
+            <div class="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-subtle/70 p-1">
+              <button type="button" data-track="main" class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas">Research Track</button>
+              <button type="button" data-track="second" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">${escapeHtml(conf.secondTrackName)}</button>
+            </div>
+          `;
+        } else {
+          trackButtonsEl.innerHTML = `
+            <div class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-subtle/70 px-3 py-1.5 text-sm font-semibold text-ink">
+              <span class="h-2 w-2 rounded-full bg-brand"></span>
+              <span>Main Research Track</span>
+            </div>
+          `;
+        }
+      }
+
+      if (chartEl) {
+        chartInstance = renderSingleConferenceChart(chartEl, chartInstance, displayName(conf.series), conf.mainTrack);
+      }
+
+      renderMetadataCards(conf);
+      renderDisciplineConferences(conf.discipline, conf.series);
+    }
+
+    async function loadConferenceByQuery(query: string, pushState = true) {
+      const q = query.trim().toLowerCase();
+      if (!q) return;
+
+      const matched =
+        byLookup.get(q) ||
+        indexList.find((i) => i.series.toLowerCase().startsWith(q)) ||
+        indexList.find((i) => `${i.series} ${i.fullTitle}`.toLowerCase().includes(q));
+
+      if (!matched) return;
+
+      if (loadingEl) loadingEl.classList.remove('hidden');
+      try {
+        let payload = confCache.get(matched.slug);
+        if (!payload) {
+          const res = await fetch(`/api/conferences/${encodeURIComponent(matched.slug)}.json`);
+          payload = (await res.json()) as ConferenceDetailPayload;
+          confCache.set(matched.slug, payload);
+        }
+        renderConference(payload);
+        if (pushState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('conf', payload.series);
+          history.pushState({ conf: payload.series }, '', url.toString());
+        }
+      } finally {
+        if (loadingEl) loadingEl.classList.add('hidden');
+      }
+    }
+
+    // Event wiring
+    disciplineTabsEl?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-discipline]');
+      if (!btn?.dataset.discipline) return;
+      renderDisciplineConferences(btn.dataset.discipline, activeConf?.series || '');
+    });
+
+    disciplineListEl?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-select-conf]');
+      if (!btn?.dataset.selectConf) return;
+      loadConferenceByQuery(btn.dataset.selectConf);
+    });
+
+    searchForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (searchInput?.value) {
+        loadConferenceByQuery(searchInput.value);
+        searchInput.blur();
+      }
+    });
+
+    searchInput?.addEventListener('change', () => {
+      if (searchInput.value) loadConferenceByQuery(searchInput.value);
+    });
+
+    trackButtonsEl?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-track]');
+      if (!btn?.dataset.track || !activeConf || !chartEl) return;
+      activeTrack = btn.dataset.track === 'second' ? 'second' : 'main';
+      trackButtonsEl.querySelectorAll('button[data-track]').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas'
+          : 'rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink';
+      });
+      const pts = activeTrack === 'second' ? activeConf.secondTrack : activeConf.mainTrack;
+      chartInstance = renderSingleConferenceChart(chartEl, chartInstance, displayName(activeConf.series), pts);
+    });
+
+    exportPngBtn?.addEventListener('click', () => {
+      if (!activeConf) return;
+      downloadChartPng(chartInstance, `${activeConf.slug}-stats.png`);
+    });
+
+    exportCsvBtn?.addEventListener('click', () => {
+      if (!activeConf) return;
+      const pts = activeTrack === 'second' ? activeConf.secondTrack : activeConf.mainTrack;
+      downloadCsv(
+        ['Conference', 'Track', 'Year', 'Ordinal', 'Accepted', 'Submitted', 'Acceptance Rate (%)', 'Location', 'Note'],
+        pts.map((p) => [
+          activeConf!.series,
+          activeTrack === 'second' ? activeConf!.secondTrackName : 'Research Track',
+          p.year,
+          p.ordinal,
+          p.num_acc,
+          p.num_sub,
+          p.acc_rate.toFixed(2),
+          p.location,
+          p.note,
+        ]),
+        `${activeConf.slug}-${activeTrack}-stats.csv`
+      );
+    });
+
+    copyLinkBtn?.addEventListener('click', async () => {
+      if (!activeConf) return;
+      const shareUrl = `${window.location.origin}/?conf=${encodeURIComponent(activeConf.series)}`;
+      const ok = await copyToClipboard(shareUrl);
+      if (ok && copyLinkBtn) {
+        const orig = copyLinkBtn.textContent;
+        copyLinkBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyLinkBtn.textContent = orig;
+        }, 1600);
+      }
+    });
+
+    onThemeChange(() => {
+      if (!activeConf || !chartEl) return;
+      const pts = activeTrack === 'second' ? activeConf.secondTrack : activeConf.mainTrack;
+      chartInstance = renderSingleConferenceChart(chartEl, chartInstance, displayName(activeConf.series), pts);
+    });
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => chartInstance?.resize(), 180);
+    });
+
+    window.addEventListener('popstate', (event) => {
+      const confParam = event.state?.conf || new URLSearchParams(window.location.search).get('conf') || 'AAAI';
+      loadConferenceByQuery(confParam, false);
+    });
+
+    // Initial render
+    const urlConf = new URLSearchParams(window.location.search).get('conf');
+    if (urlConf && defaultConf && urlConf.toLowerCase() !== defaultConf.series.toLowerCase()) {
+      loadConferenceByQuery(urlConf, false);
+    } else if (defaultConf) {
+      renderConference(defaultConf);
+    }
+  </script>
+</BaseLayout>

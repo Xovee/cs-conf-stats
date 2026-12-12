@@ -2,7 +2,7 @@
 
 This is the authoritative policy for researching, deciding, recording, and maintaining conference statistics in CS Conf Stats. Keep authoritative data-collection rules here. `AGENTS.md` and other project documentation may contain short operational summaries linked to this policy; synchronize affected summary text when policy changes. Keep event evidence and work status in the tracking files.
 
-Last reviewed: 2026-10-22.
+Last reviewed: 2026-12-12.
 
 ## 1. Project Scope
 
@@ -124,6 +124,14 @@ Classify each researched event into one of four states:
 7. For data, site code, build configuration, or generator changes, run `npm run build`, `npm run check`, and `git diff --check`. For Markdown-only documentation or instruction changes that do not affect generated output, run `npm run check:docs` and `git diff --check`. Reuse successful checks for the same file state; rerun affected checks after relevant changes or new failure evidence. Read-only reviews require no build.
 8. Review the full diff for accidental generated-file churn or unrelated edits.
 9. Commit and push only when the maintainer explicitly requests it.
+
+### Weekly research and independent checks
+
+Start with new decisions, newly published chair reports and proceedings, and partial records with fresh evidence. Check both the conference series site and the edition site. Rotate older gaps when time permits. In the research ledger, record which fields were checked, the primary links and relevant table, page or counting method, and what new evidence would justify another search.
+
+After local verification, give the maintainer one copyable prompt for any fields that need independent research. Include only public venue names, years, tracks, questions and evidence requirements. Withhold candidate answers and omit fields the maintainer has already settled. The maintainer runs the independent search and returns the results.
+
+Treat search snippets and model responses as leads. Open the returned sources, check their independence and scope under sections 2–4, and verify any counts before updating the data. Two models citing the same source supply one source. A newly verified adjacent field may be recorded within sections 1 and 5 even if the original question stays open. Recheck affected files and present the final changes and outstanding decisions to the maintainer. Returned results alone do not authorize a commit or push.
 
 ## 11. Changing This Policy
 

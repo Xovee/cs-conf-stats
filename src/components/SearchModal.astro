@@ -1,0 +1,226 @@
+---
+---
+
+<div
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search CS conferences"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-ink/40 px-4 pt-[10vh] backdrop-blur-xs dark:bg-black/65"
+>
+  <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-line px-4 py-3.5">
+      <svg class="h-5 w-5 shrink-0 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="global-search-input"
+        type="search"
+        placeholder="Search by acronym, title, or subfield (e.g. CVPR, NeurIPS)..."
+        autocomplete="off"
+        class="w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none"
+      />
+      <button
+        id="close-search-modal"
+        type="button"
+        class="kbd-key shrink-0 hover:border-brand hover:text-brand"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div id="global-search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-line">
+      <div class="px-4 py-8 text-center text-sm text-ink-muted">
+        Type to search across all top-tier CS conferences...
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-subtle/70 px-4 py-2.5 text-xs text-ink-muted">
+      <div class="flex items-center gap-3">
+        <span><kbd class="kbd-key">↑</kbd> <kbd class="kbd-key">↓</kbd> navigate</span>
+        <span><kbd class="kbd-key">↵</kbd> open dossier</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/conferences/" class="text-ink-secondary hover:text-brand no-underline">Browse all</a>
+        <a href="/compare/" class="text-ink-secondary hover:text-brand no-underline">Compare</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import type { SearchIndexItem } from '../lib/types';
+  import { escapeHtml } from '../lib/echarts-core';
+
+  const modal = document.getElementById('search-modal');
+  const openBtn = document.getElementById('open-search-modal');
+  const closeBtn = document.getElementById('close-search-modal');
+  const input = document.getElementById('global-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('global-search-results');
+
+  let indexCache: SearchIndexItem[] | null = null;
+  let currentMatches: SearchIndexItem[] = [];
+  let selectedIdx = 0;
+
+  async function ensureIndex(): Promise<SearchIndexItem[]> {
+    if (indexCache) return indexCache;
+    const res = await fetch('/api/search-index.json');
+    indexCache = (await res.json()) as SearchIndexItem[];
+    return indexCache;
+  }
+
+  function scoreMatch(item: SearchIndexItem, q: string): number {
+    if (!q) return 1;
+    const series = item.series.toLowerCase();
+    const full = item.fullTitle.toLowerCase();
+    const disc = `${item.discipline} ${item.disciplineLabel}`.toLowerCase();
+    const aliases = item.aliases.map((a) => a.toLowerCase());
+
+    if (series === q) return 1000;
+    if (aliases.some((a) => a === q)) return 950;
+    if (series.startsWith(q)) return 800;
+    if (aliases.some((a) => a.startsWith(q))) return 750;
+    if (series.includes(q)) return 600;
+    if (disc.includes(q)) return 400;
+    if (full.includes(q)) return 300;
+    return 0;
+  }
+
+  function renderResults(query: string) {
+    if (!resultsEl || !indexCache) return;
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+      const featured = ['AAAI', 'CVPR', 'NeurIPS', 'ICML', 'ICLR', 'ACL', 'SIGMOD', 'OSDI', 'CCS', 'CHI', 'ICSE', 'STOC'];
+      currentMatches = featured
+        .map((s) => indexCache!.find((i) => i.series === s))
+        .filter((x): x is SearchIndexItem => Boolean(x));
+    } else {
+      currentMatches = indexCache
+        .map((item) => ({ item, score: scoreMatch(item, q) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score || a.item.series.localeCompare(b.item.series))
+        .slice(0, 18)
+        .map((x) => x.item);
+    }
+
+    selectedIdx = 0;
+    paintList(q);
+  }
+
+  function paintList(query: string) {
+    if (!resultsEl) return;
+    if (currentMatches.length === 0) {
+      resultsEl.innerHTML = `<div class="px-4 py-10 text-center text-sm text-ink-muted">No conference matched "<strong>${escapeHtml(query)}</strong>".</div>`;
+      return;
+    }
+
+    const header = !query
+      ? `<div class="bg-surface-subtle/60 px-4 py-1.5 text-xs font-medium text-ink-muted">Popular Conferences</div>`
+      : '';
+
+    resultsEl.innerHTML =
+      header +
+      currentMatches
+        .map((item, idx) => {
+          const isActive = idx === selectedIdx;
+          const rateText = item.latestRate !== null ? `${item.latestRate.toFixed(1)}%` : 'N/A';
+          const yearText = item.latestYear ? `${item.latestYear}` : '';
+          return `
+            <a
+              href="/conferences/${encodeURIComponent(item.slug)}/"
+              data-result-index="${idx}"
+              class="flex items-center justify-between gap-4 px-4 py-3 no-underline transition-colors ${
+                isActive ? 'bg-brand-soft' : 'hover:bg-surface-subtle/70'
+              }"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-ink">${escapeHtml(item.series)}</span>
+                  <span class="rounded bg-surface-subtle px-2 py-0.5 text-xs font-medium text-ink-secondary">${escapeHtml(item.discipline)}</span>
+                  ${item.aliases.length > 0 ? `<span class="text-xs text-ink-muted">aka ${escapeHtml(item.aliases.join(', '))}</span>` : ''}
+                </div>
+                <div class="mt-0.5 truncate text-xs text-ink-secondary">${escapeHtml(item.fullTitle)}</div>
+              </div>
+              <div class="shrink-0 text-right font-mono text-xs tabular-nums">
+                <div class="font-semibold text-brand">${escapeHtml(rateText)}</div>
+                <div class="text-[11px] text-ink-muted">${escapeHtml(yearText)}</div>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+  }
+
+  async function openModal() {
+    if (!modal || !input) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    input.value = '';
+    input.focus();
+    await ensureIndex();
+    renderResults('');
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  input?.addEventListener('input', () => renderResults(input.value));
+
+  document.addEventListener('keydown', (e) => {
+    const isModalOpen = modal && !modal.classList.contains('hidden');
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isModalOpen) closeModal();
+      else openModal();
+      return;
+    }
+
+    if (
+      !isModalOpen &&
+      e.key === '/' &&
+      !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement?.tagName || '').toUpperCase())
+    ) {
+      e.preventDefault();
+      openModal();
+      return;
+    }
+
+    if (!isModalOpen) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (currentMatches.length > 0) {
+        selectedIdx = (selectedIdx + 1) % currentMatches.length;
+        paintList(input?.value || '');
+        resultsEl?.querySelector(`[data-result-index="${selectedIdx}"]`)?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (currentMatches.length > 0) {
+        selectedIdx = (selectedIdx - 1 + currentMatches.length) % currentMatches.length;
+        paintList(input?.value || '');
+        resultsEl?.querySelector(`[data-result-index="${selectedIdx}"]`)?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter' && currentMatches[selectedIdx]) {
+      e.preventDefault();
+      window.location.href = `/conferences/${encodeURIComponent(currentMatches[selectedIdx].slug)}/`;
+    }
+  });
+</script>

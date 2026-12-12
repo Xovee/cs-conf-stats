@@ -1,0 +1,28 @@
+---
+import { SITE_URL } from '../lib/conferences';
+
+export interface Props {
+  target: string;
+  label: string;
+}
+
+const { target, label } = Astro.props;
+const canonicalUrl = `${SITE_URL}${target}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{label} | CS Conf Stats</title>
+  </head>
+  <body>
+    <p>
+      This conference page has moved to <a href={target}>{label}</a>.
+    </p>
+  </body>
+</html>

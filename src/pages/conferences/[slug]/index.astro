@@ -1,0 +1,548 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RedirectPage from '../../../components/RedirectPage.astro';
+import {
+  buildEditionTableRows,
+  displaySeriesName,
+  formatNumber,
+  formatRate,
+  getAllConferenceDetails,
+  getLegacySlugs,
+  getRawConferences,
+  SITE_URL,
+} from '../../../lib/conferences';
+import type { ConferenceDetailPayload } from '../../../lib/types';
+
+type CanonicalProps = {
+  isRedirect: false;
+  conference: ConferenceDetailPayload;
+  peers: ConferenceDetailPayload[];
+};
+
+type RedirectProps = {
+  isRedirect: true;
+  redirectTarget: string;
+  label: string;
+};
+
+type Props = CanonicalProps | RedirectProps;
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const details = getAllConferenceDetails();
+  const rawBySeries = new Map(getRawConferences().map((r) => [r.series, r]));
+  const paths: Array<{ params: { slug: string }; props: Props }> = [];
+
+  for (const conference of details) {
+    const peers = details.filter((c) => c.discipline === conference.discipline && c.series !== conference.series);
+    paths.push({
+      params: { slug: conference.slug },
+      props: { isRedirect: false, conference, peers },
+    });
+
+    const raw = rawBySeries.get(conference.series);
+    if (raw) {
+      for (const legacySlug of getLegacySlugs(raw, conference.slug)) {
+        paths.push({
+          params: { slug: legacySlug },
+          props: {
+            isRedirect: true,
+            redirectTarget: `/conferences/${conference.slug}/`,
+            label: conference.series,
+          },
+        });
+      }
+    }
+  }
+
+  return paths;
+};
+
+const props = Astro.props as Props;
+const conference = props.isRedirect ? null : props.conference;
+const peers = props.isRedirect ? [] : props.peers;
+const redirectTarget = props.isRedirect ? props.redirectTarget : '';
+const redirectLabel = props.isRedirect ? props.label : '';
+
+const label = conference ? displaySeriesName(conference.series) : '';
+const latest = conference?.latestComplete ?? null;
+const trend = conference?.submissionTrend ?? null;
+const hasSecondTrack = Boolean(conference && conference.secondTrackName && conference.secondTrack.length > 0);
+const comparePeersUrl = conference
+  ? `/compare/?confs=${encodeURIComponent([conference.series, ...peers.slice(0, 3).map((p) => p.series)].join(','))}`
+  : '/compare/';
+
+const title = conference
+  ? `${label} Acceptance Rate & Submissions (${conference.fullTitle}) | CS Conf Stats`
+  : `${redirectLabel} | CS Conf Stats`;
+
+const description = conference
+  ? latest
+    ? `${label} (${conference.fullTitle}) historical acceptance rates and submissions. In ${latest.year}, ${label} accepted ${formatNumber(latest.num_acc)} of ${formatNumber(latest.num_sub)} papers (${formatRate(latest.acc_rate)}).`
+    : `${label} (${conference.fullTitle}) historical conference statistics, editions, and venue records in CS Conf Stats.`
+  : '';
+
+const canonicalPath = conference ? `/conferences/${conference.slug}/` : redirectTarget;
+const confJson = conference ? JSON.stringify(conference).replace(/</g, '\\u003c') : '';
+const tableRows = conference ? buildEditionTableRows(conference) : [];
+const editionFootnotes = tableRows.filter((row) => row.noteIndex !== null);
+
+const jsonLd: Array<Record<string, unknown>> = conference
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: `${label} Acceptance Rate and Submission Statistics`,
+        description,
+        url: `${SITE_URL}${canonicalPath}`,
+        creator: {
+          '@type': 'Person',
+          name: 'Xovee Xu',
+          url: 'https://www.xoveexu.com',
+        },
+        isAccessibleForFree: true,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Conferences', item: `${SITE_URL}/conferences/` },
+          { '@type': 'ListItem', position: 3, name: label, item: `${SITE_URL}${canonicalPath}` },
+        ],
+      },
+    ]
+  : [];
+---
+
+{props.isRedirect && <RedirectPage target={redirectTarget} label={redirectLabel} />}
+{!props.isRedirect && conference && (
+  <BaseLayout
+    title={title}
+    description={description}
+    canonicalPath={canonicalPath}
+    activeNav="conferences"
+    jsonLd={jsonLd}
+  >
+    <section class="border-b border-line bg-surface/65">
+      <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+        <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-sm font-medium text-ink-muted">
+          <a href="/" class="text-ink-secondary hover:text-brand no-underline">Home</a>
+          <span aria-hidden="true" class="text-ink-muted/60">›</span>
+          <a href="/conferences/" class="text-ink-secondary hover:text-brand no-underline">Conferences</a>
+          <span aria-hidden="true" class="text-ink-muted/60">›</span>
+          <span class="text-ink">{label}</span>
+        </nav>
+
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 class="font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+              {label} Acceptance Rate &amp; Statistics
+            </h1>
+            <p class="mt-2 text-base text-ink-secondary sm:text-lg">
+              {conference.fullTitle}
+              <span class="mx-2 text-ink-muted/60">·</span>
+              <span>{conference.discipline}</span>
+              {conference.foundingYear && (
+                <>
+                  <span class="mx-2 text-ink-muted/60">·</span>
+                  <span class="tabular-nums">Since {conference.foundingYear}</span>
+                </>
+              )}
+            </p>
+            {conference.aliases.length > 0 && (
+              <p class="mt-1 text-sm text-ink-muted">
+                Also known as {conference.aliases.join(', ')}
+              </p>
+            )}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={comparePeersUrl}
+              class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
+            >
+              Compare with {conference.discipline} Peers →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* Unified KPI + Interactive Chart Card (matching Explorer) */}
+      <section class="editorial-card overflow-hidden">
+        {/* KPI Strip */}
+        <div class="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              Latest Rate {latest ? `(${latest.year})` : ''}
+            </div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums">
+              {formatRate(latest?.acc_rate, 1)}
+            </div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">
+              {latest ? `${formatNumber(latest.num_acc)} / ${formatNumber(latest.num_sub)}` : 'Partial data only'}
+            </div>
+          </div>
+
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              {conference.recentFiveCount}-Event Avg
+            </div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
+              {formatRate(conference.recentFiveAvgRate, 1)}
+            </div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">
+              All-time avg: {formatRate(conference.overallAvgRate, 1)}
+            </div>
+          </div>
+
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              Submission Trend
+            </div>
+            <div
+              class:list={[
+                'mt-1.5 font-mono text-2xl font-bold tabular-nums',
+                !trend ? 'text-ink-muted' : trend.delta >= 0 ? 'text-accent' : 'text-emerald-600 dark:text-emerald-400',
+              ]}
+            >
+              {trend ? `${trend.delta >= 0 ? '+' : ''}${trend.percentChange.toFixed(1)}%` : 'N/A'}
+            </div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">
+              {trend ? `${trend.baselineYear}–${trend.latestYear}: ${formatNumber(trend.baselineSubmissions)} → ${formatNumber(trend.latestSubmissions)}` : 'Insufficient history'}
+            </div>
+          </div>
+
+          <div class="bg-surface px-5 py-4">
+            <div class="text-sm font-medium text-ink-secondary">
+              Recorded History
+            </div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
+              {conference.totalEvents} <span class="text-sm font-normal text-ink-muted">editions</span>
+            </div>
+            <div class="mt-1 text-sm text-ink-muted tabular-nums">
+              {formatNumber(conference.totalAccepted)} accepted papers
+            </div>
+          </div>
+        </div>
+
+        {/* Chart Area */}
+        <div class="px-4 py-5 sm:px-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div id="dossier-track-buttons" class="flex flex-wrap items-center gap-2">
+              {hasSecondTrack ? (
+                <div class="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-subtle/70 p-1">
+                  <button type="button" data-track="main" class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas">
+                    Research Track
+                  </button>
+                  <button type="button" data-track="second" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">
+                    {conference.secondTrackName}
+                  </button>
+                </div>
+              ) : (
+                <div class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-subtle/70 px-3 py-1.5 text-sm font-semibold text-ink">
+                  <span class="h-2 w-2 rounded-full bg-brand"></span>
+                  <span>Main Research Track</span>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="hidden text-sm text-ink-muted md:inline">
+                Hover bars for exact counts, location &amp; notes
+              </span>
+              <button
+                id="dossier-export-png"
+                type="button"
+                class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+                title="Download high-res PNG chart"
+              >
+                PNG
+              </button>
+              <button
+                id="dossier-export-csv"
+                type="button"
+                class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+                title="Download conference CSV"
+              >
+                CSV
+              </button>
+            </div>
+          </div>
+          <div id="dossier-chart" class="h-[400px] w-full sm:h-[450px]"></div>
+        </div>
+      </section>
+
+      {/* Historical Table */}
+      <section class="mt-8">
+        <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="font-editorial text-2xl font-semibold text-ink">Edition-by-Edition Archive</h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              Select any edition row to view its dedicated archive page, venue details, and year-over-year change.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Edition</th>
+                  <th class="text-right">Accepted</th>
+                  <th class="text-right">Submitted</th>
+                  <th class="text-right">Acceptance Rate</th>
+                  {hasSecondTrack && <th class="text-right">{conference.secondTrackName}</th>}
+                  <th>Location</th>
+                  <th class="w-8" aria-label="View edition"></th>
+                </tr>
+              </thead>
+              <tbody id="dossier-editions-body">
+                {tableRows.map((row) => (
+                  <tr
+                    data-edition-row
+                    data-href={`/conferences/${conference.slug}/${row.ev.year}/`}
+                    class:list={['group cursor-pointer', row.isLatest && 'bg-accent-soft/45']}
+                  >
+                    <th scope="row" class="font-mono text-sm font-semibold whitespace-nowrap">
+                      <a href={`/conferences/${conference.slug}/${row.ev.year}/`} class="text-brand group-hover:underline no-underline">
+                        {row.ev.year}
+                      </a>
+                      {row.noteIndex !== null && (
+                        <a
+                          href={`#edition-note-${row.noteIndex}`}
+                          title={row.noteText}
+                          aria-label={`Footnote ${row.noteIndex} for ${row.ev.year}`}
+                          class="ml-1 align-super font-mono text-xs font-semibold text-accent hover:underline no-underline"
+                        >
+                          [{row.noteIndex}]
+                        </a>
+                      )}
+                    </th>
+                    <td class="font-mono text-sm text-ink-muted whitespace-nowrap">{row.ev.ordinal || '—'}</td>
+                    <td class="text-right font-mono text-sm tabular-nums">{row.accText}</td>
+                    <td class="text-right font-mono text-sm tabular-nums">{row.subText}</td>
+                    <td class="text-right whitespace-nowrap">
+                      {row.rateText ? (
+                        <span class="rate-chip">{row.rateText}</span>
+                      ) : (
+                        <span class="font-mono text-sm text-ink-muted">Partial</span>
+                      )}
+                    </td>
+                    {hasSecondTrack && (
+                      <td class="text-right font-mono text-sm text-ink-secondary tabular-nums whitespace-nowrap">
+                        {row.secText}
+                      </td>
+                    )}
+                    <td class="text-sm text-ink-secondary whitespace-nowrap">
+                      {row.ev.location || '—'}
+                      {row.ev.location_status === 'announced' && (
+                        <span class="ml-1.5 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                          Announced
+                        </span>
+                      )}
+                    </td>
+                    <td class="w-8 text-right whitespace-nowrap">
+                      <span
+                        aria-hidden="true"
+                        class="inline-flex items-center text-ink-muted/45 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-brand"
+                      >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14" />
+                          <path d="m13 6 6 6-6 6" />
+                        </svg>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {editionFootnotes.length > 0 && (
+            <details id="edition-footnotes" class="border-t border-line bg-surface-subtle/35 px-4 py-3 text-sm text-ink-secondary sm:px-5">
+              <summary class="cursor-pointer select-none text-sm font-semibold text-ink-secondary hover:text-brand">
+                Edition Footnotes ({editionFootnotes.length})
+              </summary>
+              <ol class="mt-2.5 space-y-1.5">
+                {editionFootnotes.map((row) => (
+                  <li id={`edition-note-${row.noteIndex}`} class="leading-relaxed">
+                    <span class="font-mono font-semibold text-accent">[{row.noteIndex}]</span>{' '}
+                    <a href={`/conferences/${conference.slug}/${row.ev.year}/`} class="font-mono font-semibold text-ink hover:text-brand no-underline">
+                      {row.ev.year}
+                    </a>
+                    : {row.noteText}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </section>
+
+      {/* Metadata & Related Venues */}
+      <section class="mt-8 grid gap-5 lg:grid-cols-3">
+        <div class="editorial-card p-6 lg:col-span-2">
+          <h2 class="font-editorial text-xl font-semibold text-ink">Conference Profile &amp; Sources</h2>
+          <dl class="mt-4 grid gap-4 sm:grid-cols-2 text-sm">
+            {conference.parentOrgs.length > 0 && (
+              <div>
+                <dt class="text-sm font-semibold text-ink-secondary">Parent Organization</dt>
+                <dd class="mt-1 text-ink">{conference.parentOrgs.join(', ')}</dd>
+              </div>
+            )}
+            <div>
+              <dt class="text-sm font-semibold text-ink-secondary">Primary Subfield</dt>
+              <dd class="mt-1 text-ink">{conference.disciplineLabel}</dd>
+            </div>
+            {conference.mainDisciplines.length > 0 && (
+              <div class="sm:col-span-2">
+                <dt class="text-sm font-semibold text-ink-secondary">Research Areas</dt>
+                <dd class="mt-2 flex flex-wrap gap-2">
+                  {conference.mainDisciplines.map((d) => (
+                    <span class="rounded-md bg-brand-soft px-2.5 py-1 text-sm font-semibold text-brand">{d}</span>
+                  ))}
+                  {conference.otherDisciplines.map((d) => (
+                    <span class="rounded-md bg-accent-soft px-2.5 py-1 text-sm font-medium text-accent">{d}</span>
+                  ))}
+                </dd>
+              </div>
+            )}
+            {(conference.websites.length > 0 || conference.proceedings.length > 0) && (
+              <div class="sm:col-span-2">
+                <dt class="text-sm font-semibold text-ink-secondary">Official Websites &amp; Proceedings</dt>
+                <dd class="mt-1.5 space-y-1.5">
+                  {[...conference.websites, ...conference.proceedings].map((url) => (
+                    <a href={url} target="_blank" rel="noopener noreferrer" class="block truncate text-sm text-brand hover:underline">
+                      {url}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
+            {conference.note && (
+              <div class="sm:col-span-2">
+                <dt class="text-sm font-semibold text-ink-secondary">Note</dt>
+                <dd class="mt-1 text-ink-secondary leading-relaxed">{conference.note}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <div class="editorial-card p-6">
+          <h2 class="font-editorial text-xl font-semibold text-ink">Related in {conference.discipline}</h2>
+          <p class="mt-1 text-sm text-ink-muted">Other tracked venues in {conference.disciplineLabel}</p>
+          <ul class="mt-4 space-y-2">
+            {peers.map((peer) => (
+              <li>
+                <a
+                  href={`/conferences/${peer.slug}/`}
+                  class="flex items-center justify-between rounded-lg border border-line px-3.5 py-2.5 text-sm transition hover:border-brand hover:bg-brand-soft/40 no-underline"
+                >
+                  <span class="font-semibold text-ink">{displaySeriesName(peer.series)}</span>
+                  <span class="font-mono text-sm text-brand tabular-nums">
+                    {peer.latestComplete ? `${peer.latestComplete.acc_rate.toFixed(1)}% (${peer.latestComplete.year})` : 'View →'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <script id="dossier-conference-data" type="application/json" set:html={confJson} />
+  </BaseLayout>
+)}
+
+<script>
+  import type { ConferenceDetailPayload } from '../../../lib/types';
+  import { onThemeChange, type EChartsInstance } from '../../../lib/echarts-core';
+  import { renderSingleConferenceChart } from '../../../lib/conference-chart-renderer';
+  import { downloadChartPng, downloadCsv } from '../../../lib/export-utils';
+
+  const dataEl = document.getElementById('dossier-conference-data');
+  const chartEl = document.getElementById('dossier-chart') as HTMLElement | null;
+  const trackBtns = document.getElementById('dossier-track-buttons');
+  const pngBtn = document.getElementById('dossier-export-png');
+  const csvBtn = document.getElementById('dossier-export-csv');
+
+  if (dataEl && chartEl) {
+    const conf = JSON.parse(dataEl.textContent || '{}') as ConferenceDetailPayload;
+    let currentTrack: 'main' | 'second' = 'main';
+    const displayLabel = conf.series === 'CODES-ISSS' ? 'CODES+ISSS' : conf.series;
+    let chart: EChartsInstance | null = null;
+
+    const draw = () => {
+      const pts = currentTrack === 'second' ? conf.secondTrack : conf.mainTrack;
+      chart = renderSingleConferenceChart(chartEl, chart, displayLabel, pts);
+    };
+
+    draw();
+
+    trackBtns?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-track]');
+      if (!btn?.dataset.track) return;
+      currentTrack = btn.dataset.track === 'second' ? 'second' : 'main';
+      trackBtns.querySelectorAll('button[data-track]').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas'
+          : 'rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink';
+      });
+      draw();
+    });
+
+    pngBtn?.addEventListener('click', () => downloadChartPng(chart, `${conf.slug}-stats.png`));
+    csvBtn?.addEventListener('click', () => {
+      const pts = currentTrack === 'second' ? conf.secondTrack : conf.mainTrack;
+      downloadCsv(
+        ['Conference', 'Track', 'Year', 'Ordinal', 'Accepted', 'Submitted', 'Acceptance Rate (%)', 'Location', 'Note'],
+        pts.map((p) => [
+          conf.series,
+          currentTrack === 'second' ? conf.secondTrackName : 'Research Track',
+          p.year,
+          p.ordinal,
+          p.num_acc,
+          p.num_sub,
+          p.acc_rate.toFixed(2),
+          p.location,
+          p.note,
+        ]),
+        `${conf.slug}-${currentTrack}-stats.csv`
+      );
+    });
+
+    onThemeChange(draw);
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => chart?.resize(), 180);
+    });
+
+    const footnotesDetails = document.getElementById('edition-footnotes') as HTMLDetailsElement | null;
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#edition-note-"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (footnotesDetails) footnotesDetails.open = true;
+      });
+    });
+
+    const editionsBody = document.getElementById('dossier-editions-body');
+    editionsBody?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      const row = target.closest<HTMLTableRowElement>('tr[data-edition-row]');
+      const href = row?.dataset.href;
+      if (!href) return;
+      if (e.metaKey || e.ctrlKey) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = href;
+      }
+    });
+  }
+</script>

@@ -18,16 +18,22 @@ Do not reconstruct policy from old chat history or individual event notes. Use t
 - Every location must use the exact canonical display form in `data/locations.json`, after the event location itself has been verified from an official source.
 - For comparable counts differing by at most three papers, choose a supported source under policy section 4 and document the choice and discrepancy in the ledger and event note. Surface larger unresolved differences or ambiguous scopes to the user; leave only the affected fields unresolved and continue independent work within the requested scope.
 
+## Weekly Updates
+
+- Run one independent project conversation each Saturday at 15:00 Asia/Shanghai. Codex (Astra 6.3 High, Standard) owns research, decisions, local edits and verification. Resume from the latest ledger entry and available run memory. Follow the [weekly research workflow](./docs/data-collection-policy.md#weekly-research-and-independent-checks).
+- Finish local research, edits and checks first. For unresolved questions worth a second search, end the weekly report with one self-contained, copyable prompt for Gemini 4 Neon High. The maintainer sends it to AGY manually and brings the reply back. Never invoke AGY or Gemini automatically. If no follow-up is needed, say so and omit the prompt.
+- When the maintainer returns the reply, reopen the sources, reconcile evidence, update verified fields locally and rerun affected checks. Summarize the final diff, including candidate values and reasons for any decisions left to the maintainer. Wait for explicit approval before committing. Push or deploy only on explicit request. Do not stage or publish during scheduled runs.
+
 ## Editing Boundaries
 
-- Edit source data and source files; regenerate derived output with `npm run build` when the change affects it.
-- Do not hand-edit `conferences/`, `sitemap.xml`, `robots.txt`, or `output.css`; they are generated.
+- Edit source data (`data/`) and Astro source files (`src/`, `public/`); regenerate static output in `dist/` with `npm run build` when the change affects it.
+- Do not hand-edit `dist/` or commit generated build output (`dist/`, `.astro/`, `conferences/`, `sitemap.xml`, `robots.txt`, `output.css`); CI builds `dist/` and syncs it to deployment.
 - Keep authoritative data-collection rules in `docs/data-collection-policy.md`. This file may contain a short operational summary linked to the policy; synchronize affected summary text when policy changes. Keep `Need-Check.md` operational and `If-You-Know.md` public-facing, with event evidence and work status in the tracking files.
 - Preserve unrelated user changes in a dirty worktree.
 - Commit or push only when the user explicitly asks.
 
 ## Verification
 
-- For data, site code, build configuration, or generator changes, run `npm run build`, `npm run check`, and `git diff --check`, then review the resulting diff, including generated output.
+- For data, site code, build configuration, or generator changes, run `npm run build`, `npm run check`, and `git diff --check`, then review the resulting diff.
 - For Markdown-only documentation or instruction changes that do not affect generated output, run `npm run check:docs` and `git diff --check`, and review the changed text.
 - Reuse successful checks for the same file state; rerun affected checks after relevant changes or new failure evidence. Read-only reviews require no build.

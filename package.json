@@ -1,16 +1,16 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "npm run build:seo && npm run build:css",
-    "build:css": "tailwindcss -i ./src/input.css -o ./output.css",
-    "build:seo": "node ./scripts/generate-seo-pages.js",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./output.css --watch",
-    "check:js": "node --check ./src/js/main.js && node --check ./src/js/fun.js",
-    "check:docs": "node ./scripts/check-docs.js",
-    "check:data": "node ./scripts/check-data.js",
-    "check:locations": "node ./scripts/check-locations.js",
-    "check:seo": "node ./scripts/check-seo.js",
-    "check": "npm run check:js && npm run check:docs && npm run check:data && npm run check:locations && npm run check:seo"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:types": "astro check",
+    "check:docs": "node ./scripts/check-docs.cjs",
+    "check:data": "node ./scripts/check-data.cjs",
+    "check:locations": "node ./scripts/check-locations.cjs",
+    "check:seo": "node ./scripts/check-seo.cjs",
+    "check": "npm run check:types && npm run check:docs && npm run check:data && npm run check:locations && npm run check:seo"
   },
   "overrides": {
     "minimatch": "^10.2.3",
@@ -19,6 +19,17 @@
     "yaml": "^2.8.3"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "echarts": "^6.1.0"
   }
 }

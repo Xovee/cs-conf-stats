@@ -1,0 +1,309 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RedirectPage from '../../../components/RedirectPage.astro';
+import {
+  describeEventSummary,
+  displaySeriesName,
+  formatNumber,
+  formatTrackSummary,
+  getAllConferenceDetails,
+  getLegacySlugs,
+  getRawConferences,
+  isCompleteTrack,
+  isKnownCount,
+  SITE_URL,
+} from '../../../lib/conferences';
+import type { ConferenceDetailPayload, YearlyEvent } from '../../../lib/types';
+
+type CanonicalProps = {
+  isRedirect: false;
+  conference: ConferenceDetailPayload;
+  event: YearlyEvent;
+  prevEvent: YearlyEvent | null;
+  nextEvent: YearlyEvent | null;
+};
+
+type RedirectProps = {
+  isRedirect: true;
+  redirectTarget: string;
+  label: string;
+};
+
+type Props = CanonicalProps | RedirectProps;
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const details = getAllConferenceDetails();
+  const rawBySeries = new Map(getRawConferences().map((r) => [r.series, r]));
+  const paths: Array<{ params: { slug: string; year: string }; props: Props }> = [];
+
+  for (const conference of details) {
+    const eventsDesc = conference.allEvents;
+    for (let i = 0; i < eventsDesc.length; i += 1) {
+      const event = eventsDesc[i];
+      const nextEvent = i > 0 ? eventsDesc[i - 1] : null;
+      const prevEvent = i < eventsDesc.length - 1 ? eventsDesc[i + 1] : null;
+
+      paths.push({
+        params: { slug: conference.slug, year: String(event.year) },
+        props: {
+          isRedirect: false,
+          conference,
+          event,
+          prevEvent,
+          nextEvent,
+        },
+      });
+    }
+
+    const raw = rawBySeries.get(conference.series);
+    if (raw) {
+      for (const legacySlug of getLegacySlugs(raw, conference.slug)) {
+        for (const event of conference.allEvents) {
+          paths.push({
+            params: { slug: legacySlug, year: String(event.year) },
+            props: {
+              isRedirect: true,
+              redirectTarget: `/conferences/${conference.slug}/${event.year}/`,
+              label: `${conference.series} ${event.year}`,
+            },
+          });
+        }
+      }
+    }
+  }
+
+  return paths;
+};
+
+const props = Astro.props as Props;
+const conference = props.isRedirect ? null : props.conference;
+const event = props.isRedirect ? null : props.event;
+const prevEvent = props.isRedirect ? null : props.prevEvent;
+const nextEvent = props.isRedirect ? null : props.nextEvent;
+const redirectTarget = props.isRedirect ? props.redirectTarget : '';
+const redirectLabel = props.isRedirect ? props.label : '';
+
+const label = conference ? displaySeriesName(conference.series) : '';
+const summary = conference && event ? describeEventSummary(conference, event) : '';
+const title = conference && event
+  ? `${label} ${event.year} Acceptance Rate & Submissions | CS Conf Stats`
+  : `${redirectLabel} | CS Conf Stats`;
+const description = conference && event
+  ? `${summary} Browse full ${label} historical statistics on CS Conf Stats.`
+  : '';
+const canonicalPath = conference && event ? `/conferences/${conference.slug}/${event.year}/` : redirectTarget;
+
+const complete = Boolean(event && isCompleteTrack(event.main_track));
+const rate = complete && event ? (event.main_track!.num_acc! / event.main_track!.num_sub!) * 100 : null;
+const rejected = complete && event ? event.main_track!.num_sub! - event.main_track!.num_acc! : null;
+
+const prevComplete = prevEvent && isCompleteTrack(prevEvent.main_track) ? prevEvent : null;
+const yoySubChange =
+  complete && event && prevComplete
+    ? ((event.main_track!.num_sub! - prevComplete.main_track!.num_sub!) / prevComplete.main_track!.num_sub!) * 100
+    : null;
+const yoyRateDiff =
+  rate !== null && prevComplete
+    ? rate - (prevComplete.main_track!.num_acc! / prevComplete.main_track!.num_sub!) * 100
+    : null;
+
+const secondTrackText = formatTrackSummary(event?.second_track, 'N/A');
+
+const jsonLd: Array<Record<string, unknown>> =
+  conference && event
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Dataset',
+          name: `${label} ${event.year} Acceptance Rate and Submissions`,
+          description: summary,
+          url: `${SITE_URL}${canonicalPath}`,
+          temporalCoverage: String(event.year),
+          isPartOf: `${SITE_URL}/conferences/${conference.slug}/`,
+          isAccessibleForFree: true,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Conferences', item: `${SITE_URL}/conferences/` },
+            { '@type': 'ListItem', position: 3, name: label, item: `${SITE_URL}/conferences/${conference.slug}/` },
+            { '@type': 'ListItem', position: 4, name: String(event.year), item: `${SITE_URL}${canonicalPath}` },
+          ],
+        },
+      ]
+    : [];
+---
+
+{props.isRedirect && <RedirectPage target={redirectTarget} label={redirectLabel} />}
+{!props.isRedirect && conference && event && (
+  <BaseLayout
+    title={title}
+    description={description}
+    canonicalPath={canonicalPath}
+    activeNav="conferences"
+    jsonLd={jsonLd}
+  >
+    <section class="border-b border-line bg-surface/65">
+      <div class="mx-auto max-w-5xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+        <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-sm font-medium text-ink-muted">
+          <a href="/" class="text-ink-secondary hover:text-brand no-underline">Home</a>
+          <span aria-hidden="true" class="text-ink-muted/60">›</span>
+          <a href="/conferences/" class="text-ink-secondary hover:text-brand no-underline">Conferences</a>
+          <span aria-hidden="true" class="text-ink-muted/60">›</span>
+          <a href={`/conferences/${conference.slug}/`} class="text-ink-secondary hover:text-brand no-underline">{label}</a>
+          <span aria-hidden="true" class="text-ink-muted/60">›</span>
+          <span class="font-mono text-ink">{event.year}</span>
+        </nav>
+
+        <h1 class="font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {label} {event.year} Acceptance Rate &amp; Statistics
+        </h1>
+        <p class="mt-2 text-sm text-ink-muted">
+          {conference.fullTitle}
+          <span class="mx-2 text-ink-muted/60">·</span>
+          <span>{conference.discipline}</span>
+          {event.ordinal && (
+            <>
+              <span class="mx-2 text-ink-muted/60">·</span>
+              <span>{event.ordinal} Edition</span>
+            </>
+          )}
+        </p>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-secondary">{summary}</p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <a
+            href={`/conferences/${conference.slug}/`}
+            class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
+          >
+            ← Full {label} Archive
+          </a>
+          {prevEvent && (
+            <a
+              href={`/conferences/${conference.slug}/${prevEvent.year}/`}
+              class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+            >
+              ← {prevEvent.year}
+            </a>
+          )}
+          {nextEvent && (
+            <a
+              href={`/conferences/${conference.slug}/${nextEvent.year}/`}
+              class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+            >
+              {nextEvent.year} →
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="editorial-card p-5 border-l-4 border-l-brand">
+          <div class="text-sm font-medium text-ink-secondary">Acceptance Rate</div>
+          <div class="mt-1.5 font-mono text-3xl font-bold text-brand tabular-nums">
+            {rate !== null ? `${rate.toFixed(1)}%` : 'N/A'}
+          </div>
+          {yoyRateDiff !== null && prevComplete && (
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {yoyRateDiff >= 0 ? '+' : ''}{yoyRateDiff.toFixed(1)} pts vs {prevComplete.year}
+            </div>
+          )}
+        </div>
+
+        <div class="editorial-card p-5">
+          <div class="text-sm font-medium text-ink-secondary">Accepted Papers</div>
+          <div class="mt-1.5 font-mono text-3xl font-bold text-accent tabular-nums">
+            {isKnownCount(event.main_track?.num_acc) ? formatNumber(event.main_track!.num_acc) : 'N/A'}
+          </div>
+          {rejected !== null && (
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {formatNumber(rejected)} rejected
+            </div>
+          )}
+        </div>
+
+        <div class="editorial-card p-5">
+          <div class="text-sm font-medium text-ink-secondary">Submissions</div>
+          <div class="mt-1.5 font-mono text-3xl font-bold text-ink tabular-nums">
+            {isKnownCount(event.main_track?.num_sub) ? formatNumber(event.main_track!.num_sub) : 'N/A'}
+          </div>
+          {yoySubChange !== null && prevComplete && (
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {yoySubChange >= 0 ? '+' : ''}{yoySubChange.toFixed(1)}% vs {prevComplete.year}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <section class="mt-6 editorial-card p-6">
+        <h2 class="font-editorial text-xl font-semibold text-ink">Edition Details</h2>
+        <dl class="mt-4 grid gap-4 sm:grid-cols-2 text-sm">
+          <div>
+            <dt class="text-sm font-semibold text-ink-secondary">Conference</dt>
+            <dd class="mt-1 text-ink">
+              <a href={`/conferences/${conference.slug}/`} class="font-semibold text-brand hover:underline">
+                {label}
+              </a>{' '}
+              — {conference.fullTitle}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-ink-secondary">Location</dt>
+            <dd class="mt-1 text-ink">
+              {event.location || 'Not recorded'}
+              {event.location_status === 'announced' && (
+                <span class="ml-2 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                  Announced
+                </span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-ink-secondary">Main Track Scope</dt>
+            <dd class="mt-1 text-ink">{event.main_track?.track_name || 'Main Research / Full Paper Track'}</dd>
+          </div>
+          {event.second_track && (
+            <div>
+              <dt class="text-sm font-semibold text-ink-secondary">
+                {conference.secondTrackName || 'Second Track'}
+              </dt>
+              <dd class="mt-1 font-mono text-ink tabular-nums">{secondTrackText}</dd>
+            </div>
+          )}
+          {event.note && (
+            <div class="sm:col-span-2">
+              <dt class="text-sm font-semibold text-ink-secondary">Data Note</dt>
+              <dd class="mt-1 text-ink-secondary leading-relaxed">{event.note}</dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      {/* All Years Navigation */}
+      <section class="mt-6 editorial-card p-6">
+        <h2 class="font-editorial text-xl font-semibold text-ink">All Recorded {label} Years</h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {conference.allEvents.map((yr) => (
+            <a
+              href={`/conferences/${conference.slug}/${yr.year}/`}
+              aria-current={yr.year === event.year ? 'page' : undefined}
+              class:list={[
+                'rounded-lg border px-3 py-1.5 font-mono text-sm font-medium transition no-underline',
+                yr.year === event.year
+                  ? 'border-brand bg-brand text-white dark:text-canvas'
+                  : 'border-line bg-canvas text-ink-secondary hover:border-brand hover:text-brand',
+              ]}
+            >
+              {yr.year}
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </BaseLayout>
+)}

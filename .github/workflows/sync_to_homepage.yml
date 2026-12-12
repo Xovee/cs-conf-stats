@@ -24,15 +24,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build generated assets
+      - name: Build static site
         run: npm run build
 
-      - name: Check source, data, and generated SEO pages
+      - name: Run quality, data, location, and SEO checks
         run: npm run check
-
-      - name: Verify generated assets are current
-        run: |
-          git diff --exit-code -- output.css conferences sitemap.xml robots.txt
 
       - name: Checkout xoveexu-com@csconfstats
         uses: actions/checkout@v6
@@ -42,12 +38,11 @@ jobs:
           token: ${{ secrets.GH_PAT }}
           path: xoveexu-com
 
-      - name: Sync files
+      - name: Sync built site
         run: |
           rsync -av --delete \
             --exclude='.git' \
-            --exclude='xoveexu-com/**' \
-            ./ xoveexu-com/
+            ./dist/ xoveexu-com/
 
       - name: Commit & push
         working-directory: xoveexu-com

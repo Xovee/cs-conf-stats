@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  displaySeriesName,
+  formatNumber,
+  formatRate,
+  getAllConferenceDetails,
+  getDisciplineGroups,
+  getGlobalSummaryCounts,
+  SITE_URL,
+} from '../../lib/conferences';
+
+const conferences = getAllConferenceDetails();
+const disciplineGroups = getDisciplineGroups();
+const { totalConferences, totalEvents, totalDisciplines } = getGlobalSummaryCounts();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Computer Science Conference Acceptance Rates Directory',
+  url: `${SITE_URL}/conferences/`,
+  description: `Searchable directory of ${totalConferences} top-tier computer science conferences with acceptance rates, submission counts, and trends.`,
+  numberOfItems: totalConferences,
+};
+---
+
+<BaseLayout
+  title="All Computer Science Conferences — Acceptance Rates Directory | CS Conf Stats"
+  description={`Browse and filter ${totalConferences} top-tier computer science conferences across ${totalDisciplines} subfields. Sort by acceptance rate, submission volume, and recent growth.`}
+  canonicalPath="/conferences/"
+  activeNav="conferences"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-line bg-surface/65">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div class="editorial-kicker">Complete Directory · {totalConferences} Venues · {totalEvents.toLocaleString('en-US')} Editions</div>
+      <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Computer Science Conference Acceptance Rates
+      </h1>
+      <p class="mt-2.5 max-w-3xl text-base text-ink-secondary">
+        Filter by subfield, search by acronym or alias, and sort all {totalConferences} tracked venues by latest acceptance
+        rate, submission scale, or recent 5-event growth. Select any row to open its full historical chart and edition archive.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Filter & Sort Controls -->
+    <div class="editorial-card p-4 sm:p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative flex-1 max-w-md">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="dir-search"
+            type="search"
+            placeholder="Filter by name, alias, or subfield..."
+            class="w-full rounded-lg border border-line-strong bg-canvas py-2 pl-10 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="flex items-center gap-2 text-sm font-medium text-ink-secondary">
+            <span>Sort</span>
+            <select
+              id="dir-sort"
+              class="rounded-lg border border-line-strong bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand focus:outline-none"
+            >
+              <option value="alpha">Name (A → Z)</option>
+              <option value="rate-asc">Most Selective (Lowest Rate)</option>
+              <option value="rate-desc">Highest Acceptance Rate</option>
+              <option value="sub-desc">Largest Submissions (Latest)</option>
+              <option value="growth-desc">Fastest Growing (5-Event)</option>
+              <option value="events-desc">Most Recorded Editions</option>
+            </select>
+          </label>
+
+          <div class="text-sm text-ink-secondary tabular-nums">
+            Showing <strong id="dir-count" class="font-mono font-semibold text-ink">{totalConferences}</strong> / <span class="font-mono">{totalConferences}</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="dir-discipline-pills" class="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+        <button type="button" data-disc="ALL" class="subfield-tab is-active">
+          All Subfields
+        </button>
+        {disciplineGroups.map((g) => (
+          <button type="button" data-disc={g.discipline} title={g.label} class="subfield-tab">
+            {g.discipline}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Directory Table -->
+    <div class="mt-6 editorial-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Conference</th>
+              <th>Field</th>
+              <th class="text-right">Year</th>
+              <th class="text-right">Accepted / Submission</th>
+              <th class="text-right">Latest Rate</th>
+              <th class="text-right">5-Event Avg</th>
+              <th class="text-right">5-Event Growth</th>
+              <th class="text-right">Editions</th>
+              <th class="w-8" aria-label="Open dossier"></th>
+            </tr>
+          </thead>
+          <tbody id="dir-table-body">
+            {conferences.map((conf) => {
+              const latest = conf.latestComplete;
+              const growth = conf.submissionTrend?.percentChange ?? null;
+              const dossierHref = `/conferences/${conf.slug}/`;
+              const searchHaystack = [
+                conf.series,
+                displaySeriesName(conf.series),
+                conf.fullTitle,
+                conf.discipline,
+                conf.disciplineLabel,
+                ...conf.aliases,
+              ]
+                .join(' ')
+                .toLowerCase();
+
+              return (
+                <tr
+                  data-row
+                  data-href={dossierHref}
+                  data-series={conf.series}
+                  data-disc={conf.discipline}
+                  data-search={searchHaystack}
+                  data-rate={latest ? String(latest.acc_rate) : ''}
+                  data-sub={latest ? String(latest.num_sub) : ''}
+                  data-growth={growth !== null ? String(growth) : ''}
+                  data-events={String(conf.totalEvents)}
+                  class="group cursor-pointer"
+                >
+                  <td class="min-w-[190px] max-w-[260px]">
+                    <div class="flex items-center gap-2">
+                      <a
+                        href={dossierHref}
+                        class="font-semibold text-brand group-hover:underline no-underline"
+                      >
+                        {displaySeriesName(conf.series)}
+                      </a>
+                      {conf.aliases.length > 0 && (
+                        <span class="rounded bg-surface-subtle px-1.5 py-0.5 text-xs text-ink-muted">
+                          {conf.aliases[0]}
+                        </span>
+                      )}
+                    </div>
+                    <div
+                      data-full-title={conf.fullTitle}
+                      title={conf.fullTitle}
+                      class="mt-0.5 truncate text-xs text-ink-secondary"
+                    >
+                      {conf.fullTitle}
+                    </div>
+                  </td>
+                  <td class="whitespace-nowrap">
+                    <span class="rounded-md bg-surface-subtle px-2.5 py-0.5 text-[13px] font-medium text-ink-secondary">
+                      {conf.discipline}
+                    </span>
+                  </td>
+                  <td class="text-right font-mono text-sm text-ink-secondary tabular-nums">
+                    {latest ? (
+                      <a href={`/conferences/${conf.slug}/${latest.year}/`} class="hover:underline no-underline text-ink-secondary hover:text-brand">
+                        {latest.year}
+                      </a>
+                    ) : (
+                      conf.latestEventYear ?? '—'
+                    )}
+                  </td>
+                  <td class="text-right font-mono text-[13px] text-ink-secondary tabular-nums whitespace-nowrap">
+                    {latest ? `${formatNumber(latest.num_acc)} / ${formatNumber(latest.num_sub)}` : 'Partial'}
+                  </td>
+                  <td class="text-right whitespace-nowrap">
+                    {latest ? (
+                      <span class="rate-chip">{formatRate(latest.acc_rate)}</span>
+                    ) : (
+                      <span class="font-mono text-sm text-ink-muted">N/A</span>
+                    )}
+                  </td>
+                  <td class="text-right font-mono text-sm text-ink-secondary tabular-nums">
+                    {formatRate(conf.recentFiveAvgRate)}
+                  </td>
+                  <td class="text-right font-mono text-sm font-semibold tabular-nums whitespace-nowrap">
+                    {growth !== null ? (
+                      <span class={growth >= 0 ? 'text-accent' : 'text-emerald-600 dark:text-emerald-400'}>
+                        {growth >= 0 ? '+' : ''}{growth.toFixed(1)}%
+                      </span>
+                    ) : (
+                      <span class="text-ink-muted">—</span>
+                    )}
+                  </td>
+                  <td class="text-right font-mono text-sm text-ink-muted tabular-nums">
+                    {conf.totalEvents}
+                  </td>
+                  <td class="w-8 text-right whitespace-nowrap">
+                    <span
+                      aria-hidden="true"
+                      class="inline-flex items-center text-ink-muted/45 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-brand"
+                    >
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+            <tr id="dir-empty-row" class="hidden">
+              <td colspan="9" class="py-10 text-center text-sm text-ink-muted">
+                No conferences match your current filter.
+                <button
+                  id="dir-reset-btn"
+                  type="button"
+                  class="ml-2 font-semibold text-brand hover:underline"
+                >
+                  Reset filters
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instant floating tooltip for truncated conference full titles -->
+  <div
+    id="dir-title-tooltip"
+    role="tooltip"
+    class="pointer-events-none fixed z-50 hidden max-w-md rounded-lg border border-line-strong bg-surface px-3 py-2 text-xs font-medium leading-relaxed text-ink shadow-lg"
+  ></div>
+
+  <script>
+    const searchInput = document.getElementById('dir-search') as HTMLInputElement | null;
+    const sortSelect = document.getElementById('dir-sort') as HTMLSelectElement | null;
+    const countEl = document.getElementById('dir-count');
+    const pillsEl = document.getElementById('dir-discipline-pills');
+    const tbody = document.getElementById('dir-table-body');
+    const emptyRow = document.getElementById('dir-empty-row');
+    const resetBtn = document.getElementById('dir-reset-btn');
+    const tooltipEl = document.getElementById('dir-title-tooltip');
+
+    const allRows = Array.from(tbody?.querySelectorAll<HTMLTableRowElement>('tr[data-row]') || []);
+    let selectedDisc = 'ALL';
+
+    function parseNum(val: string | undefined, fallback: number): number {
+      if (!val) return fallback;
+      const n = Number(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function applyFilterAndSort() {
+      if (!tbody) return;
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const sortMode = sortSelect?.value || 'alpha';
+
+      let visibleCount = 0;
+      for (const row of allRows) {
+        const matchDisc = selectedDisc === 'ALL' || row.dataset.disc === selectedDisc;
+        const matchText = !q || (row.dataset.search || '').includes(q);
+        const show = matchDisc && matchText;
+        row.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      }
+
+      const sorted = [...allRows].sort((a, b) => {
+        switch (sortMode) {
+          case 'rate-asc':
+            return parseNum(a.dataset.rate, 999) - parseNum(b.dataset.rate, 999);
+          case 'rate-desc':
+            return parseNum(b.dataset.rate, -1) - parseNum(a.dataset.rate, -1);
+          case 'sub-desc':
+            return parseNum(b.dataset.sub, -1) - parseNum(a.dataset.sub, -1);
+          case 'growth-desc':
+            return parseNum(b.dataset.growth, -9999) - parseNum(a.dataset.growth, -9999);
+          case 'events-desc':
+            return parseNum(b.dataset.events, 0) - parseNum(a.dataset.events, 0);
+          default:
+            return (a.dataset.series || '').localeCompare(b.dataset.series || '');
+        }
+      });
+
+      const frag = document.createDocumentFragment();
+      for (const row of sorted) frag.appendChild(row);
+      if (emptyRow) {
+        emptyRow.classList.toggle('hidden', visibleCount > 0);
+        frag.appendChild(emptyRow);
+      }
+      tbody.appendChild(frag);
+
+      if (countEl) countEl.textContent = String(visibleCount);
+    }
+
+    // Whole-row click navigation (preserving direct link clicks & text selection)
+    tbody?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      const row = target.closest<HTMLTableRowElement>('tr[data-row]');
+      const href = row?.dataset.href;
+      if (!href) return;
+      if (e.metaKey || e.ctrlKey) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = href;
+      }
+    });
+
+    // Instant theme-aware tooltip only when full title is actually truncated
+    if (tooltipEl) {
+      // Remove native browser tooltip once JS tooltip is active to avoid duplicate popups
+      tbody?.querySelectorAll<HTMLElement>('[data-full-title]').forEach((el) => {
+        el.removeAttribute('title');
+      });
+
+      const hideTooltip = () => {
+        tooltipEl.classList.add('hidden');
+      };
+
+      const showTooltipFor = (el: HTMLElement) => {
+        const text = el.dataset.fullTitle;
+        if (!text || el.scrollWidth <= el.clientWidth + 1) {
+          hideTooltip();
+          return;
+        }
+        tooltipEl.textContent = text;
+        tooltipEl.classList.remove('hidden');
+
+        const rect = el.getBoundingClientRect();
+        const tipRect = tooltipEl.getBoundingClientRect();
+        const left = Math.max(12, Math.min(rect.left, window.innerWidth - tipRect.width - 12));
+        const spaceAbove = rect.top;
+        const top = spaceAbove > tipRect.height + 16 ? rect.top - tipRect.height - 8 : rect.bottom + 8;
+
+        tooltipEl.style.left = `${left}px`;
+        tooltipEl.style.top = `${top}px`;
+      };
+
+      tbody?.addEventListener('mouseover', (e) => {
+        const titleEl = (e.target as HTMLElement).closest<HTMLElement>('[data-full-title]');
+        if (titleEl) showTooltipFor(titleEl);
+      });
+
+      tbody?.addEventListener('mouseout', (e) => {
+        const titleEl = (e.target as HTMLElement).closest<HTMLElement>('[data-full-title]');
+        if (titleEl) hideTooltip();
+      });
+
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+    }
+
+    pillsEl?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-disc]');
+      if (!btn?.dataset.disc) return;
+      selectedDisc = btn.dataset.disc;
+      pillsEl.querySelectorAll('button[data-disc]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+      applyFilterAndSort();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      selectedDisc = 'ALL';
+      pillsEl?.querySelectorAll<HTMLButtonElement>('button[data-disc]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.disc === 'ALL');
+      });
+      applyFilterAndSort();
+    });
+
+    searchInput?.addEventListener('input', applyFilterAndSort);
+    sortSelect?.addEventListener('change', applyFilterAndSort);
+  </script>
+</BaseLayout>

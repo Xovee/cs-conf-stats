@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-12-06.
+Last reviewed: 2026-12-12.
 
 ## Purpose
 
@@ -12,27 +12,33 @@ Keep this file specific to current evidence and work status. It must not overrid
 
 ## 2027 Records
 
-Reviewed on December 6, 2026.
+Reviewed on December 6, 2026. Additional sources checked December 12.
 
-- **AAAI, complete.** The maintainer approved 5,545 accepted papers out of 42,024 complete Main Technical Track submissions (13.19%). Both universities report the same pair. Their reports do not specify desk-rejection treatment. The conference confirms the November 30 final decision date, 41st edition and Montréal venue. [AAAI](https://aaai.org/conference/aaai/aaai-27/), [Wuhan University of Science and Technology](https://www.wust.edu.cn/info/1571/482052.htm), [Chang'an University](https://wljtxy.chd.edu.cn/info/1022/2632.htm).
-- **WSDM, complete.** Shiga University distinguishes 1,796 submissions received from 1,756 sent for review and reports 277 Main Conference acceptances (15.77%). A separate group at UNIST reports the same 277/1,756 pair. Findings and Short papers are outside the recorded track. The conference confirms the 20th edition and Hong Kong venue. [WSDM](https://www.wsdm-conference.org/2027/), [Full Paper call](https://www.wsdm-conference.org/2027/cffp.html), [Shiga University](https://dsaic.shiga-u.ac.jp/information/7255/), [UNIST group](https://sites.google.com/view/dm-unist/home).
-- **SODA, partial.** The SIAM Accepted Papers list contains 287 distinct titles, matching the total reported by Japan's National Institute of Informatics. The 38th edition is in Philadelphia. The reviewed-submission count remains open. [SIAM list](https://www.siam.org/conferences-events/siam-conferences/soda27/program/accepted-papers/), [SIAM event](https://www.siam.org/conferences-events/siam-conferences/soda27/), [submission site](https://soda27.hotcrp.com/), [NII](https://www.nii.ac.jp/en/news/2026/1117.html).
-- **POPL, partial.** The Research Papers track's Accepted Papers table contains 108 distinct event IDs and 108 distinct titles. The count excludes keynotes, co-located events and guest presentations in the program. ACM identifies the 54th edition in Mexico City. The reviewed-submission count remains open. [Research Papers list](https://popl27.sigplan.org/track/POPL-2027-popl-research-papers#event-overview), [POPL](https://popl27.sigplan.org/), [ACM event listing](https://supportletters.acm.org/).
+- **AAAI, complete.** The maintainer confirmed 5,545 accepted papers out of 42,024 valid Main Technical Track submissions (13.19%, desk-rejected papers already excluded). Both universities report the same pair. The conference confirms the November 30 final decision date, 41st edition and Montréal venue. [AAAI](https://aaai.org/conference/aaai/aaai-27/), [Wuhan University of Science and Technology](https://www.wust.edu.cn/info/1571/482052.htm), [Chang'an University](https://wljtxy.chd.edu.cn/info/1022/2632.htm).
+  - December 12: [Northwest University](https://cs.nwu.edu.cn/info/1070/2439.htm) explicitly identifies the reviewed full papers. [L3S](https://www.l3s.de/two-l3s-papers-accepted-for-aaai-2027/) also reports the Main Technical Track pair.
+- **WSDM, complete.** Shiga University distinguishes 1,796 submissions received from 1,756 sent for review and reports 277 Main Conference acceptances (15.77%). A separate group at UNIST reports the same 277/1,756 pair. Findings and Short papers are outside the recorded track. The conference confirms the 20th edition and Hong Kong venue. [WSDM](https://www.wsdm-conference.org/2027/), [Full Paper call](https://www.wsdm-conference.org/2027/cffp.html), [Shiga University](https://dsaic.shiga-u.ac.jp/information/7255/), [UNIST group](https://sites.google.com/view/dm-unist/home), [Tran-Truong CV, p. 5](https://leotttphat.github.io/cv_Phat.pdf?v=20261210#page=5).
+- **SODA, partial.** The SIAM Accepted Papers list contains 287 distinct titles, matching the total reported by Japan's National Institute of Informatics. The 38th edition is in Philadelphia. A [PC member](https://proofsandprompts.com/2026/10/27/on-ai-disclosures/) describes volume relative to expectations only. Check the proceedings preface for an exact review pool. [SIAM list](https://www.siam.org/conferences-events/siam-conferences/soda27/program/accepted-papers/), [SIAM event](https://www.siam.org/conferences-events/siam-conferences/soda27/), [submission site](https://soda27.hotcrp.com/), [NII](https://www.nii.ac.jp/en/news/2026/1117.html).
+- **POPL, complete.** The Research Papers track's Accepted Papers table contains 108 distinct event IDs and 108 distinct titles. The count excludes keynotes, co-located events and guest presentations in the program. ACM identifies the 54th edition in Mexico City. [HotCRP](https://popl27.hotcrp.com/) reports 108 of 585. The public [homepage code](https://github.com/kohler/hotcrp/blob/master/src/pages/p_home.php) calls [count_submitted_accepted](https://github.com/kohler/hotcrp/blob/master/src/conference.php), which uses submission status and can include late withdrawals. It does not test for substantive review. The maintainer approved 108/585 using the system total with this limitation noted. [Research Papers list](https://popl27.sigplan.org/track/POPL-2027-popl-research-papers#event-overview), [POPL](https://popl27.sigplan.org/), [ACM event listing](https://supportletters.acm.org/).
 - **KDD, awaiting the second cycle.** The November 14 Research Track notification covers the first cycle. Both cycles feed the 2027 edition, and a resubmit decision can carry a paper into the second cycle. Annual counts remain open. [Research Track call](https://kdd2027.kdd.org/research-track-call-for-papers/), [KDD FAQ](https://kdd2027.kdd.org/frequently-asked-questions/).
 
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
 
+### Targeted follow-up: 2026-12-12
+
+- **ECIR.** The [Springer preface, p. v](https://link.springer.com/content/pdf/bfm:978-3-032-21300-6/1#page=5) confirms the 48th edition in `Delft, The Netherlands`, with 46 Full and 37 Short Papers. Exclude 10 Findings papers. The 530 papers sent for review span multiple tracks. [Short Paper Chair Christine Bauer](https://christinebauer.eu/post/20260404_ecir2026/) reports 108 received and 37 accepted. The maintainer approved 37/108 for Short Papers using the reported intake. Only the Full Paper submission count remains open.
+- See [completed records](#2026-completed-in-this-sweep) for the seven approved main-track denominators, including EMNLP. SDM still lacks a submission count.
+
 ### Targeted follow-up: 2026-12-06
 
 - **SODA.** SIAM's accepted-paper list contains 243 distinct titles. The proceedings preface independently confirms 243 acceptances and explains that four pairs shared talk slots. The September 1 count used six excerpts with gaps: 155 headings included one email-alert footer, leaving 154 visible paper titles and missing 89. The recount covered the entire list. The preface reports 809 submissions in total and does not identify the substantive-review pool. [SIAM list](https://www.siam.org/conferences-events/past-event-archive/soda26/program/accepted-papers/), [chairs' preface, p. 1](https://epubs.siam.org/doi/pdf/10.1137/1.9781611978971.fm#page=1).
-- **EMNLP.** The program chairs report 2,704 final Main acceptances (2,626 long and 78 short) and 2,478 final Findings acceptances (2,380 long and 98 short). These replace the October 2 author-roster counts of 2,710 and 2,487. The chairs' denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals before or after three reviews. The report does not split withdrawals by stage, so the valid denominator remains open for both tracks. [Program chairs' report, p. viii](https://aclanthology.org/2026.emnlp-main.0.pdf#page=8).
+- **EMNLP.** The program chairs’ final counts replaced the October roster. See the [December 12 decision](#2026-completed-in-this-sweep) for the shared Main and Findings denominator.
 - **SIGGRAPH Asia.** The Technical Papers chair confirms 322 final acceptances for publication, comprising 94 journal and 228 conference papers. The editorial reports 1,315 full submissions and two withdrawals before 1,313 papers entered the paper sort. The review rules allow rejection without review at the sort and during the subsequent screening step. The substantive-review count remains open. [Chair's editorial](https://doi.org/10.1145/3842938), [review process](https://asia.siggraph.org/2026/submissions/technical-papers/).
 
 ### Targeted follow-up: 2026-10-22
 
-- ACM MM 2026 accepted count verified: 1,703 Research/Main Track papers. The official technical programme fetches `program-data.json`, generated at `2026-10-21T15:01:23.878448+00:00`. Filter exactly `track="Main Track"`: 1,865 presentation occurrences consist of 162 oral presentations and 1,703 poster presentations, representing 1,703 unique paper IDs and 1,703 unique titles. Each oral paper also appears once in the poster programme. No missing IDs/titles, conflicting titles for one ID, or cross-track ID collisions were found. Exclude every other track, including BNI, Datasets, Grand Challenge, Demo and Video, Reproducibility, Open Source, Doctoral Symposium, Industry Talk, Interactive Art, and workshops. The maintainer then asked whether the counts were Main Track, reopening the scope check. The previously confirmed 7,053 submissions are retained, but the checked Xiamen University source states only that the conference received 7,053 submissions; its separate six accepted-paper examples are labeled Main Track, which does not establish the denominator's track or substantive-review exclusions. The original 24.15% ratio is computed from the retained denominator, whose scope now has a public verification item and a published caveat. Do not describe the whole pair as freshly verified. Keep the ordinal and location unchanged.
+- ACM MM 2026 accepted count verified: 1,703 Research/Main Track papers. The official technical programme fetches `program-data.json`, generated at `2026-10-21T15:01:23.878448+00:00`. Filter exactly `track="Main Track"`: 1,865 presentation occurrences consist of 162 oral presentations and 1,703 poster presentations, representing 1,703 unique paper IDs and 1,703 unique titles. Each oral paper also appears once in the poster programme. No missing IDs/titles, conflicting titles for one ID, or cross-track ID collisions were found. Exclude every other track, including BNI, Datasets, Grand Challenge, Demo and Video, Reproducibility, Open Source, Doctoral Symposium, Industry Talk, Interactive Art, and workshops. See the [December 12 resolution](#2026-completed-in-this-sweep) for the submission count.
   Sources:
   - https://2026.acmmm.org/site/technical-programme.html
   - https://2026.acmmm.org/site/technical-programme.js
@@ -43,11 +49,6 @@ These events now have confirmed partial data in `data/conf.json`. Keep the known
 
 ### Targeted follow-up: 2026-10-02
 
-- Asiacrypt 2026 partial: 197 accepted papers, 32nd edition, `Hong Kong, China`. The official homepage announced the accepted-paper list on September 22. The list is populated from the official `json/papers.json`: 197 entries with 197 unique titles. The submission count is still unverified; the largest paper ID is not a submission count.
-  Sources:
-  - https://asiacrypt.iacr.org/2026/
-  - https://asiacrypt.iacr.org/2026/acceptedpapers.php
-  - https://asiacrypt.iacr.org/2026/json/papers.json
 - OOPSLA 2026 partial: 170 accepted papers, `Oakland, California, USA`. The official Accepted Papers table (`#event-overview`) has 170 unique event IDs, all labeled OOPSLA. Count this accepted set for the 2026 edition, whose two review rounds publish in PACMPL volume 10, OOPSLA1 and OOPSLA2; do not add the separate SIGPLAN track or the TOPLAS presentation visible in the program. The unique annual substantive-review submission count is still missing; major revisions can cross rounds, so raw round totals cannot be summed without deduplication evidence.
   Sources:
   - https://2026.splashcon.org/track/oopsla-2026
@@ -56,7 +57,7 @@ These events now have confirmed partial data in `data/conf.json`. Keep the known
   Sources:
   - https://esweek.org/
   - https://esweek.org/full-program/
-- EMNLP 2026 partial: `Budapest, Hungary` recorded from the official homepage. Main 2,710 and Findings 2,487 papers are now recorded from the separately tagged official author roster as of October 2, with maintainer authorization to prefer the official counts; see the roster audit below. The program overview mixes Main, Findings, CL, TACL, Industry, SRW, and demo presentations; do not use its combined presentation total as the main-track accepted count. Valid Main and Findings submission counts remain unverified.
+- EMNLP 2026, October 2: the official homepage confirmed `Budapest, Hungary`. The program overview mixed Main, Findings, CL, TACL, Industry, SRW and demo presentations. The separately tagged author roster supplied the provisional counts audited below.
   Sources:
   - https://2026.emnlp.org/
   - https://2026.emnlp.org/program/
@@ -69,7 +70,7 @@ These events now have confirmed partial data in `data/conf.json`. Keep the known
   - https://2026.acmmm.org/
   - https://icdm2026.neu.edu.cn/
   - https://microarch.hosting.acm.org/micro59/
-- CCS 2026: the official transparency-report repository still contains only the April 20 Cycle A report. Although its table labels 191 as "Final accepts", its accompanying text says this is an upper bound because Minor Revision and Shepherding papers are not guaranteed final acceptance (78 straight accepts + 66 minor revisions + 47 shepherding). Cycle B and final annual unique counts remain unresolved; no annual counts are added.
+- CCS 2026: the official transparency-report repository provided the April 20 Cycle A report. Although its table labels 191 as "Final accepts", its accompanying text says this is an upper bound because Minor Revision and Shepherding papers are not guaranteed final acceptance (78 straight accepts + 66 minor revisions + 47 shepherding). See the [December 12 recount](#2026-completed-in-this-sweep).
   Source: https://github.com/ACM-CCS-2026/Transparency-Report
 
 #### Submission-count follow-up
@@ -82,7 +83,7 @@ No complete submission/acceptance pair was added in this batch. Prioritize the m
   Sources:
   - https://dl.acm.org/toc/pacmpl/2026/10/OOPSLA1
   - https://dl.acm.org/toc/pacmpl/2026/10/OOPSLA2
-- EMNLP: the expected 2026 ACL Anthology event endpoint returned HTTP 404; the official program overview still does not supply exact main-track and Findings statistics.
+- EMNLP: the Anthology endpoint returned HTTP 404 on October 2. The [program chairs’ report](https://aclanthology.org/2026.emnlp-main.0.pdf#page=8) later supplied final statistics.
   Source: https://aclanthology.org/events/emnlp-2026/
 - Asiacrypt: the accepted-paper JSON identifies its source as `IACR/hotcrp v2` but does not give a reviewed-submission total. No usable denominator was located in the checked official materials.
 - SIGGRAPH Asia: the official Facts & Figures page gives event and attendance information, not Technical Papers submission statistics. The checked press-release listing contains earlier-event announcements rather than a 2026 Technical Papers statistical report; do not reuse older figures.
@@ -94,7 +95,7 @@ No complete submission/acceptance pair was added in this batch. Prioritize the m
 
 These are source-reported figures, not newly confirmed main-track records. Percentages below computed from a published count pair describe that source's pool; they do not establish the project's substantive-review denominator.
 
-- EMNLP: a Reddit commenter quotes the decision notification: "we received an unprecedented 17669 submissions" and accepted 15.4% as Main Conference papers and 14.3% to Findings. Another commenter explicitly attributes the same percentages to the decision email. These are author reports of one notification, not independent official publications. Mohammad AL-Smadi's August 24 LinkedIn post also reports 17,669 and 15.4%, and claims 2,719 Main acceptances, but its reference for that discussion is the 2025 proceedings; the exact accepted count is not established by that citation. Resolve ARR/preferred-venue versus actual committed-paper pools, desk rejections, and exact final counts before recording. Do not reverse-calculate accepted counts from the rounded rates. A separate commitment discussion reports paper IDs around 10,000; these IDs are not counts.
+- EMNLP: a Reddit commenter quotes the decision notification: "we received an unprecedented 17669 submissions" and accepted 15.4% as Main Conference papers and 14.3% to Findings. Another commenter explicitly attributes the same percentages to the decision email. These are author reports of one notification, not independent official publications. Mohammad AL-Smadi's August 24 LinkedIn post also reports 17,669 and 15.4%, and claims 2,719 Main acceptances, but its reference for that discussion is the 2025 proceedings; the exact accepted count is not established by that citation. The final report supersedes these preliminary figures. A separate commitment discussion reports paper IDs around 10,000; these IDs are not counts.
   Sources:
   - https://www.reddit.com/r/MachineLearning/comments/1vtdpve/comment/p4yrp0q/
   - https://www.reddit.com/r/MachineLearning/comments/1vtdpve/comment/p4yq9x4/
@@ -119,7 +120,7 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 #### Scope and official-roster follow-up: 2026-10-02
 
-- EMNLP official roster: the conference Program page links to the public spreadsheet `EMNLP 26 Author Presenter Schedule and Times`. Its `Author Presentations ` sheet (sheet ID 943432490; trailing space in the tab name) has 5,612 rows including the header. The full readable fetch includes all 5,611 paper rows and the two auxiliary sheets. Count only paper IDs matching `^[0-9]+-MAIN$` or `^[0-9]+-FIND$`, excluding CL, TACL, IND, and DEMO. This yields 2,710 unique Main IDs/titles and 2,487 unique Findings IDs/titles, with no duplicate IDs, duplicate titles, or missing titles in either set. Include virtual entries and the 1,068 Findings entries marked Not Presenting; do not count only in-person presentations. The file metadata was modified on October 1 at 23:45:16 UTC. These are current official-roster counts, not an established decision-pool acceptance total. The Main roster differs by 9 from the unsupported LinkedIn claim of 2,719. The reason is not established; do not infer withdrawals or corrections. The maintainer explicitly instructed official sources to take precedence (official counts prevail), authorizing recording these dated roster counts: Main 2,710 and Findings 2,487. Store a note identifying the October 2 roster scope; do not treat the unsupported 2,719 claim as the source of an accepted count. The 17,669 substantive-review denominator remains unconfirmed.
+- EMNLP official roster: the conference Program page links to the public spreadsheet `EMNLP 26 Author Presenter Schedule and Times`. Its `Author Presentations ` sheet (sheet ID 943432490; trailing space in the tab name) has 5,612 rows including the header. The full readable fetch includes all 5,611 paper rows and the two auxiliary sheets. Count only paper IDs matching `^[0-9]+-MAIN$` or `^[0-9]+-FIND$`, excluding CL, TACL, IND, and DEMO. This yields 2,710 unique Main IDs/titles and 2,487 unique Findings IDs/titles, with no duplicate IDs, duplicate titles, or missing titles in either set. Include virtual entries and the 1,068 Findings entries marked Not Presenting; do not count only in-person presentations. The file metadata was modified on October 1 at 23:45:16 UTC. These October 2 counts were provisional. The program chairs’ final report supersedes both the roster and the earlier author reports.
   Sources:
   - https://2026.emnlp.org/program/
   - https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490#gid=943432490
@@ -170,26 +171,16 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   Source: https://roboticsconference.org/program/papers/
 - RECOMB 2026: 65 accepted papers; submission count missing.
   Source: https://recomb.org/recomb2026/accepted_papers.html
-- ICDE 2026: 261 accepted research papers; submission count missing.
-  Source: https://icde2026.github.io/accepted-papers.html
 - ICWSM 2026: 154 full papers in the official proceedings; the exact full-paper submission count is not published. ICWSM 2026 used three submission rounds (2025-05-15, 2025-09-15, 2026-01-15) plus revise-and-resubmit, and both the official site and the proceedings preface state only an approximate 20% acceptance rate, so the submission count stays unresolved rather than being derived from the rate (policy section 12).
   Sources:
   - https://ojs.aaai.org/index.php/ICWSM/issue/view/735
   - https://icwsm.org/2026/submit.html
-- SDM 2026: official location recorded; submission and accepted counts missing.
+- SDM 2026, December 12: the [SIAM preface, p. 1](https://epubs.siam.org/doi/pdf/10.1137/1.9781611979329.fm?download=true#page=1) identifies 53 peer-reviewed research papers across nine sessions. Keynotes and the doctoral forum are separate. No review-pool size is given.
   Source: https://www.siam.org/conferences-events/siam-conferences/sdm26/
 - VLDB 2026: official location recorded; rolling Research Track submission and accepted counts missing.
   Source: https://vldb.org/2026/
-- ICDM 2026: official location recorded; Research Track submission and accepted counts missing.
-  Source: https://icdm2026.neu.edu.cn/
-- COLT 2026: 191 accepted papers; exact submission count missing. One institutional announcement says nearly 650 submissions.
-  Sources:
-  - https://learningtheory.org/colt2026/accepted.html
-  - https://www.linkedin.com/posts/the-taub-faculty-of-computer-science-technion_congratulations-to-elizaveta-nesterova-activity-7476920744724180992-j8gN
 - PPoPP 2026: 51 accepted main-conference papers; submission count missing.
   Source: https://ppopp26.sigplan.org/track/PPoPP-2026-papers
-- DAC 2026: 544 accepted Research Manuscripts recorded from the official accepted-ID page; submission count missing.
-  Source: https://dac.com/2026/accepted-paper-ids
 - ATC 2026: official Hong Kong location recorded; main-track submission and accepted counts are not yet available. From 2026, the former USENIX ATC continues as the ACM SIGOPS Annual Technical Conference (ATC).
   Source: https://sigops.org/s/conferences/atc/2026/index.html
 - ICS 2026: 102 accepted main-conference papers counted from the official program; submission count missing.
@@ -211,12 +202,6 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://www.ieeevis.org/year/2026/satellites/
 - SIGSPATIAL 2026: 58 accepted Research Papers counted from the official list before the separate Short Papers section; Research Paper submission count missing.
   Source: https://sigspatial2026.sigspatial.org/research-accepted/
-- CCS 2026 partial, updated 2026-10-22: 482 accepted main-conference papers recorded; official location and 33rd edition retained. The official accepted-paper page lists 187 First Cycle papers and 295 Second Cycle papers, or 482 unique titles. The Main Conference Schedule contains 483 unique `data-paper-id` values: 187 Cycle A and 296 Cycle B papers, with no duplicate IDs. Of the 482 accepted-list papers, 481 match the schedule titles exactly; Cycle B #259 changes "Cross-Publication-Origin" to "Cross-Publication-Point" in its RPKI title, with the same six authors in the same order, so these are one paper. The schedule additionally lists Cycle B #1241, "GPUThor: Amplifying Rowhammer Attacks via Non-Uniform Patterns to Exploit ECC-Protected GPUs", in the H7 Hardware technical session; the accepted list does not include it. Both pages enumerate main-conference technical papers, not artifacts, workshops, or separate posters. Their HTTP Last-Modified headers are October 16 for the accepted list and October 6 for the schedule, so the 483 count cannot simply be treated as the later update. The maintainer subsequently authorized choosing one supported source for comparable counts differing by at most three papers. Under that rule, use the explicit official accepted-paper list's 482, and retain the unexplained one-paper discrepancy in the published note; no omission or withdrawal cause is asserted. The transparency-report repository still contains only the April 20 Cycle A report: 191 is an upper bound including pending revisions/shepherding, and 981 is only that cycle's decision pool. No final unique annual submission count is verified; do not sum cycles without overlap evidence.
-  Sources:
-  - https://www.sigsac.org/ccs/CCS2026/
-  - https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html
-  - https://www.sigsac.org/ccs/CCS2026/program/schedule.html
-  - https://github.com/ACM-CCS-2026/Transparency-Report
 - MICRO 2026: 213 accepted main Research Track papers recorded from the official program and program co-chair report; submission count remains unresolved. The 7 inaugural Industry Track papers are excluded. Researcher-reported 842 submissions still lack substantive-review pool clarification; see the one-hour exploration below.
   Sources:
   - https://microarch.hosting.acm.org/micro59/
@@ -241,6 +226,40 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://www.linkedin.com/in/sang-geon-yun
 
 ## 2026 Completed In This Sweep
+
+- **EMNLP 2026, December 12.** The maintainer approved the [program chairs’ official denominator, p. viii](https://aclanthology.org/2026.emnlp-main.0.pdf#page=8) of 17,661 for both Main and Findings. It includes 1,422 desk rejections and 2,033 withdrawals before or after three reviews, without a breakdown by stage. Main accepted 2,704 papers (2,626 long and 78 short, 15.31%) and Findings accepted 2,478 (2,380 long and 98 short, 14.03%). These decisions supersede the October roster counts of 2,710 and 2,487 and the preliminary denominator of 17,669.
+
+- Asiacrypt 2026, December 12: 197 accepted papers, 32nd edition, `Hong Kong, China`. The official homepage announced the accepted-paper list on September 22. The list is populated from the official `json/papers.json`: 197 entries with 197 unique titles.
+  - The [conference programme](https://asiacrypt.iacr.org/2026/program.php) links to the [Part I preface, pp. v–vi](https://link.springer.com/content/pdf/bfm:978-3-032-45142-2/1#page=5). Of 772 received, 11 were desk-rejected. Of the 761 reviewed papers, 429 advanced and 332 were rejected after round one. The chairs also report two double-submission violations. The maintainer approved 197/761 using the first-round count. The report does not establish whether the two violations were included in the 11 desk rejections.
+  Sources:
+  - https://asiacrypt.iacr.org/2026/
+  - https://asiacrypt.iacr.org/2026/acceptedpapers.php
+  - https://asiacrypt.iacr.org/2026/json/papers.json
+
+- **CCS 2026, December 12.** Both official pages have November 18 Last-Modified dates. Count the Title column in each accepted-paper table and the schedule’s distinct `data-paper-id` values. First Cycle/A has 187 and Second Cycle/B has 299. All 486 titles and IDs are unique across cycles. After Unicode, case and whitespace normalization, 483 titles match within their cycles. Removing the parenthesized video links for A#2916, B#640 and B#1369 matches the remaining three.
+  - The maintainer approved replacing the October 22 snapshot. The October 16 list had 187 + 295 = 482, while the October 6 schedule had 187 + 296 = 483. B#1241 (GPUThor) then appeared only in the schedule and B#259 had a title variation. Both discrepancies are resolved.
+  - An [opening-session account](https://shuwu5.cn/article/7036.html) reports 3,384 received. The [CFP](https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html) permits Cycle B resubmission after administrative rejection without reviews. This does not establish actual overlap. The transparency report’s 981 decisions cover Cycle A only. The maintainer approved 486/3,384 using the reported annual total, with deduplication and desk rejection treatment unspecified.
+  Sources:
+  - https://www.sigsac.org/ccs/CCS2026/
+  - https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html
+  - https://www.sigsac.org/ccs/CCS2026/program/schedule.html
+  - https://github.com/ACM-CCS-2026/Transparency-Report
+
+- COLT 2026, December 12: the [PMLR v336 preface](https://proceedings.mlr.press/v336/hanneke26a.html) ([p. 1](https://raw.githubusercontent.com/mlresearch/v336/main/assets/hanneke26a/hanneke26a.pdf)) confirms 191 accepted and 657 received, superseding the earlier approximation. The maintainer approved the received total. The chairs do not give a separate review count.
+  Sources:
+  - https://learningtheory.org/colt2026/accepted.html
+  - https://www.linkedin.com/posts/the-taub-faculty-of-computer-science-technion_congratulations-to-elizaveta-nesterova-activity-7476920744724180992-j8gN
+
+- DAC 2026, December 12: the official Research Technical Program list has 544 distinct Research Manuscript IDs. [Fuzhou University](https://math.fzu.edu.cn/info/1205/10363.htm) and [Southeast University](https://news.seu.edu.cn/2026/0805/c5495a578838/page.htm) report 2,435 received, while [Zhou’s CV, p. 3](https://vivo.brown.edu/source-documents/docs/p/pzhou21_cv.pdf?dt=001302194#page=3) gives 454/2,434 without matching the official acceptance count. The [submission rules](https://dac.com/2026/research-manuscript-submissions) allow desk rejection. The maintainer approved 544/2,435 using the official IDs and the intake reported by both universities. The CV does not establish a comparable track or decision stage, and the intake does not specify desk rejection treatment.
+  Source: https://dac.com/2026/accepted-paper-ids
+
+- ICDE 2026, December 12: [CUHK](https://www.cse.cuhk.edu.hk/~pclee/www/pubs_topics.html) and [OpenAccept](https://openaccept.org/c/dm/icde/) report 261/1,175. The [Research Papers call](https://icde2026.github.io/cf-research-papers.html) bars first-round rejects from the second round, allows revisions within each round and specifies desk rejection. The maintainer approved 261/1,175. The sources do not specify the treatment of revisions or desk rejections.
+  Source: https://icde2026.github.io/accepted-papers.html
+
+- ICDM 2026, December 12: [Shiga University](https://dsaic.shiga-u.ac.jp/information/6985/) and [Georgia State University](https://csds.gsu.edu/2026/11/22/gsu-team-wins-best-paper-award-runner-up-at-ieee-icdm-2026/) independently report 289 Research Track acceptances from 1,450 submissions. Exclude Applied and the combined 1,966. The [call](https://icdm2026.neu.edu.cn/CallforResearchTrack/list.htm) assigns Regular/Short after acceptance and allows rejection without review. The maintainer approved 289/1,450 with desk rejection treatment unspecified. The [in-person schedule](https://www3.cs.stonybrook.edu/~icdm2026/DetailedSessions/list.htm) lists just 127 Long and 114 Short Research presentations.
+  Source: https://icdm2026.neu.edu.cn/
+
+- **ACM MM 2026, December 12.** The [series statistics](https://www.acmmm.org/) (Research Track, 2026 row and Submitted footnote, November 18) count 7,103 reviewed papers and 1,703 acceptances (23.98%). [Anhui Normal University](https://ci.ahnu.edu.cn/info/1138/22886.htm) distinguishes 8,273 received from 7,103 reviewed. With maintainer approval, replace the earlier 7,053. [Xiamen University](https://cdmc.xmu.edu.cn/info/1002/5624.htm) does not identify the reviewed pool. The [October programme count](#targeted-follow-up-2026-10-22) agrees on acceptances.
 
 - RTSS 2026: 48/350 Research Track papers. Initial decisions were 32 accepted plus 18 conditionally accepted papers; the official program lists 48 research papers, which is the value recorded.
   Sources:
@@ -371,6 +390,7 @@ The maintainer requested one limited attempt at IMC, ICWSM, CSCW, and UbiComp, w
 The maintainer requested a bounded first batch covering ECOOP 2022, ECOOP 2023, and AISTATS 2020, including researcher pages, public statistical datasets, blogs, and news search results alongside official material. Three accepted-paper counts are recorded. On October 7, the maintainer explicitly instructed adopting Emery Berger's submission counts of 78 for ECOOP 2022 and 97 for ECOOP 2023, with published source and uncertainty notes. These are maintainer-approved counts, not independently verified review-pool totals. AISTATS 2020 remains partial.
 
 - AISTATS 2020 partial: 23rd edition, `Online, Online`, 423 accepted papers. Counted 423 `.paper` entries in the official PMLR volume 108. The official conference site confirms the actual virtual meeting on August 26-28, superseding the original Palermo plan. The proceedings introduction and conference homepage give no submission total. Paper Copilot also reports 423 and cites PMLR, so it is a dependent source. Konstantin Mishchenko's blog reports only his own three acceptances, one rejection, and one withdrawal, not conference totals; it also retains the original planned venue and dates. No exact whole-conference submission total was located in the checked public results.
+  - December 12: [Bagdasaryan’s CV, p. 3](https://people.cs.umass.edu/~eugene/assets/files/eugene_bagdasarian_resume.pdf#page=3) gives a rounded 32.8% only. No denominator inferred.
   Sources:
   - https://proceedings.mlr.press/v108/
   - https://aistats.org/aistats2020/
@@ -397,7 +417,8 @@ Additional checks: OpenAccept has no ECOOP 2022/2023 records; Maria Christakis's
 
 The maintainer requested further historical exploration and a local site preview. This bounded batch covers ICML 2013, SDM 2019, and SDM 2012-2014. Two official accepted-paper counts are recorded; no new submission count or acceptance-rate pair is verified.
 
-- ICML 2013 partial: 30th edition, `Atlanta, USA`, 283 accepted papers. The official PMLR volume 28 contains 283 `.paper` entries with 283 unique article links across Cycles 1-3. The official conference site confirms Atlanta. The CFP and author instructions describe three review cycles and permit some declined Cycle I papers to resubmit in Cycle III; raw cycle submission totals would therefore need annual deduplication. No exact unique substantive-review submission count was found in the checked conference/proceedings material or public statistical datasets. Paper Copilot's accepted count cites PMLR and is dependent evidence; its displayed zero submissions is a missing-data placeholder, not a denominator.
+- ICML 2013, completed December 12: 30th edition, `Atlanta, USA`, 283 accepted papers. The official PMLR volume 28 contains 283 `.paper` entries with 283 unique article links across Cycles 1-3. The official conference site confirms Atlanta. The CFP and author instructions describe three review cycles and permit some declined Cycle I papers to resubmit in Cycle III; raw cycle submission totals would therefore need annual deduplication. No exact unique substantive-review submission count was found in the checked conference/proceedings material or public statistical datasets. Paper Copilot's accepted count cites PMLR and is dependent evidence; its displayed zero submissions is a missing-data placeholder, not a denominator.
+  - December 12: [Zhu, p. 8](https://pages.cs.wisc.edu/~jerryzhu/vitae.pdf#page=8) and [Szepesvári, ICML 2013 BibTeX](https://sites.ualberta.ca/~szepesva/pubs.html) both give 283/1,204. The maintainer approved this pair. Neither source explains whether 1,204 counts resubmissions once or excludes unreviewed papers.
   Sources:
   - https://proceedings.mlr.press/v28/
   - https://icml.cc/2013/
@@ -831,6 +852,8 @@ Official CGF 39(2) Full Papers front matter and TOC: https://onlinelibrary.wiley
 
 Actual event location is **Online, Online**. Official joint EGEV homepage confirms virtual delivery: https://conferences.eg.org/egev20/ . Do not use the planned Norrkoping location from earlier front matter. The official program https://conferences.eg.org/egev20/program/ separates EG Full Papers from EuroVis, Short, STAR and other categories, and marks additional journal presentations `(CGF)`; these are not counted in the 49-paper conference issue. **Submissions unresolved.**
 
+December 12: the [Full Papers front matter](https://diglib.eg.org/server/api/core/bitstreams/dfd9678a-5eed-4c99-b11f-7c794a00344c/content) supplies no review total. The 54 submissions in the [Short Papers preface, p. 2](https://diglib.eg.org/server/api/core/bitstreams/1eba9648-798a-4847-847e-4f224482a02b/content#page=2) belong to a separate track.
+
 
 ### Further historical exploration: 2026-10-23
 
@@ -909,7 +932,7 @@ These recent-year items stay on the check list because `If-You-Know.md` explicit
 - WSDM 2024.
 - CSCW 2019-2025.
 - VLDB 2016-now.
-- ECIR 2026: full/short paper submission counts. Official proceedings report 46 full papers and 37 short papers, and Springer reports 530 total submissions across all tracks, but the existing ECIR schema needs separate full-paper and short-paper submission counts.
+- ECIR 2026: see the [December 12 review](#targeted-follow-up-2026-12-12) for the missing Full Paper review pool.
 
 ## Location Corrections
 

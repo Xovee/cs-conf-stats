@@ -22,8 +22,7 @@
             "track_name": "Research Track",
             "num_acc": 5545,
             "num_sub": 42024
-          },
-          "note": "The denominator is the reported number of complete Main Technical Track submissions. The reports do not specify whether desk rejections are included."
+          }
         },
         {
           "year": 2026,
@@ -533,8 +532,10 @@
           "location": "Atlanta, USA",
           "main_track": {
             "track_name": "Research Track",
-            "num_acc": 283
-          }
+            "num_acc": 283,
+            "num_sub": 1204
+          },
+          "note": "The reported total of 1,204 may include Cycle I papers resubmitted in Cycle III."
         },
         {
           "year": 2012,
@@ -2296,8 +2297,10 @@
           "location": "Montreal, Canada",
           "main_track": {
             "track_name": "Research Track",
-            "num_acc": 261
-          }
+            "num_acc": 261,
+            "num_sub": 1175
+          },
+          "note": "The reported total of 1,175 does not specify how revisions and desk rejections were counted."
         },
         {
           "year": 2025,
@@ -4366,9 +4369,8 @@
           "main_track": {
             "track_name": "Research Track",
             "num_acc": 1703,
-            "num_sub": 7053
-          },
-          "note": "Accepted count from the official Main Track programme generated on 2026-10-21; oral and poster presentations are deduplicated. The existing 7,053 submission total is retained, but its Main Track substantive-review scope awaits verification."
+            "num_sub": 7103
+          }
         },
         {
           "year": 2025,
@@ -4721,7 +4723,13 @@
         {
           "year": 2026,
           "ordinal": "26th",
-          "location": "Shenyang, China"
+          "location": "Shenyang, China",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 289,
+            "num_sub": 1450
+          },
+          "note": "The reported Research Track total excludes Applied Track papers. Desk rejection treatment is unspecified."
         },
         {
           "year": 2025,
@@ -5654,7 +5662,11 @@
         {
           "year": 2026,
           "ordinal": "26th",
-          "location": "Salt Lake City, USA"
+          "location": "Salt Lake City, USA",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 53
+          }
         },
         {
           "year": 2025,
@@ -5846,6 +5858,20 @@
         "note": ""
       },
       "yearly_data": [
+        {
+          "year": 2026,
+          "ordinal": "48th",
+          "location": "Delft, The Netherlands",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 46
+          },
+          "second_track": {
+            "num_acc": 37,
+            "num_sub": 108
+          },
+          "note": "The Short Paper chair reports 108 submissions received. The number sent for review is unspecified."
+        },
         {
           "year": 2025,
           "ordinal": "47th",
@@ -10235,12 +10261,14 @@
           "year": 2026,
           "location": "Budapest, Hungary",
           "main_track": {
-            "num_acc": 2704
+            "num_acc": 2704,
+            "num_sub": 17661
           },
           "second_track": {
-            "num_acc": 2478
+            "num_acc": 2478,
+            "num_sub": 17661
           },
-          "note": "Final Main and Findings counts come from the program chairs. Their denominator of 17,661 includes 1,422 desk rejections and 2,033 withdrawals at different review stages."
+          "note": "The official denominator of 17,661 for both Main and Findings includes 1,422 desk rejections and 2,033 withdrawals before or after receiving three reviews."
         },
         {
           "year": 2025,
@@ -10738,8 +10766,10 @@
           "ordinal": "39th",
           "location": "San Diego, California, USA",
           "main_track": {
-            "num_acc": 191
-          }
+            "num_acc": 191,
+            "num_sub": 657
+          },
+          "note": "The chairs report 657 submissions received without a separate count of papers sent for review."
         },
         {
           "year": 2025,
@@ -13014,9 +13044,10 @@
           "ordinal": "33rd",
           "location": "The Hague, The Netherlands",
           "main_track": {
-            "num_acc": 482
+            "num_acc": 486,
+            "num_sub": 3384
           },
-          "note": "The official accepted-paper list contains 482 papers; the main-conference schedule lists 483, with GPUThor appearing only in the schedule. The accepted-paper list is used."
+          "note": "The opening-session account reports 3,384 submissions. Cross-cycle deduplication and desk rejection treatment are unspecified."
         },
         {
           "year": 2025,
@@ -14341,8 +14372,10 @@
           "ordinal": "32nd",
           "location": "Hong Kong, China",
           "main_track": {
-            "num_acc": 197
-          }
+            "num_acc": 197,
+            "num_sub": 761
+          },
+          "note": "The first round reviewed 761 papers after 11 desk rejections. The chairs do not say whether those 11 include the two double-submission violations."
         },
         {
           "year": 2025,
@@ -15378,8 +15411,10 @@
           "ordinal": "63rd",
           "location": "Long Beach, California, USA",
           "main_track": {
-            "num_acc": 544
-          }
+            "num_acc": 544,
+            "num_sub": 2435
+          },
+          "note": "The official list has 544 Research Manuscripts. The reported 2,435 submissions lack a review breakdown. A separate CV reports 454/2,434 without clarifying the track."
         },
         {
           "year": 2025,
@@ -21345,8 +21380,10 @@
           "location": "Mexico City, Mexico",
           "location_status": "announced",
           "main_track": {
-            "num_acc": 108
-          }
+            "num_acc": 108,
+            "num_sub": 585
+          },
+          "note": "HotCRP reports 585 submissions. Desk rejection and withdrawal treatment is unspecified."
         },
         {
           "year": 2026,

@@ -1,0 +1,525 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSearchIndex, SITE_URL } from '../lib/conferences';
+
+const searchIndex = getSearchIndex();
+const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+
+const presets = [
+  { label: 'AI Big Four', confs: ['NeurIPS', 'ICML', 'ICLR', 'AAAI'] },
+  { label: 'Computer Vision', confs: ['CVPR', 'ICCV', 'ECCV'] },
+  { label: 'NLP Trio', confs: ['ACL', 'EMNLP', 'NAACL'] },
+  { label: 'Security Big Four', confs: ['IEEE S&P', 'CCS', 'USENIX Security', 'NDSS'] },
+  { label: 'Operating Systems', confs: ['SOSP', 'OSDI', 'EuroSys', 'ATC'] },
+  { label: 'Databases', confs: ['SIGMOD', 'VLDB', 'ICDE'] },
+  { label: 'Software Eng.', confs: ['ICSE', 'FSE', 'ASE', 'ISSTA'] },
+  { label: 'Theory', confs: ['STOC', 'FOCS', 'SODA'] },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Compare Computer Science Conferences | CS Conf Stats',
+  url: `${SITE_URL}/compare/`,
+  description: 'Compare historical acceptance rates, submission volumes, and accepted papers across up to 6 top-tier CS conferences side by side.',
+};
+---
+
+<BaseLayout
+  title="Compare CS Conferences — Acceptance Rates & Submissions | CS Conf Stats"
+  description="Overlay and compare yearly acceptance rates, submission counts, and accepted papers across up to 6 top-tier computer science conferences side by side."
+  canonicalPath="/compare/"
+  activeNav="compare"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-line bg-surface/65">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div class="editorial-kicker">Side-by-Side Analytics</div>
+      <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Compare CS Conferences
+      </h1>
+      <p class="mt-2 max-w-3xl text-base text-ink-secondary">
+        Select up to 6 venues to overlay acceptance rates, submission volumes, or accepted papers over time.
+        Use a subfield preset or build your own shareable comparison URL.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Controls Card -->
+    <section class="editorial-card p-5">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <form id="compare-add-form" class="flex flex-wrap items-center gap-2">
+          <input
+            id="compare-add-input"
+            type="search"
+            list="compare-conference-options"
+            placeholder="Add a conference (e.g. CVPR, SIGMOD)"
+            autocomplete="off"
+            class="w-64 rounded-lg border border-line-strong bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none sm:w-72"
+          />
+          <datalist id="compare-conference-options">
+            {searchIndex.map((item) => (
+              <option value={item.series} label={item.fullTitle} />
+            ))}
+          </datalist>
+          <button
+            type="submit"
+            class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover dark:text-canvas"
+          >
+            + Add
+          </button>
+          <span id="compare-limit-hint" class="text-sm text-ink-muted tabular-nums"></span>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="compare-export-png"
+            type="button"
+            class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+          >
+            PNG
+          </button>
+          <button
+            id="compare-export-csv"
+            type="button"
+            class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+          >
+            CSV
+          </button>
+          <button
+            id="compare-share-btn"
+            type="button"
+            class="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+          >
+            Copy Share Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Chips -->
+      <div id="compare-selected-chips" class="mt-4 flex flex-wrap items-center gap-2"></div>
+
+      <!-- Presets -->
+      <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+        <span class="mr-1 text-sm font-semibold text-ink-secondary">Presets</span>
+        {presets.map((preset) => (
+          <button
+            type="button"
+            data-preset={preset.confs.join(',')}
+            class="subfield-tab"
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Chart Card -->
+    <section class="mt-6 editorial-card p-4 sm:p-6">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div id="compare-metric-tabs" class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-line bg-surface-subtle/70 p-1">
+          <button type="button" data-metric="acc_rate" class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas">
+            Acceptance Rate (%)
+          </button>
+          <button type="button" data-metric="num_sub" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">
+            Submissions
+          </button>
+          <button type="button" data-metric="num_acc" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">
+            Accepted Papers
+          </button>
+        </div>
+
+        <div id="compare-range-tabs" class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-line bg-surface-subtle/70 p-1">
+          <button type="button" data-since="0" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">All Years</button>
+          <button type="button" data-since="2015" class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas">Since 2015</button>
+          <button type="button" data-since="2020" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink">Since 2020</button>
+        </div>
+      </div>
+
+      <div id="compare-chart" class="h-[420px] w-full sm:h-[480px]"></div>
+    </section>
+
+    <!-- Comparison Summary Table -->
+    <section class="mt-6 editorial-card overflow-hidden">
+      <div class="border-b border-line bg-surface-subtle/40 px-5 py-4">
+        <h2 class="font-editorial text-xl font-semibold text-ink">Selected Venues Snapshot</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Conference</th>
+              <th>Subfield</th>
+              <th class="text-right">Latest Edition</th>
+              <th class="text-right">Latest Rate</th>
+              <th class="text-right">5-Event Avg</th>
+              <th class="text-right">Latest Sub.</th>
+              <th class="text-right">5-Event Growth</th>
+              <th class="text-right">Editions</th>
+            </tr>
+          </thead>
+          <tbody id="compare-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script id="compare-search-index" type="application/json" set:html={searchIndexJson} />
+
+  <script>
+    import type { ConferenceDetailPayload, SearchIndexItem } from '../lib/types';
+    import { echarts, escapeHtml, getChartTheme, onThemeChange, type EChartsInstance } from '../lib/echarts-core';
+    import { copyToClipboard, downloadChartPng, downloadCsv } from '../lib/export-utils';
+
+    const MAX_CONFS = 6;
+    const indexEl = document.getElementById('compare-search-index');
+    const indexList: SearchIndexItem[] = indexEl ? JSON.parse(indexEl.textContent || '[]') : [];
+
+    const lookup = new Map<string, SearchIndexItem>();
+    for (const item of indexList) {
+      lookup.set(item.series.toLowerCase(), item);
+      lookup.set(item.slug.toLowerCase(), item);
+      for (const alias of item.aliases) lookup.set(alias.toLowerCase(), item);
+    }
+
+    const detailCache = new Map<string, ConferenceDetailPayload>();
+    let selectedSlugs: string[] = [];
+    let metric: 'acc_rate' | 'num_sub' | 'num_acc' = 'acc_rate';
+    let sinceYear = 2015;
+    let chart: EChartsInstance | null = null;
+
+    const addForm = document.getElementById('compare-add-form');
+    const addInput = document.getElementById('compare-add-input') as HTMLInputElement | null;
+    const limitHint = document.getElementById('compare-limit-hint');
+    const chipsEl = document.getElementById('compare-selected-chips');
+    const chartEl = document.getElementById('compare-chart') as HTMLElement | null;
+    const tableBody = document.getElementById('compare-table-body');
+    const metricTabs = document.getElementById('compare-metric-tabs');
+    const rangeTabs = document.getElementById('compare-range-tabs');
+    const pngBtn = document.getElementById('compare-export-png');
+    const csvBtn = document.getElementById('compare-export-csv');
+    const shareBtn = document.getElementById('compare-share-btn');
+
+    async function fetchDetail(slug: string): Promise<ConferenceDetailPayload | null> {
+      if (detailCache.has(slug)) return detailCache.get(slug)!;
+      try {
+        const res = await fetch(`/api/conferences/${encodeURIComponent(slug)}.json`);
+        if (!res.ok) return null;
+        const data = (await res.json()) as ConferenceDetailPayload;
+        detailCache.set(slug, data);
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function syncUrl() {
+      const names = selectedSlugs
+        .map((slug) => detailCache.get(slug)?.series || indexList.find((i) => i.slug === slug)?.series)
+        .filter(Boolean);
+      const url = new URL(window.location.href);
+      if (names.length > 0) url.searchParams.set('confs', names.join(','));
+      else url.searchParams.delete('confs');
+      history.replaceState({}, '', url.toString());
+    }
+
+    function renderChips(details: ConferenceDetailPayload[]) {
+      if (!chipsEl) return;
+      const theme = getChartTheme();
+      if (limitHint) {
+        limitHint.textContent = `${details.length} / ${MAX_CONFS} selected`;
+      }
+      if (details.length === 0) {
+        chipsEl.innerHTML = `<span class="text-sm text-ink-muted">No conferences selected. Pick a preset or add conferences above.</span>`;
+        return;
+      }
+      chipsEl.innerHTML = details
+        .map((conf, idx) => {
+          const color = theme.seriesColors[idx % theme.seriesColors.length];
+          return `
+            <span class="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink shadow-2xs">
+              <span class="h-2.5 w-2.5 rounded-full" style="background-color: ${color}"></span>
+              <a href="/conferences/${encodeURIComponent(conf.slug)}/" class="text-ink hover:text-brand no-underline">${escapeHtml(conf.series)}</a>
+              <button
+                type="button"
+                data-remove-slug="${escapeHtml(conf.slug)}"
+                aria-label="Remove ${escapeHtml(conf.series)}"
+                class="ml-0.5 text-ink-muted hover:text-ink"
+              >×</button>
+            </span>
+          `;
+        })
+        .join('');
+    }
+
+    function renderTable(details: ConferenceDetailPayload[]) {
+      if (!tableBody) return;
+      const theme = getChartTheme();
+      if (details.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-sm text-ink-muted">Select at least one conference to compare.</td></tr>`;
+        return;
+      }
+      tableBody.innerHTML = details
+        .map((conf, idx) => {
+          const color = theme.seriesColors[idx % theme.seriesColors.length];
+          const latest = conf.latestComplete;
+          const trend = conf.submissionTrend;
+          const growthStr = trend ? `${trend.delta >= 0 ? '+' : ''}${trend.percentChange.toFixed(1)}%` : '—';
+          const growthClass = !trend
+            ? 'text-ink-muted'
+            : trend.delta >= 0
+              ? 'text-accent'
+              : 'text-emerald-600 dark:text-emerald-400';
+
+          return `
+            <tr>
+              <td class="whitespace-nowrap">
+                <span class="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style="background-color: ${color}"></span>
+                <a href="/conferences/${encodeURIComponent(conf.slug)}/" class="font-semibold text-brand hover:underline no-underline">${escapeHtml(conf.series)}</a>
+              </td>
+              <td class="text-sm font-medium text-ink-secondary whitespace-nowrap">${escapeHtml(conf.discipline)}</td>
+              <td class="text-right font-mono text-sm text-ink-secondary tabular-nums">${latest ? latest.year : '—'}</td>
+              <td class="text-right whitespace-nowrap">
+                ${latest ? `<span class="rate-chip">${latest.acc_rate.toFixed(1)}%</span>` : '<span class="text-sm text-ink-muted">N/A</span>'}
+              </td>
+              <td class="text-right font-mono text-sm text-ink-secondary tabular-nums">
+                ${conf.recentFiveAvgRate !== null ? `${conf.recentFiveAvgRate.toFixed(1)}%` : '—'}
+              </td>
+              <td class="text-right font-mono text-sm text-ink tabular-nums">
+                ${latest ? latest.num_sub.toLocaleString('en-US') : '—'}
+              </td>
+              <td class="text-right font-mono text-sm font-semibold tabular-nums ${growthClass}">${growthStr}</td>
+              <td class="text-right font-mono text-sm text-ink-muted tabular-nums">${conf.totalEvents}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderCompareChart(details: ConferenceDetailPayload[]) {
+      if (!chartEl) return;
+      if (!chart) chart = echarts.init(chartEl);
+      const theme = getChartTheme();
+
+      if (details.length === 0) {
+        chart.clear();
+        chart.setOption({
+          title: {
+            text: 'Add conferences above to compare their trajectories',
+            left: 'center',
+            top: 'middle',
+            textStyle: { color: theme.textMuted, fontSize: 15, fontWeight: 500 },
+          },
+        });
+        return;
+      }
+
+      const yearSet = new Set<number>();
+      for (const conf of details) {
+        for (const pt of conf.mainTrack) {
+          if (pt.year >= sinceYear) yearSet.add(pt.year);
+        }
+      }
+      const years = [...yearSet].sort((a, b) => a - b);
+
+      const metricLabels = {
+        acc_rate: 'Acceptance Rate (%)',
+        num_sub: 'Submissions',
+        num_acc: 'Accepted Papers',
+      };
+
+      const series = details.map((conf, idx) => {
+        const byYear = new Map(conf.mainTrack.map((p) => [p.year, p]));
+        const color = theme.seriesColors[idx % theme.seriesColors.length];
+        return {
+          name: conf.series,
+          type: 'line' as const,
+          connectNulls: true,
+          smooth: 0.15,
+          symbol: 'circle',
+          symbolSize: 7,
+          lineStyle: { width: 2.5, color },
+          itemStyle: { color, borderColor: theme.surface, borderWidth: 1.5 },
+          data: years.map((yr) => {
+            const pt = byYear.get(yr);
+            if (!pt) return null;
+            return pt[metric];
+          }),
+        };
+      });
+
+      chart.setOption(
+        {
+          animationDuration: 360,
+          grid: { top: 52, left: 62, right: 24, bottom: 42 },
+          legend: {
+            top: 6,
+            left: 'center',
+            textStyle: { color: theme.textMuted, fontSize: 12 },
+          },
+          tooltip: {
+            trigger: 'axis',
+            backgroundColor: theme.tooltipBg,
+            borderColor: theme.tooltipBorder,
+            borderWidth: 1,
+            textStyle: { color: theme.text, fontSize: 13 },
+            valueFormatter: (value: unknown) => {
+              if (value === null || value === undefined || value === '-') return '—';
+              const num = Number(value);
+              if (metric === 'acc_rate') return `${num.toFixed(1)}%`;
+              return num.toLocaleString('en-US');
+            },
+          },
+          xAxis: {
+            type: 'category',
+            data: years.map(String),
+            axisLine: { lineStyle: { color: theme.axisLine } },
+            axisLabel: { color: theme.textMuted, fontFamily: 'JetBrains Mono Variable, monospace', fontSize: 11 },
+          },
+          yAxis: {
+            type: 'value',
+            name: metricLabels[metric],
+            nameTextStyle: { color: theme.textMuted, fontSize: 11 },
+            splitLine: { lineStyle: { color: theme.splitLine, type: 'dashed' } },
+            axisLabel: {
+              color: theme.textMuted,
+              fontFamily: 'JetBrains Mono Variable, monospace',
+              fontSize: 11,
+              formatter: (v: number) =>
+                metric === 'acc_rate'
+                  ? `${v}%`
+                  : v >= 1000
+                    ? `${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}k`
+                    : String(v),
+            },
+          },
+          series,
+        },
+        true
+      );
+    }
+
+    async function refresh() {
+      const details = (await Promise.all(selectedSlugs.map(fetchDetail))).filter(
+        (x): x is ConferenceDetailPayload => Boolean(x)
+      );
+      renderChips(details);
+      renderCompareChart(details);
+      renderTable(details);
+      syncUrl();
+    }
+
+    async function setSelectionByNames(names: string[]) {
+      const next: string[] = [];
+      for (const raw of names) {
+        const q = raw.trim().toLowerCase();
+        const found = lookup.get(q) || indexList.find((i) => i.series.toLowerCase().startsWith(q));
+        if (found && !next.includes(found.slug) && next.length < MAX_CONFS) {
+          next.push(found.slug);
+        }
+      }
+      selectedSlugs = next;
+      await refresh();
+    }
+
+    addForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = addInput?.value.trim() || '';
+      if (!raw || selectedSlugs.length >= MAX_CONFS) return;
+      const q = raw.toLowerCase();
+      const found =
+        lookup.get(q) ||
+        indexList.find((i) => i.series.toLowerCase().startsWith(q)) ||
+        indexList.find((i) => `${i.series} ${i.fullTitle}`.toLowerCase().includes(q));
+      if (!found || selectedSlugs.includes(found.slug)) return;
+      selectedSlugs.push(found.slug);
+      if (addInput) addInput.value = '';
+      await refresh();
+    });
+
+    chipsEl?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-remove-slug]');
+      if (!btn?.dataset.removeSlug) return;
+      selectedSlugs = selectedSlugs.filter((s) => s !== btn.dataset.removeSlug);
+      await refresh();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('button[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const list = (btn.dataset.preset || '').split(',').filter(Boolean);
+        setSelectionByNames(list);
+      });
+    });
+
+    metricTabs?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-metric]');
+      if (!btn?.dataset.metric) return;
+      metric = btn.dataset.metric as typeof metric;
+      metricTabs.querySelectorAll('button[data-metric]').forEach((b) => {
+        b.className =
+          b === btn
+            ? 'rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas'
+            : 'rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink';
+      });
+      refresh();
+    });
+
+    rangeTabs?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-since]');
+      if (!btn?.dataset.since) return;
+      sinceYear = Number(btn.dataset.since) || 0;
+      rangeTabs.querySelectorAll('button[data-since]').forEach((b) => {
+        b.className =
+          b === btn
+            ? 'rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white transition dark:text-canvas'
+            : 'rounded-md px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:text-ink';
+      });
+      refresh();
+    });
+
+    pngBtn?.addEventListener('click', () => downloadChartPng(chart, `cs-conf-compare-${metric}.png`));
+    csvBtn?.addEventListener('click', () => {
+      const details = selectedSlugs.map((s) => detailCache.get(s)).filter((x): x is ConferenceDetailPayload => Boolean(x));
+      if (details.length === 0) return;
+      const years = [...new Set(details.flatMap((c) => c.mainTrack.filter((p) => p.year >= sinceYear).map((p) => p.year)))].sort(
+        (a, b) => a - b
+      );
+      const headers = ['Year', ...details.map((c) => `${c.series} (${metric})`)];
+      const rows = years.map((yr) => [
+        yr,
+        ...details.map((c) => {
+          const pt = c.mainTrack.find((p) => p.year === yr);
+          return pt ? pt[metric] : '';
+        }),
+      ]);
+      downloadCsv(headers, rows, `cs-conf-compare-${metric}.csv`);
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+      const ok = await copyToClipboard(window.location.href);
+      if (ok && shareBtn) {
+        const orig = shareBtn.textContent;
+        shareBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          shareBtn.textContent = orig;
+        }, 1600);
+      }
+    });
+
+    onThemeChange(() => refresh());
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => chart?.resize(), 180);
+    });
+
+    // Init from URL or AI Big Four default
+    const confsParam = new URLSearchParams(window.location.search).get('confs');
+    if (confsParam) {
+      setSelectionByNames(confsParam.split(','));
+    } else {
+      setSelectionByNames(['NeurIPS', 'ICML', 'ICLR', 'AAAI']);
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,159 @@
+---
+export interface Props {
+  activeNav?: 'main' | 'conferences' | 'compare' | 'fun-facts';
+}
+
+const { activeNav } = Astro.props;
+
+const navLinks = [
+  { id: 'main', label: 'Explorer', href: '/' },
+  { id: 'conferences', label: 'Conferences', href: '/conferences/' },
+  { id: 'compare', label: 'Compare', href: '/compare/' },
+  { id: 'fun-facts', label: 'Fun Facts', href: '/fun-facts/' },
+] as const;
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-line bg-canvas/88 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex items-center gap-2.5 text-ink hover:text-brand no-underline shrink-0">
+      <img src="/img/logo.svg" alt="CS Conf Stats logo" class="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+      <span class="font-editorial text-[1.35rem] font-semibold leading-none tracking-tight text-ink group-hover:text-brand translate-y-[3px]">
+        CS Conf Stats
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+      {navLinks.map((link) => {
+        const isActive = activeNav === link.id;
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors no-underline',
+              isActive
+                ? 'bg-brand-soft text-brand font-semibold'
+                : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+      <a
+        href="https://github.com/Xovee/cs-conf-stats"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink no-underline"
+      >
+        GitHub
+        <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="open-search-modal"
+        type="button"
+        aria-label="Search conferences"
+        class="flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink-muted shadow-xs transition hover:border-brand hover:text-ink sm:px-3"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="hidden text-xs sm:inline lg:text-sm">Search...</span>
+        <kbd id="search-kbd-hint" class="kbd-key hidden sm:inline-flex">⌘K</kbd>
+      </button>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        title="Toggle light/dark mode"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition hover:border-brand hover:text-brand"
+      >
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition hover:border-brand hover:text-brand md:hidden"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="hidden border-t border-line bg-surface px-4 py-3 md:hidden">
+    <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+      {navLinks.map((link) => {
+        const isActive = activeNav === link.id;
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium no-underline',
+              isActive
+                ? 'bg-brand-soft text-brand font-semibold'
+                : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+      <a
+        href="https://github.com/Xovee/cs-conf-stats"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-surface-subtle hover:text-ink no-underline"
+      >
+        GitHub Repository ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const kbd = document.getElementById('search-kbd-hint');
+    if (kbd && !/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+      kbd.textContent = 'Ctrl K';
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      try {
+        localStorage.setItem('csconf-theme', isDark ? 'dark' : 'light');
+      } catch {}
+      window.dispatchEvent(new CustomEvent('csconf-theme-change', { detail: { isDark } }));
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    mobileBtn?.addEventListener('click', () => {
+      const isOpen = !drawer?.classList.contains('hidden');
+      drawer?.classList.toggle('hidden', isOpen);
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  })();
+</script>

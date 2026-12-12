@@ -1,4 +1,9 @@
 node_modules/
 .cache/
-public
+.astro/
+/dist/
 /.idea/
+/conferences/
+/output.css
+/sitemap.xml
+/robots.txt
