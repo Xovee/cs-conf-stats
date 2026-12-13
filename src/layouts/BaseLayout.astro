@@ -65,9 +65,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('csconf-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          if (localStorage.getItem('csconf-theme') === 'dark') {
             document.documentElement.classList.add('dark');
           }
         } catch {}

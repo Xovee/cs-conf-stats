@@ -30,6 +30,7 @@
     "@fontsource-variable/newsreader": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
+    "country-flag-emoji-polyfill": "^0.1.10",
     "echarts": "^6.1.0"
   }
 }

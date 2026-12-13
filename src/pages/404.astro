@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const popularVenues = [
+  { name: 'NeurIPS', slug: 'neurips' },
+  { name: 'ICML', slug: 'icml' },
+  { name: 'ICLR', slug: 'iclr' },
+  { name: 'CVPR', slug: 'cvpr' },
+  { name: 'AAAI', slug: 'aaai' },
+  { name: 'ACL', slug: 'acl' },
+  { name: 'SIGMOD', slug: 'sigmod' },
+  { name: 'OSDI', slug: 'osdi' },
+];
+---
+
+<BaseLayout
+  title="Page Not Found | CS Conf Stats"
+  description="The requested page could not be found on CS Conf Stats. Browse all top-tier computer science conference acceptance rates and statistics."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">
+    <div class="editorial-card w-full p-8 sm:p-12">
+      <div class="font-mono text-sm font-semibold tracking-wider text-brand">Error 404</div>
+      <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        This conference page couldn't be found
+      </h1>
+      <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-ink-secondary">
+        The link may be outdated, or this edition has not been recorded yet. You can explore the full archive, search directly, or jump to one of the popular venues below.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
+        >
+          Open Explorer
+        </a>
+        <a
+          href="/conferences/"
+          class="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:border-brand hover:text-brand no-underline"
+        >
+          Browse All Conferences
+        </a>
+        <button
+          id="not-found-search-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand"
+        >
+          Search Conferences
+          <kbd class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink-muted">/</kbd>
+        </button>
+      </div>
+
+      <div class="mt-8 border-t border-line pt-6">
+        <div class="text-sm font-medium text-ink-muted">Popular Venues</div>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          {popularVenues.map((venue) => (
+            <a
+              href={`/conferences/${venue.slug}/`}
+              class="rounded-lg border border-line bg-canvas px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+            >
+              {venue.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('not-found-search-btn')?.addEventListener('click', () => {
+      document.getElementById('open-search-modal')?.click();
+    });
+  </script>
+</BaseLayout>

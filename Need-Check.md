@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-12-12.
+Last reviewed: 2026-12-13.
 
 ## Purpose
 
@@ -24,6 +24,10 @@ Reviewed on December 6, 2026. Additional sources checked December 12.
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
+
+### Targeted follow-up: 2026-12-13
+
+- **WWW (location update).** The official [WWW 2026 virtual registration notice](https://www2026.thewebconf.org/attending/registration-virtual.html) confirms that the Organizing Committee transitioned the 35th edition (rescheduled to June 29–July 3, 2026) from Dubai, UAE to a fully virtual conference format. Updated `location` in `data/conf.json` to `Online, Online`.
 
 ### Targeted follow-up: 2026-12-12
 

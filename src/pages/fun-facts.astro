@@ -17,20 +17,41 @@ const chapters = [
   { id: 'longevity', label: 'Longevity' },
 ];
 
-const kpiCards = [
+const scaleCards = [
   { label: 'Conferences', value: formatNumber(summary.numVenues), accent: 'brand' },
   { label: 'Recorded Editions', value: formatNumber(summary.numEvents), accent: 'brand' },
   { label: 'Countries / Regions', value: formatNumber(summary.numCountries), accent: 'ink' },
   { label: 'Host Cities', value: formatNumber(summary.numCities), accent: 'ink' },
   { label: 'Total Accepted', value: formatNumber(summary.totalAccepted), accent: 'accent' },
   { label: 'Total Submitted', value: formatNumber(summary.totalSubmitted), accent: 'brand' },
-  { label: 'Weighted Acc. Rate', value: `${summary.overallAcceptanceRate.toFixed(2)}%`, accent: 'brand' },
+  { label: 'Weighted Acc. Rate', value: `${summary.overallAcceptanceRate.toFixed(1)}%`, accent: 'brand' },
+  { label: 'Most Submitted Venue', value: summary.topConference, accent: 'brand' },
+];
+
+const leaderCards = [
   { label: 'Top Host Country', value: summary.popularCountry, accent: 'ink' },
   { label: 'Top Host City', value: summary.popularCity, accent: 'ink' },
   { label: 'Largest Subfield', value: summary.topSubject, accent: 'accent' },
-  { label: 'Most Submitted Venue', value: summary.topConference, accent: 'brand' },
-  { label: 'Biggest Single Edition', value: `${summary.biggestEventName} (${formatNumber(summary.biggestEventAccepted)})`, accent: 'accent' },
+];
+
+const recordCards = [
+  { label: 'Biggest Single Edition', value: `${summary.biggestEventName} (${formatNumber(summary.biggestEventAccepted)} accepted)`, accent: 'accent' },
   { label: 'Most Selective Edition', value: `${summary.mostSelectiveName} (${summary.mostSelectiveRate.toFixed(1)}%)`, accent: 'brand' },
+];
+
+const pngBtnClass =
+  'shrink-0 rounded-lg border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand';
+
+const macroGroupColors = [
+  '#004098',
+  '#F08300',
+  '#14968C',
+  '#E0B85C',
+  '#5B8DB8',
+  '#D67B88',
+  '#7AA682',
+  '#9B8EC4',
+  '#CBD5E1',
 ];
 
 const jsonLd = {
@@ -53,14 +74,13 @@ const jsonLd = {
 >
   <section class="border-b border-line bg-surface/65">
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <div class="editorial-kicker">Macro Data Journalism · Precomputed Analytics</div>
+      <div class="editorial-kicker">Macro Data Journalism · Global Insights</div>
       <h1 class="mt-2 font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Fun Facts of CS Conferences
       </h1>
       <p class="mt-2.5 max-w-3xl text-base text-ink-secondary">
         Global patterns across {formatNumber(summary.numVenues)} top-tier computer science venues and{' '}
         {formatNumber(summary.numEvents)} editions — all based on main Research / Long Paper tracks.
-        Charts render lazily as you scroll for instant page loads.
       </p>
     </div>
   </section>
@@ -83,26 +103,59 @@ const jsonLd = {
   </nav>
 
   <div class="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
-    <!-- 1. Overview KPIs -->
+    <!-- 1. Overview KPIs (symmetric 8 + 3 + 2 layout) -->
     <section id="overview" class="scroll-mt-32">
       <div class="editorial-kicker">At a Glance</div>
       <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink sm:text-3xl">General Statistics</h2>
-      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {kpiCards.map((card) => (
-          <div class="editorial-card p-4 sm:p-5">
-            <div class="text-sm font-medium text-ink-secondary">
-              {card.label}
+
+      <div class="mt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {scaleCards.map((card) => (
+            <div class="editorial-card p-4 sm:p-5">
+              <div class="text-sm font-medium text-ink-secondary">{card.label}</div>
+              <div
+                class:list={[
+                  'mt-1.5 font-mono text-xl font-bold tabular-nums sm:text-2xl break-words',
+                  card.accent === 'brand' ? 'text-brand' : card.accent === 'accent' ? 'text-accent' : 'text-ink',
+                ]}
+              >
+                {card.value}
+              </div>
             </div>
-            <div
-              class:list={[
-                'mt-1.5 font-mono text-lg font-bold tabular-nums sm:text-xl break-words',
-                card.accent === 'brand' ? 'text-brand' : card.accent === 'accent' ? 'text-accent' : 'text-ink',
-              ]}
-            >
-              {card.value}
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {leaderCards.map((card) => (
+            <div class="editorial-card p-4 sm:p-5">
+              <div class="text-sm font-medium text-ink-secondary">{card.label}</div>
+              <div
+                class:list={[
+                  'mt-1.5 font-mono text-lg font-bold tabular-nums sm:text-xl break-words',
+                  card.accent === 'brand' ? 'text-brand' : card.accent === 'accent' ? 'text-accent' : 'text-ink',
+                ]}
+              >
+                {card.value}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {recordCards.map((card) => (
+            <div class="editorial-card p-4 sm:p-5">
+              <div class="text-sm font-medium text-ink-secondary">{card.label}</div>
+              <div
+                class:list={[
+                  'mt-1.5 font-mono text-lg font-bold tabular-nums sm:text-xl break-words',
+                  card.accent === 'brand' ? 'text-brand' : card.accent === 'accent' ? 'text-accent' : 'text-ink',
+                ]}
+              >
+                {card.value}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -119,9 +172,7 @@ const jsonLd = {
               Aggregate main-track submissions, acceptances, and weighted acceptance rate across all tracked venues by year.
             </p>
           </div>
-          <button type="button" data-download-chart="viz-yearly-num" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-yearly-num" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-yearly-num" data-lazy-chart="viz-yearly-num" class="mt-4 h-[440px] w-full sm:h-[500px]"></div>
       </div>
@@ -129,7 +180,7 @@ const jsonLd = {
       <div class="editorial-card p-5 sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div class="editorial-kicker">New · Trending Dynamics</div>
+            <div class="editorial-kicker">Trending Dynamics</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">
               Trending Stats: Submission Growth vs. Acceptance Rate Shift
             </h2>
@@ -137,9 +188,7 @@ const jsonLd = {
               Each conference plotted by 5-event submission growth (horizontal) vs. acceptance-rate change in percentage points (vertical). Bubble size reflects latest submission volume.
             </p>
           </div>
-          <button type="button" data-download-chart="viz-trending-quadrant" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-trending-quadrant" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-trending-quadrant" data-lazy-chart="viz-trending-quadrant" class="mt-4 h-[460px] w-full sm:h-[520px]"></div>
       </div>
@@ -171,7 +220,7 @@ const jsonLd = {
             >
               <option value="growth-desc">Highest Growth</option>
               <option value="growth-asc">Lowest / Negative Growth</option>
-              <option value="latest-desc">Largest Latest Sub.</option>
+              <option value="latest-desc">Largest Latest Submissions</option>
               <option value="alpha">Name (A → Z)</option>
             </select>
           </div>
@@ -184,21 +233,24 @@ const jsonLd = {
                 <th>Conference</th>
                 <th>Field</th>
                 <th class="text-right">Growth</th>
-                <th class="text-right">5th-Latest Sub.</th>
-                <th class="text-right">Latest Sub.</th>
+                <th class="text-right">5th-Latest</th>
+                <th class="text-right">Latest Submissions</th>
+                <th class="w-8" aria-label="Open dossier"></th>
               </tr>
             </thead>
             <tbody id="growth-table-body">
               {submissionGrowth.map((row) => (
                 <tr
                   data-growth-row
+                  data-href={`/conferences/${row.slug}/`}
                   data-series={row.series.toLowerCase()}
                   data-disc={row.discipline.toLowerCase()}
                   data-growth={row.growth !== null ? String(row.growth) : ''}
                   data-latest={row.latestSubmissions !== null ? String(row.latestSubmissions) : ''}
+                  class="group cursor-pointer"
                 >
                   <td class="font-semibold whitespace-nowrap">
-                    <a href={`/conferences/${row.slug}/`} class="text-brand hover:underline no-underline">
+                    <a href={`/conferences/${row.slug}/`} class="text-brand group-hover:underline no-underline">
                       {row.series}
                     </a>
                   </td>
@@ -218,6 +270,17 @@ const jsonLd = {
                   <td class="text-right font-mono text-sm text-ink tabular-nums whitespace-nowrap">
                     {row.latestSubmissions !== null ? `${formatNumber(row.latestSubmissions)} (${row.latestYear})` : '—'}
                   </td>
+                  <td class="w-8 text-right whitespace-nowrap">
+                    <span
+                      aria-hidden="true"
+                      class="inline-flex items-center text-ink-muted/45 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-brand"
+                    >
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -232,13 +295,12 @@ const jsonLd = {
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="editorial-kicker">Host Nations</div>
-            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Frequent Countries / Regions</h2>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Top 40 Countries / Regions</h2>
+            <p class="mt-1 text-sm text-ink-secondary">Top 39 host nations/regions plus all remaining venues grouped as Others.</p>
           </div>
-          <button type="button" data-download-chart="viz-country" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-country" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-country" data-lazy-chart="viz-country" class="mt-4 h-[560px] w-full"></div>
+        <div id="viz-country" data-lazy-chart="viz-country" class="mt-4 h-[880px] w-full"></div>
       </div>
 
       <div class="editorial-card p-5 sm:p-6">
@@ -246,29 +308,93 @@ const jsonLd = {
           <div>
             <div class="editorial-kicker">Conference Hotspots</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Top 40 Host Cities</h2>
-            <p class="mt-1 text-xs text-ink-muted">Hover any city to see the conferences hosted there.</p>
+            <p class="mt-1 text-sm text-ink-secondary">Hover any city to see the conferences hosted there.</p>
           </div>
-          <button type="button" data-download-chart="viz-city" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-city" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-city" data-lazy-chart="viz-city" class="mt-4 h-[920px] w-full"></div>
+        <div id="viz-city" data-lazy-chart="viz-city" class="mt-4 h-[880px] w-full"></div>
       </div>
     </section>
 
     <!-- 5. Disciplines & Conference Share -->
     <section id="disciplines" class="scroll-mt-32 grid gap-6 lg:grid-cols-2">
+      <div class="editorial-card p-5 sm:p-6 lg:col-span-2">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="editorial-kicker">The AI Wave</div>
+            <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">
+              Subfield Share Over Time ({data.disciplineEvolution.years[0]}–{data.disciplineEvolution.years[data.disciplineEvolution.years.length - 1]})
+            </h2>
+            <p class="mt-1 text-sm text-ink-secondary">
+              28 subfields grouped into 9 macro areas by annual accepted papers — toggle between percentage share and absolute paper volume.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="disc-mode-toggle" class="inline-flex rounded-lg border border-line-strong bg-surface-subtle p-0.5 text-sm">
+              <button
+                type="button"
+                data-disc-mode="share"
+                class="rounded-md bg-brand px-2.5 py-1 font-medium text-white transition dark:text-canvas"
+              >
+                Share (%)
+              </button>
+              <button
+                type="button"
+                data-disc-mode="volume"
+                class="rounded-md px-2.5 py-1 font-medium text-ink-secondary transition hover:text-ink"
+              >
+                Papers
+              </button>
+            </div>
+            <button type="button" data-download-chart="viz-discipline-evolution" class={pngBtnClass}>PNG</button>
+          </div>
+        </div>
+        <div id="viz-discipline-evolution" data-lazy-chart="viz-discipline-evolution" class="mt-4 h-[420px] w-full sm:h-[460px]"></div>
+
+        <details class="mt-4 rounded-xl border border-line bg-surface-subtle/40 px-4 py-3 text-sm">
+          <summary class="cursor-pointer select-none font-medium text-ink-secondary transition hover:text-brand">
+            Group definitions: see which subfields and conferences belong to each of the 9 macro areas
+          </summary>
+          <div class="mt-3 grid gap-3 border-t border-line pt-3 sm:grid-cols-2 lg:grid-cols-3">
+            {data.disciplineEvolution.groups.map((group, idx) => (
+              <div class="rounded-lg border border-line bg-surface p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 font-semibold text-ink">
+                    <span
+                      class="h-2.5 w-2.5 shrink-0 rounded-sm"
+                      style={`background-color:${macroGroupColors[idx] ?? '#94A3B8'}`}
+                    ></span>
+                    <span>{group.name}</span>
+                  </div>
+                  <span class="font-mono text-sm text-ink-muted">{group.conferences.length}</span>
+                </div>
+                {group.subfields.length > 1 && (
+                  <div class="mt-1 text-sm text-ink-muted">
+                    {group.subfields.join(' · ')}
+                  </div>
+                )}
+                <div class="mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-sm leading-relaxed text-ink-secondary">
+                  {group.conferences.map((conf) => (
+                    <a href={`/conferences/${conf.slug}/`} class="hover:text-brand hover:underline no-underline">
+                      {conf.series}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      </div>
+
       <div class="editorial-card p-5 sm:p-6">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="editorial-kicker">Subfield Share</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Discipline Distribution (# Accepted Papers)</h2>
           </div>
-          <button type="button" data-download-chart="viz-discipline" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-discipline" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-discipline" data-lazy-chart="viz-discipline" class="mt-4 h-[520px] w-full"></div>
+        <div id="viz-discipline" data-lazy-chart="viz-discipline" class="mt-4 h-[620px] w-full"></div>
       </div>
 
       <div class="editorial-card p-5 sm:p-6">
@@ -277,11 +403,9 @@ const jsonLd = {
             <div class="editorial-kicker">Volume Leaders</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Top 25 Conferences by Accepted Papers</h2>
           </div>
-          <button type="button" data-download-chart="viz-conference-paper" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-conference-paper" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-conference-paper" data-lazy-chart="viz-conference-paper" class="mt-4 h-[640px] w-full"></div>
+        <div id="viz-conference-paper" data-lazy-chart="viz-conference-paper" class="mt-4 h-[620px] w-full"></div>
       </div>
     </section>
 
@@ -293,14 +417,56 @@ const jsonLd = {
             <div class="editorial-kicker">Interactive Comparison</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Scatter Plot of Selected Conferences</h2>
             <p class="mt-1 text-sm text-ink-secondary">
-              Toggle conferences in the legend below or click <code>All</code> / <code>Inv</code> to customize your view.
+              Pick a subfield group or add individual venues to compare every recorded edition's submission and acceptance scale.
             </p>
           </div>
-          <button type="button" data-download-chart="viz-scatter" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-scatter" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-scatter" data-lazy-chart="viz-scatter" class="mt-4 h-[540px] w-full"></div>
+
+        <!-- Custom Scatter Filter Bar (replaces 7-page scroll legend) -->
+        <div class="mt-4 space-y-3 rounded-xl border border-line bg-surface-subtle/40 p-3.5 sm:p-4">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div id="scatter-presets" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-scatter-preset="big3" class="editorial-pill is-active text-sm py-1 px-3">AI Big 3</button>
+              <button type="button" data-scatter-preset="ai" class="editorial-pill text-sm py-1 px-3">AI &amp; ML</button>
+              <button type="button" data-scatter-preset="cv" class="editorial-pill text-sm py-1 px-3">CV</button>
+              <button type="button" data-scatter-preset="nlp" class="editorial-pill text-sm py-1 px-3">NLP</button>
+              <button type="button" data-scatter-preset="security" class="editorial-pill text-sm py-1 px-3">Security</button>
+              <button type="button" data-scatter-preset="systems" class="editorial-pill text-sm py-1 px-3">Systems</button>
+              <button type="button" data-scatter-preset="data" class="editorial-pill text-sm py-1 px-3">DB &amp; DM</button>
+              <button type="button" data-scatter-preset="sepl" class="editorial-pill text-sm py-1 px-3">SE &amp; PL</button>
+              <button type="button" data-scatter-preset="theory" class="editorial-pill text-sm py-1 px-3">Theory</button>
+              <button type="button" data-scatter-preset="all" class="editorial-pill text-sm py-1 px-3">All</button>
+              <button type="button" data-scatter-preset="clear" class="rounded-lg px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:bg-surface hover:text-ink">Clear</button>
+            </div>
+
+            <form id="scatter-add-form" class="flex items-center gap-2 shrink-0">
+              <input
+                id="scatter-add-input"
+                type="search"
+                list="scatter-conf-options"
+                placeholder="Add conference (e.g. CCS)"
+                autocomplete="off"
+                class="w-48 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none sm:w-52"
+              />
+              <datalist id="scatter-conf-options">
+                {data.scatterAll.map((item) => (
+                  <option value={item.conf} />
+                ))}
+              </datalist>
+              <button
+                type="submit"
+                class="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-hover dark:text-canvas"
+              >
+                + Add
+              </button>
+            </form>
+          </div>
+
+          <div id="scatter-selected-chips" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div id="viz-scatter" data-lazy-chart="viz-scatter" class="mt-4 h-[500px] w-full"></div>
       </div>
 
       <div class="editorial-card p-5 sm:p-6">
@@ -312,9 +478,7 @@ const jsonLd = {
               Only the latest complete edition of each conference series is plotted (log-scaled submissions vs. acceptance rate).
             </p>
           </div>
-          <button type="button" data-download-chart="viz-scatter-latest" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-scatter-latest" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-scatter-latest" data-lazy-chart="viz-scatter-latest" class="mt-4 h-[480px] w-full"></div>
       </div>
@@ -328,9 +492,7 @@ const jsonLd = {
             <div class="editorial-kicker">Selectivity</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Picky Conferences (All-Time Avg)</h2>
           </div>
-          <button type="button" data-download-chart="viz-picky" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-picky" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-picky" data-lazy-chart="viz-picky" class="mt-4 h-[540px] w-full"></div>
       </div>
@@ -341,9 +503,7 @@ const jsonLd = {
             <div class="editorial-kicker">Single-Year Records</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Picky Single Editions</h2>
           </div>
-          <button type="button" data-download-chart="viz-picky-single" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-picky-single" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-picky-single" data-lazy-chart="viz-picky-single" class="mt-4 h-[540px] w-full"></div>
       </div>
@@ -354,9 +514,7 @@ const jsonLd = {
             <div class="editorial-kicker">Higher Acceptance</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Most Generous Conferences (All-Time Avg)</h2>
           </div>
-          <button type="button" data-download-chart="viz-generous" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-generous" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-generous" data-lazy-chart="viz-generous" class="mt-4 h-[620px] w-full"></div>
       </div>
@@ -367,9 +525,7 @@ const jsonLd = {
             <div class="editorial-kicker">Scale</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Largest Conferences in History</h2>
           </div>
-          <button type="button" data-download-chart="viz-large" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-large" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-large" data-lazy-chart="viz-large" class="mt-4 h-[620px] w-full"></div>
       </div>
@@ -380,9 +536,7 @@ const jsonLd = {
             <div class="editorial-kicker">Boutique Venues</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Smallest Conferences (Average Yearly Accepted Papers)</h2>
           </div>
-          <button type="button" data-download-chart="viz-small" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-small" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-small" data-lazy-chart="viz-small" class="mt-4 h-[520px] w-full"></div>
       </div>
@@ -395,11 +549,9 @@ const jsonLd = {
           <div>
             <div class="editorial-kicker">Heritage</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Oldest Conferences</h2>
-            <p class="mt-1 text-xs italic text-ink-muted">"A year goes by in a blink, but wisdom takes a lifetime."</p>
+            <p class="mt-1 text-sm italic text-ink-secondary">"A year goes by in a blink, but wisdom takes a lifetime."</p>
           </div>
-          <button type="button" data-download-chart="viz-old" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-old" class={pngBtnClass}>PNG</button>
         </div>
         <div id="viz-old" data-lazy-chart="viz-old" class="mt-4 h-[620px] w-full"></div>
       </div>
@@ -409,17 +561,15 @@ const jsonLd = {
           <div>
             <div class="editorial-kicker">Rising Venues</div>
             <h2 class="mt-1 font-editorial text-2xl font-semibold text-ink">Youngest Conferences</h2>
-            <p class="mt-1 text-xs italic text-ink-muted">"Every oak was once an acorn—take your time growing strong."</p>
+            <p class="mt-1 text-sm italic text-ink-secondary">"Every oak was once an acorn—take your time growing strong."</p>
           </div>
-          <button type="button" data-download-chart="viz-young" class="rounded-lg border border-line bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink-secondary hover:border-brand hover:text-brand">
-            PNG
-          </button>
+          <button type="button" data-download-chart="viz-young" class={pngBtnClass}>PNG</button>
         </div>
-        <div id="viz-young" data-lazy-chart="viz-young" class="mt-4 h-[560px] w-full"></div>
+        <div id="viz-young" data-lazy-chart="viz-young" class="mt-4 h-[620px] w-full"></div>
       </div>
     </section>
 
-    <p class="text-xs leading-relaxed text-ink-muted">
+    <p class="text-sm leading-relaxed text-ink-muted">
       Note: Charts reflect recorded main research/long paper tracks only. Historical coverage varies across conferences;
       contributions and corrections are welcome on{' '}
       <a href="https://github.com/Xovee/cs-conf-stats" target="_blank" rel="noopener noreferrer" class="underline">GitHub</a>.
@@ -428,12 +578,29 @@ const jsonLd = {
 
   <script>
     import type { FunFactsPayload } from '../lib/types';
-    import { onThemeChange, type EChartsInstance } from '../lib/echarts-core';
-    import { FUN_FACT_RENDERERS } from '../lib/fun-facts-charts';
+    import { escapeHtml, onThemeChange, type EChartsInstance } from '../lib/echarts-core';
+    import {
+      FUN_FACT_RENDERERS,
+      getScatterPalette,
+      renderDisciplineEvolution,
+      renderInteractiveScatter,
+      SCATTER_DEFAULT_CONFS,
+    } from '../lib/fun-facts-charts';
     import { downloadChartPng } from '../lib/export-utils';
+    import { ensureFlagFontReady } from '../lib/flag-polyfill';
 
+    const flagFontReady = ensureFlagFontReady();
     let payloadPromise: Promise<FunFactsPayload> | null = null;
     const mountedCharts = new Map<string, EChartsInstance>();
+
+    let scatterSelected: string[] = [...SCATTER_DEFAULT_CONFS];
+    let activeScatterPreset = 'big3';
+    let discEvolutionMode: 'share' | 'volume' = 'share';
+
+    const scatterPresetsEl = document.getElementById('scatter-presets');
+    const scatterChipsEl = document.getElementById('scatter-selected-chips');
+    const scatterAddForm = document.getElementById('scatter-add-form');
+    const scatterAddInput = document.getElementById('scatter-add-input') as HTMLInputElement | null;
 
     function getPayload(): Promise<FunFactsPayload> {
       if (!payloadPromise) {
@@ -442,13 +609,160 @@ const jsonLd = {
       return payloadPromise;
     }
 
+    function renderScatterChips() {
+      if (!scatterChipsEl) return;
+      const palette = getScatterPalette();
+      if (scatterSelected.length === 0) {
+        scatterChipsEl.innerHTML = `<span class="text-sm text-ink-muted">No conferences selected.</span>`;
+        return;
+      }
+      if (scatterSelected.length > 20) {
+        scatterChipsEl.innerHTML = `<span class="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 py-1 text-sm font-medium text-ink">Showing all <strong class="font-mono text-brand">${scatterSelected.length}</strong> conferences · hover any dot to highlight its series</span>`;
+        return;
+      }
+      scatterChipsEl.innerHTML = scatterSelected
+        .map((conf, idx) => {
+          const color = palette[idx % palette.length];
+          return `
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1 text-sm font-semibold text-ink">
+              <span class="h-2.5 w-2.5 rounded-full shrink-0" style="background-color:${color}"></span>
+              <span>${escapeHtml(conf)}</span>
+              <button type="button" data-scatter-remove="${escapeHtml(conf)}" aria-label="Remove ${escapeHtml(conf)}" class="ml-0.5 text-ink-muted hover:text-ink">×</button>
+            </span>
+          `;
+        })
+        .join('');
+    }
+
+    function syncScatterPresetButtons() {
+      scatterPresetsEl?.querySelectorAll<HTMLButtonElement>('button[data-scatter-preset]').forEach((btn) => {
+        const key = btn.dataset.scatterPreset;
+        if (key === 'clear') return;
+        btn.classList.toggle('is-active', key === activeScatterPreset);
+      });
+    }
+
+    async function updateInteractiveScatter() {
+      renderScatterChips();
+      syncScatterPresetButtons();
+      const el = document.getElementById('viz-scatter');
+      if (!el) return;
+      const data = await getPayload();
+      const instance = renderInteractiveScatter(el, data, scatterSelected, mountedCharts.get('viz-scatter') ?? null);
+      mountedCharts.set('viz-scatter', instance);
+    }
+
     async function mountChart(chartId: string, el: HTMLElement) {
+      if (chartId === 'viz-scatter') {
+        await updateInteractiveScatter();
+        return;
+      }
+      if (chartId === 'viz-discipline-evolution') {
+        const data = await getPayload();
+        mountedCharts.set(chartId, renderDisciplineEvolution(el, data, discEvolutionMode, mountedCharts.get(chartId) ?? null));
+        return;
+      }
       const renderer = FUN_FACT_RENDERERS[chartId];
       if (!renderer) return;
-      const data = await getPayload();
+      const [data] = await Promise.all([
+        getPayload(),
+        chartId === 'viz-country' || chartId === 'viz-city' ? flagFontReady : Promise.resolve(false),
+      ]);
       const instance = renderer(el, data, mountedCharts.get(chartId) ?? null);
       mountedCharts.set(chartId, instance);
     }
+
+    function setToggleActive(container: HTMLElement | null, attr: string, activeValue: string) {
+      container?.querySelectorAll<HTMLButtonElement>(`button[${attr}]`).forEach((btn) => {
+        const isActive = btn.getAttribute(attr) === activeValue;
+        btn.className = isActive
+          ? 'rounded-md bg-brand px-2.5 py-1 font-medium text-white transition dark:text-canvas'
+          : 'rounded-md px-2.5 py-1 font-medium text-ink-secondary transition hover:text-ink';
+      });
+    }
+
+    const discToggle = document.getElementById('disc-mode-toggle');
+    discToggle?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-disc-mode]');
+      const mode = btn?.dataset.discMode as 'share' | 'volume' | undefined;
+      if (!mode || mode === discEvolutionMode) return;
+      discEvolutionMode = mode;
+      setToggleActive(discToggle, 'data-disc-mode', mode);
+      const el = document.getElementById('viz-discipline-evolution');
+      if (el) await mountChart('viz-discipline-evolution', el);
+    });
+
+    renderScatterChips();
+
+    scatterPresetsEl?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-scatter-preset]');
+      const key = btn?.dataset.scatterPreset;
+      if (!key) return;
+      const data = await getPayload();
+      const byDisc = (discs: string[]) =>
+        data.scatterAll.filter((i) => discs.includes(i.discipline)).map((i) => i.conf);
+
+      if (key === 'big3') {
+        scatterSelected = [...SCATTER_DEFAULT_CONFS];
+        activeScatterPreset = 'big3';
+      } else if (key === 'ai') {
+        scatterSelected = byDisc(['AI & ML']);
+        activeScatterPreset = 'ai';
+      } else if (key === 'cv') {
+        scatterSelected = byDisc(['CV']);
+        activeScatterPreset = 'cv';
+      } else if (key === 'nlp') {
+        scatterSelected = byDisc(['NLP']);
+        activeScatterPreset = 'nlp';
+      } else if (key === 'security') {
+        scatterSelected = byDisc(['Security', 'Cryptology']);
+        activeScatterPreset = 'security';
+      } else if (key === 'systems') {
+        scatterSelected = byDisc(['OS', 'Network', 'Arch']);
+        activeScatterPreset = 'systems';
+      } else if (key === 'data') {
+        scatterSelected = byDisc(['DB', 'DM', 'IR', 'Web']);
+        activeScatterPreset = 'data';
+      } else if (key === 'sepl') {
+        scatterSelected = byDisc(['Software', 'PL']);
+        activeScatterPreset = 'sepl';
+      } else if (key === 'theory') {
+        scatterSelected = byDisc(['Theory']);
+        activeScatterPreset = 'theory';
+      } else if (key === 'all') {
+        scatterSelected = data.scatterAll.map((i) => i.conf);
+        activeScatterPreset = 'all';
+      } else if (key === 'clear') {
+        scatterSelected = [];
+        activeScatterPreset = '';
+      }
+      await updateInteractiveScatter();
+    });
+
+    scatterChipsEl?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-scatter-remove]');
+      if (!btn?.dataset.scatterRemove) return;
+      scatterSelected = scatterSelected.filter((c) => c !== btn.dataset.scatterRemove);
+      activeScatterPreset = '';
+      await updateInteractiveScatter();
+    });
+
+    scatterAddForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = scatterAddInput?.value.trim().toLowerCase() || '';
+      if (!raw) return;
+      const data = await getPayload();
+      const match =
+        data.scatterAll.find((i) => i.conf.toLowerCase() === raw) ||
+        data.scatterAll.find((i) => i.conf.toLowerCase().startsWith(raw));
+      if (!match) return;
+      if (!scatterSelected.includes(match.conf)) {
+        scatterSelected = [...scatterSelected, match.conf];
+        activeScatterPreset = '';
+        await updateInteractiveScatter();
+      }
+      if (scatterAddInput) scatterAddInput.value = '';
+    });
 
     const chartElements = Array.from(document.querySelectorAll<HTMLElement>('[data-lazy-chart]'));
 
@@ -489,12 +803,22 @@ const jsonLd = {
 
     // Re-render mounted charts on theme change
     onThemeChange(async () => {
+      renderScatterChips();
       if (mountedCharts.size === 0) return;
       const data = await getPayload();
       for (const [id, instance] of mountedCharts.entries()) {
         const el = document.getElementById(id);
+        if (!el) continue;
+        if (id === 'viz-scatter') {
+          mountedCharts.set(id, renderInteractiveScatter(el, data, scatterSelected, instance));
+          continue;
+        }
+        if (id === 'viz-discipline-evolution') {
+          mountedCharts.set(id, renderDisciplineEvolution(el, data, discEvolutionMode, instance));
+          continue;
+        }
         const renderer = FUN_FACT_RENDERERS[id];
-        if (el && renderer) {
+        if (renderer) {
           mountedCharts.set(id, renderer(el, data, instance));
         }
       }
@@ -508,7 +832,7 @@ const jsonLd = {
       }, 200);
     });
 
-    // Growth table filter & sort
+    // Growth table filter, sort & whole-row click
     const growthSearch = document.getElementById('growth-search') as HTMLInputElement | null;
     const growthSort = document.getElementById('growth-sort') as HTMLSelectElement | null;
     const growthBody = document.getElementById('growth-table-body');
@@ -541,6 +865,20 @@ const jsonLd = {
       for (const row of sorted) frag.appendChild(row);
       growthBody.appendChild(frag);
     }
+
+    growthBody?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      const row = target.closest<HTMLTableRowElement>('tr[data-growth-row]');
+      const href = row?.dataset.href;
+      if (!href) return;
+      if (e.metaKey || e.ctrlKey) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = href;
+      }
+    });
 
     growthSearch?.addEventListener('input', updateGrowthTable);
     growthSort?.addEventListener('change', updateGrowthTable);

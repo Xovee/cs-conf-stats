@@ -28,10 +28,16 @@ export function renderSingleConferenceChart(
   const maxVisible = isNarrow ? 12 : 28;
   const needsZoom = ordered.length > maxVisible;
   const startIndex = needsZoom ? Math.max(0, ordered.length - maxVisible) : 0;
+  const visibleCount = Math.min(ordered.length, maxVisible);
+
+  const barAcceptedColor = theme.isDark ? '#F59E3F' : '#F08300';
+  const barRejectedColor = theme.isDark ? '#2B4C7E' : '#004098';
+  const rateLineColor = theme.isDark ? '#F1F5F9' : '#141923';
+  const markerSize = visibleCount > 22 ? 5 : 6;
 
   chart.setOption(
     {
-      animationDuration: 420,
+      animationDuration: 380,
       animationEasing: 'cubicOut',
       grid: {
         top: 56,
@@ -42,7 +48,9 @@ export function renderSingleConferenceChart(
       legend: {
         top: 8,
         left: 'center',
-        itemGap: 18,
+        itemGap: 20,
+        itemWidth: 14,
+        itemHeight: 10,
         textStyle: {
           color: theme.textMuted,
           fontSize: 12,
@@ -59,7 +67,7 @@ export function renderSingleConferenceChart(
               height: 22,
               bottom: 12,
               borderColor: theme.axisLine,
-              fillerColor: theme.isDark ? 'rgba(96, 165, 250, 0.2)' : 'rgba(0, 64, 152, 0.14)',
+              fillerColor: theme.isDark ? 'rgba(96, 165, 250, 0.18)' : 'rgba(0, 64, 152, 0.12)',
               handleStyle: { color: theme.blue },
               textStyle: { color: theme.textMuted, fontSize: 11 },
             },
@@ -71,7 +79,14 @@ export function renderSingleConferenceChart(
         : [],
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow' },
+        axisPointer: {
+          type: 'line',
+          lineStyle: {
+            color: theme.axisLine,
+            width: 1,
+            type: 'dashed',
+          },
+        },
         backgroundColor: theme.tooltipBg,
         borderColor: theme.tooltipBorder,
         borderWidth: 1,
@@ -119,11 +134,12 @@ export function renderSingleConferenceChart(
       xAxis: {
         type: 'category',
         data: ordered.map((d) => String(d.year)),
-        axisLine: { lineStyle: { color: theme.axisLine } },
+        axisLine: { lineStyle: { color: theme.axisLine, width: 1.2 } },
         axisTick: { show: false },
         axisLabel: {
           color: theme.textMuted,
           fontSize: 12,
+          margin: 10,
           fontFamily: 'JetBrains Mono Variable, monospace',
         },
       },
@@ -131,7 +147,9 @@ export function renderSingleConferenceChart(
         {
           type: 'value',
           name: 'Papers',
-          nameTextStyle: { color: theme.textMuted, fontSize: 11, padding: [0, 0, 4, 0] },
+          nameTextStyle: { color: theme.textMuted, fontSize: 11, padding: [0, 0, 6, 0] },
+          axisLine: { show: false },
+          axisTick: { show: false },
           axisLabel: {
             color: theme.textMuted,
             fontSize: 11,
@@ -144,7 +162,9 @@ export function renderSingleConferenceChart(
           type: 'value',
           name: 'Rate',
           position: 'right',
-          nameTextStyle: { color: theme.textMuted, fontSize: 11, padding: [0, 0, 4, 0] },
+          nameTextStyle: { color: theme.textMuted, fontSize: 11, padding: [0, 0, 6, 0] },
+          axisLine: { show: false },
+          axisTick: { show: false },
           axisLabel: {
             color: theme.textMuted,
             fontSize: 11,
@@ -159,10 +179,10 @@ export function renderSingleConferenceChart(
           name: 'Accepted',
           type: 'bar',
           stack: 'papers',
-          barMaxWidth: 34,
+          barMaxWidth: 30,
           data: ordered.map((d) => d.num_acc),
           itemStyle: {
-            color: theme.amber,
+            color: barAcceptedColor,
             borderRadius: [0, 0, 2, 2],
           },
         },
@@ -170,10 +190,10 @@ export function renderSingleConferenceChart(
           name: 'Rejected',
           type: 'bar',
           stack: 'papers',
-          barMaxWidth: 34,
+          barMaxWidth: 30,
           data: ordered.map((d) => d.num_rej),
           itemStyle: {
-            color: theme.isDark ? '#2A436B' : '#004098',
+            color: barRejectedColor,
             borderRadius: [3, 3, 0, 0],
           },
         },
@@ -181,18 +201,32 @@ export function renderSingleConferenceChart(
           name: 'Acceptance Rate',
           type: 'line',
           yAxisIndex: 1,
-          smooth: 0.15,
+          z: 5,
+          smooth: false,
           symbol: 'circle',
-          symbolSize: 7,
+          symbolSize: markerSize,
+          showSymbol: true,
           data: ordered.map((d) => d.acc_rate),
           itemStyle: {
-            color: theme.amber,
-            borderColor: theme.surface,
+            color: theme.surface,
+            borderColor: rateLineColor,
             borderWidth: 2,
           },
           lineStyle: {
-            color: theme.isDark ? '#FBBF24' : '#B45309',
-            width: 2.5,
+            color: rateLineColor,
+            width: 2.25,
+            cap: 'round',
+            join: 'round',
+            shadowBlur: 5,
+            shadowColor: theme.surface,
+          },
+          emphasis: {
+            scale: 1.45,
+            itemStyle: {
+              color: rateLineColor,
+              borderColor: theme.surface,
+              borderWidth: 2,
+            },
           },
         },
       ],

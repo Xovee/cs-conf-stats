@@ -17,7 +17,7 @@
       <input
         id="global-search-input"
         type="search"
-        placeholder="Search by acronym, title, or subfield (e.g. CVPR, NeurIPS)..."
+        placeholder="Search conferences (e.g. CVPR, NeurIPS, AI & ML)..."
         autocomplete="off"
         class="w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none"
       />
@@ -26,7 +26,7 @@
         type="button"
         class="kbd-key shrink-0 hover:border-brand hover:text-brand"
       >
-        ESC
+        Esc
       </button>
     </div>
 
@@ -36,14 +36,14 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-subtle/70 px-4 py-2.5 text-xs text-ink-muted">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-subtle/70 px-4 py-2.5 text-sm text-ink-muted">
       <div class="flex items-center gap-3">
         <span><kbd class="kbd-key">↑</kbd> <kbd class="kbd-key">↓</kbd> navigate</span>
-        <span><kbd class="kbd-key">↵</kbd> open dossier</span>
+        <span><kbd class="kbd-key">↵</kbd> open</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="/conferences/" class="text-ink-secondary hover:text-brand no-underline">Browse all</a>
-        <a href="/compare/" class="text-ink-secondary hover:text-brand no-underline">Compare</a>
+      <div class="flex items-center gap-4">
+        <a href="/conferences/" class="font-medium text-ink-secondary hover:text-brand no-underline">Browse all</a>
+        <a href="/compare/" class="font-medium text-ink-secondary hover:text-brand no-underline">Compare</a>
       </div>
     </div>
   </div>
@@ -117,35 +117,43 @@
     }
 
     const header = !query
-      ? `<div class="bg-surface-subtle/60 px-4 py-1.5 text-xs font-medium text-ink-muted">Popular Conferences</div>`
-      : '';
+      ? `<div class="bg-surface-subtle/60 px-4 py-2 text-sm font-medium text-ink-muted">Popular Conferences</div>`
+      : `<div class="bg-surface-subtle/60 px-4 py-2 text-sm font-medium text-ink-muted">${currentMatches.length} ${currentMatches.length === 1 ? 'match' : 'matches'}</div>`;
 
     resultsEl.innerHTML =
       header +
       currentMatches
         .map((item, idx) => {
           const isActive = idx === selectedIdx;
-          const rateText = item.latestRate !== null ? `${item.latestRate.toFixed(1)}%` : 'N/A';
+          const rateText = item.latestRate !== null ? `${item.latestRate.toFixed(1)}%` : null;
           const yearText = item.latestYear ? `${item.latestYear}` : '';
           return `
             <a
               href="/conferences/${encodeURIComponent(item.slug)}/"
               data-result-index="${idx}"
-              class="flex items-center justify-between gap-4 px-4 py-3 no-underline transition-colors ${
+              class="group flex items-center justify-between gap-4 px-4 py-3 no-underline transition-colors ${
                 isActive ? 'bg-brand-soft' : 'hover:bg-surface-subtle/70'
               }"
             >
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-semibold text-ink">${escapeHtml(item.series)}</span>
-                  <span class="rounded bg-surface-subtle px-2 py-0.5 text-xs font-medium text-ink-secondary">${escapeHtml(item.discipline)}</span>
-                  ${item.aliases.length > 0 ? `<span class="text-xs text-ink-muted">aka ${escapeHtml(item.aliases.join(', '))}</span>` : ''}
+                  <span class="text-base font-semibold text-ink">${escapeHtml(item.series)}</span>
+                  <span class="rounded-md border border-line bg-surface-subtle px-2 py-0.5 text-sm font-medium text-ink-secondary">${escapeHtml(item.discipline)}</span>
+                  ${item.aliases.length > 0 ? `<span class="text-sm text-ink-muted">aka ${escapeHtml(item.aliases.join(', '))}</span>` : ''}
                 </div>
-                <div class="mt-0.5 truncate text-xs text-ink-secondary">${escapeHtml(item.fullTitle)}</div>
+                <div class="mt-0.5 truncate text-sm text-ink-secondary">${escapeHtml(item.fullTitle)}</div>
               </div>
-              <div class="shrink-0 text-right font-mono text-xs tabular-nums">
-                <div class="font-semibold text-brand">${escapeHtml(rateText)}</div>
-                <div class="text-[11px] text-ink-muted">${escapeHtml(yearText)}</div>
+              <div class="flex shrink-0 items-center gap-3">
+                <div class="text-right font-mono text-sm tabular-nums">
+                  ${rateText ? `<div class="font-semibold text-brand">${escapeHtml(rateText)}</div>` : `<div class="font-medium text-ink-muted">N/A</div>`}
+                  ${yearText ? `<div class="text-xs text-ink-muted">${escapeHtml(yearText)} rate</div>` : ''}
+                </div>
+                <span aria-hidden="true" class="text-ink-muted/50 transition-transform duration-150 ${isActive ? 'translate-x-0.5 text-brand' : 'group-hover:translate-x-0.5 group-hover:text-brand'}">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
               </div>
             </a>
           `;
@@ -178,6 +186,20 @@
   });
 
   input?.addEventListener('input', () => renderResults(input.value));
+
+  resultsEl?.addEventListener('pointerover', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLElement>('[data-result-index]');
+    if (!link) return;
+    const idx = Number(link.dataset.resultIndex);
+    if (Number.isInteger(idx) && idx !== selectedIdx) {
+      const prev = resultsEl.querySelector<HTMLElement>(`[data-result-index="${selectedIdx}"]`);
+      prev?.classList.remove('bg-brand-soft');
+      prev?.classList.add('hover:bg-surface-subtle/70');
+      selectedIdx = idx;
+      link.classList.add('bg-brand-soft');
+      link.classList.remove('hover:bg-surface-subtle/70');
+    }
+  });
 
   document.addEventListener('keydown', (e) => {
     const isModalOpen = modal && !modal.classList.contains('hidden');

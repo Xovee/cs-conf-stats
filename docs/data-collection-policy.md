@@ -2,7 +2,7 @@
 
 This is the authoritative policy for researching, deciding, recording, and maintaining conference statistics in CS Conf Stats. Keep authoritative data-collection rules here. `AGENTS.md` and other project documentation may contain short operational summaries linked to this policy; synchronize affected summary text when policy changes. Keep event evidence and work status in the tracking files.
 
-Last reviewed: 2026-12-12.
+Last reviewed: 2026-12-13.
 
 ## 1. Project Scope
 
@@ -111,7 +111,7 @@ Classify each researched event into one of four states:
 - [Need-Check.md](../Need-Check.md): operational research ledger, current partial records, source links, conflicts, and next candidates.
 - [If-You-Know.md](../If-You-Know.md): concise public list of missing or uncertain statistics where outside help is useful.
 - [TODO.md](../TODO.md): product and engineering backlog, not conference research status.
-- `conferences/`, `sitemap.xml`, `robots.txt`, and `output.css`: generated output; do not edit by hand.
+- `dist/` (and legacy generated paths such as `conferences/`, `sitemap.xml`, `robots.txt`, and `output.css`): generated build output; do not hand-edit or commit.
 
 ## 10. Standard Workflow
 

@@ -73,13 +73,38 @@ const COUNTRY_TO_CODE: Record<string, string> = {
 
 function getCountryFlag(countryName: string): string {
   const code = COUNTRY_TO_CODE[countryName];
-  if (code === 'Online') return '🌐';
-  if (!code) return '📍';
+  if (!code || code === 'Online') return '';
   const codePoints = code
     .toUpperCase()
     .split('')
     .map((ch) => 127397 + ch.charCodeAt(0));
   return String.fromCodePoint(...codePoints);
+}
+
+const MACRO_DISCIPLINE_ORDER = [
+  'AI & ML',
+  'Computer Vision',
+  'NLP',
+  'Robotics',
+  'Systems & Security',
+  'Data, IR & Web',
+  'SE, PL & Theory',
+  'HCI, Graphics & Media',
+  'Other',
+] as const;
+
+function getMacroDiscipline(discipline: string): (typeof MACRO_DISCIPLINE_ORDER)[number] {
+  if (discipline === 'AI & ML') return 'AI & ML';
+  if (discipline === 'CV') return 'Computer Vision';
+  if (discipline === 'NLP') return 'NLP';
+  if (discipline === 'Robotics') return 'Robotics';
+  if (['OS', 'Network', 'Arch', 'HPC', 'Security', 'Cryptology', 'Mobile'].includes(discipline)) {
+    return 'Systems & Security';
+  }
+  if (['DB', 'DM', 'IR', 'Web'].includes(discipline)) return 'Data, IR & Web';
+  if (['Software', 'PL', 'Theory', 'FMV'].includes(discipline)) return 'SE, PL & Theory';
+  if (['HCI', 'Graphics', 'VIS', 'Multimedia'].includes(discipline)) return 'HCI, Graphics & Media';
+  return 'Other';
 }
 
 let cachedFunFacts: FunFactsPayload | null = null;
@@ -146,8 +171,8 @@ export function buildFunFactsPayload(): FunFactsPayload {
         const country = parts[parts.length - 1].trim();
         const city = parts[0].trim();
         const flag = getCountryFlag(country);
-        const cityWithFlag = `${city} ${flag}`;
-        const countryWithFlag = `${country} ${flag}`;
+        const cityWithFlag = flag ? `${city} ${flag}` : city;
+        const countryWithFlag = flag ? `${country} ${flag}` : country;
 
         cityCount.set(cityWithFlag, (cityCount.get(cityWithFlag) ?? 0) + 1);
         const list = cityConferences.get(cityWithFlag) ?? [];
@@ -216,8 +241,8 @@ export function buildFunFactsPayload(): FunFactsPayload {
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => b.value - a.value);
 
-  const countriesTop = sortedCountries.slice(0, 20);
-  const remainingCountrySum = sortedCountries.slice(20).reduce((s, x) => s + x.value, 0);
+  const countriesTop = sortedCountries.slice(0, 39);
+  const remainingCountrySum = sortedCountries.slice(39).reduce((s, x) => s + x.value, 0);
   if (remainingCountrySum > 0) {
     countriesTop.push({ name: 'Others', value: remainingCountrySum });
   }
@@ -231,7 +256,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
     .sort((a, b) => b.value - a.value);
 
   const popularCity =
-    sortedCities.find((c) => !c.name.startsWith('Online '))?.name ?? sortedCities[0]?.name ?? 'N/A';
+    sortedCities.find((c) => c.name !== 'Online' && !c.name.startsWith('Online '))?.name ?? sortedCities[0]?.name ?? 'N/A';
 
   const disciplines = [...disciplineCounts.entries()]
     .map(([name, value]) => ({
@@ -401,7 +426,55 @@ export function buildFunFactsPayload(): FunFactsPayload {
     .map(([name, year]) => ({ name, slug: slugBySeries.get(name)!, year }));
 
   const oldestConferences = [...foundingList].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)).slice(0, 25);
-  const youngestConferences = [...foundingList].sort((a, b) => b.year - a.year || a.name.localeCompare(b.name)).slice(0, 20);
+  const youngestConferences = [...foundingList].sort((a, b) => b.year - a.year || a.name.localeCompare(b.name)).slice(0, 25);
+
+  // Discipline Evolution (from 1996 through latest well-covered year)
+  const accByYearEntries = new Map<number, Array<{ series: string; macro: string; acc: number }>>();
+
+  for (const conf of conferences) {
+    const macro = getMacroDiscipline(conf.discipline);
+    for (const ev of conf.allEvents) {
+      if (isKnownCount(ev.main_track?.num_acc)) {
+        const list = accByYearEntries.get(ev.year) ?? [];
+        list.push({ series: conf.series, macro, acc: ev.main_track!.num_acc! });
+        accByYearEntries.set(ev.year, list);
+      }
+    }
+  }
+
+  const maxStableYear = Math.max(
+    ...[...accByYearEntries.entries()].filter(([, list]) => list.length >= 30).map(([yr]) => yr)
+  );
+  const stableAccYears = [...accByYearEntries.keys()]
+    .filter((yr) => yr >= 1996 && yr <= maxStableYear)
+    .sort((a, b) => a - b);
+
+  const disciplineEvolution = {
+    years: stableAccYears,
+    venueCounts: stableAccYears.map((yr) => (accByYearEntries.get(yr) ?? []).length),
+    groups: MACRO_DISCIPLINE_ORDER.map((groupName) => {
+      const groupConfs = conferences
+        .filter((c) => getMacroDiscipline(c.discipline) === groupName)
+        .sort((a, b) => a.series.localeCompare(b.series));
+      const subfields = [...new Set(groupConfs.map((c) => c.discipline).filter(Boolean))].sort();
+      const counts: number[] = [];
+      const shares: number[] = [];
+      for (const yr of stableAccYears) {
+        const list = accByYearEntries.get(yr) ?? [];
+        const total = list.reduce((s, x) => s + x.acc, 0);
+        const count = list.filter((x) => x.macro === groupName).reduce((s, x) => s + x.acc, 0);
+        counts.push(count);
+        shares.push(total > 0 ? Number(((count / total) * 100).toFixed(1)) : 0);
+      }
+      return {
+        name: groupName,
+        subfields,
+        conferences: groupConfs.map((c) => ({ series: c.series, slug: c.slug })),
+        counts,
+        shares,
+      };
+    }),
+  };
 
   cachedFunFacts = {
     summary: {
@@ -438,6 +511,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
     smallestYearly,
     oldestConferences,
     youngestConferences,
+    disciplineEvolution,
   };
 
   return cachedFunFacts;

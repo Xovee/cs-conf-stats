@@ -150,13 +150,14 @@ const jsonLd = {
           <thead>
             <tr>
               <th>Conference</th>
-              <th>Subfield</th>
-              <th class="text-right">Latest Edition</th>
+              <th>Field</th>
+              <th class="text-right">Year</th>
               <th class="text-right">Latest Rate</th>
               <th class="text-right">5-Event Avg</th>
-              <th class="text-right">Latest Sub.</th>
+              <th class="text-right">Submissions</th>
               <th class="text-right">5-Event Growth</th>
               <th class="text-right">Editions</th>
+              <th class="w-8" aria-label="Open dossier"></th>
             </tr>
           </thead>
           <tbody id="compare-table-body"></tbody>
@@ -224,6 +225,19 @@ const jsonLd = {
       history.replaceState({}, '', url.toString());
     }
 
+    function syncPresetButtons(details: ConferenceDetailPayload[]) {
+      const activeSet = new Set(details.map((d) => d.series.toLowerCase()));
+      document.querySelectorAll<HTMLButtonElement>('button[data-preset]').forEach((btn) => {
+        const list = (btn.dataset.preset || '')
+          .split(',')
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean);
+        const matches = list.length > 0 && list.length === activeSet.size && list.every((s) => activeSet.has(s));
+        btn.classList.toggle('is-active', matches);
+        btn.setAttribute('aria-pressed', String(matches));
+      });
+    }
+
     function renderChips(details: ConferenceDetailPayload[]) {
       if (!chipsEl) return;
       const theme = getChartTheme();
@@ -234,7 +248,7 @@ const jsonLd = {
         chipsEl.innerHTML = `<span class="text-sm text-ink-muted">No conferences selected. Pick a preset or add conferences above.</span>`;
         return;
       }
-      chipsEl.innerHTML = details
+      const chipHtml = details
         .map((conf, idx) => {
           const color = theme.seriesColors[idx % theme.seriesColors.length];
           return `
@@ -251,13 +265,15 @@ const jsonLd = {
           `;
         })
         .join('');
+      const clearHtml = `<button type="button" data-clear-all class="ml-1 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Clear all</button>`;
+      chipsEl.innerHTML = chipHtml + clearHtml;
     }
 
     function renderTable(details: ConferenceDetailPayload[]) {
       if (!tableBody) return;
       const theme = getChartTheme();
       if (details.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-sm text-ink-muted">Select at least one conference to compare.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-sm text-ink-muted">Select at least one conference to compare.</td></tr>`;
         return;
       }
       tableBody.innerHTML = details
@@ -265,6 +281,7 @@ const jsonLd = {
           const color = theme.seriesColors[idx % theme.seriesColors.length];
           const latest = conf.latestComplete;
           const trend = conf.submissionTrend;
+          const dossierHref = `/conferences/${encodeURIComponent(conf.slug)}/`;
           const growthStr = trend ? `${trend.delta >= 0 ? '+' : ''}${trend.percentChange.toFixed(1)}%` : '—';
           const growthClass = !trend
             ? 'text-ink-muted'
@@ -273,10 +290,10 @@ const jsonLd = {
               : 'text-emerald-600 dark:text-emerald-400';
 
           return `
-            <tr>
+            <tr data-compare-row data-href="${dossierHref}" class="group cursor-pointer">
               <td class="whitespace-nowrap">
                 <span class="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style="background-color: ${color}"></span>
-                <a href="/conferences/${encodeURIComponent(conf.slug)}/" class="font-semibold text-brand hover:underline no-underline">${escapeHtml(conf.series)}</a>
+                <a href="${dossierHref}" class="font-semibold text-brand group-hover:underline no-underline">${escapeHtml(conf.series)}</a>
               </td>
               <td class="text-sm font-medium text-ink-secondary whitespace-nowrap">${escapeHtml(conf.discipline)}</td>
               <td class="text-right font-mono text-sm text-ink-secondary tabular-nums">${latest ? latest.year : '—'}</td>
@@ -291,6 +308,14 @@ const jsonLd = {
               </td>
               <td class="text-right font-mono text-sm font-semibold tabular-nums ${growthClass}">${growthStr}</td>
               <td class="text-right font-mono text-sm text-ink-muted tabular-nums">${conf.totalEvents}</td>
+              <td class="w-8 text-right whitespace-nowrap">
+                <span aria-hidden="true" class="inline-flex items-center text-ink-muted/45 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-brand">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </td>
             </tr>
           `;
         })
@@ -329,6 +354,15 @@ const jsonLd = {
         num_acc: 'Accepted Papers',
       };
 
+      const isNarrow = window.innerWidth < 640;
+      const showEndLabels = !isNarrow;
+      const denseSeries = years.length > 24;
+
+      const formatEndValue = (val: number) => {
+        if (metric === 'acc_rate') return `${val.toFixed(1)}%`;
+        return val >= 1000 ? `${(val / 1000).toFixed(1)}k` : String(val);
+      };
+
       const series = details.map((conf, idx) => {
         const byYear = new Map(conf.mainTrack.map((p) => [p.year, p]));
         const color = theme.seriesColors[idx % theme.seriesColors.length];
@@ -336,11 +370,52 @@ const jsonLd = {
           name: conf.series,
           type: 'line' as const,
           connectNulls: true,
-          smooth: 0.15,
+          smooth: false,
           symbol: 'circle',
-          symbolSize: 7,
-          lineStyle: { width: 2.5, color },
-          itemStyle: { color, borderColor: theme.surface, borderWidth: 1.5 },
+          symbolSize: denseSeries ? 4.5 : 5.5,
+          showSymbol: years.length <= 32,
+          lineStyle: {
+            width: 2.3,
+            color,
+            cap: 'round' as const,
+            join: 'round' as const,
+          },
+          itemStyle: {
+            color: theme.surface,
+            borderColor: color,
+            borderWidth: 2,
+          },
+          emphasis: {
+            focus: 'series' as const,
+            scale: 1.45,
+            lineStyle: { width: 3.1 },
+            itemStyle: {
+              color,
+              borderColor: theme.surface,
+              borderWidth: 2,
+            },
+          },
+          blur: {
+            lineStyle: { opacity: 0.16 },
+            itemStyle: { opacity: 0.16 },
+            endLabel: { opacity: 0.2 },
+          },
+          endLabel: {
+            show: showEndLabels,
+            distance: 8,
+            color,
+            fontFamily: 'Inter Variable, sans-serif',
+            fontSize: 12,
+            fontWeight: 600,
+            formatter: (params: { seriesName: string; value: unknown }) => {
+              const num = Number(params.value);
+              if (!Number.isFinite(num)) return params.seriesName;
+              return `${params.seriesName}  ${formatEndValue(num)}`;
+            },
+          },
+          labelLayout: {
+            moveOverlap: 'shiftY' as const,
+          },
           data: years.map((yr) => {
             const pt = byYear.get(yr);
             if (!pt) return null;
@@ -352,17 +427,33 @@ const jsonLd = {
       chart.setOption(
         {
           animationDuration: 360,
-          grid: { top: 52, left: 62, right: 24, bottom: 42 },
+          grid: {
+            top: 48,
+            left: isNarrow ? 50 : 62,
+            right: showEndLabels ? 148 : 20,
+            bottom: 40,
+          },
           legend: {
             top: 6,
             left: 'center',
+            itemGap: 18,
             textStyle: { color: theme.textMuted, fontSize: 12 },
           },
           tooltip: {
             trigger: 'axis',
+            order: 'valueDesc',
+            axisPointer: {
+              type: 'line',
+              lineStyle: {
+                color: theme.axisLine,
+                width: 1,
+                type: 'dashed',
+              },
+            },
             backgroundColor: theme.tooltipBg,
             borderColor: theme.tooltipBorder,
             borderWidth: 1,
+            padding: [10, 14],
             textStyle: { color: theme.text, fontSize: 13 },
             valueFormatter: (value: unknown) => {
               if (value === null || value === undefined || value === '-') return '—';
@@ -373,14 +464,23 @@ const jsonLd = {
           },
           xAxis: {
             type: 'category',
+            boundaryGap: false,
             data: years.map(String),
-            axisLine: { lineStyle: { color: theme.axisLine } },
-            axisLabel: { color: theme.textMuted, fontFamily: 'JetBrains Mono Variable, monospace', fontSize: 11 },
+            axisLine: { lineStyle: { color: theme.axisLine, width: 1.2 } },
+            axisTick: { show: false },
+            axisLabel: {
+              color: theme.textMuted,
+              fontFamily: 'JetBrains Mono Variable, monospace',
+              fontSize: 11,
+              margin: 10,
+            },
           },
           yAxis: {
             type: 'value',
             name: metricLabels[metric],
-            nameTextStyle: { color: theme.textMuted, fontSize: 11 },
+            nameTextStyle: { color: theme.textMuted, fontSize: 11, padding: [0, 0, 6, 0] },
+            axisLine: { show: false },
+            axisTick: { show: false },
             splitLine: { lineStyle: { color: theme.splitLine, type: 'dashed' } },
             axisLabel: {
               color: theme.textMuted,
@@ -404,6 +504,7 @@ const jsonLd = {
       const details = (await Promise.all(selectedSlugs.map(fetchDetail))).filter(
         (x): x is ConferenceDetailPayload => Boolean(x)
       );
+      syncPresetButtons(details);
       renderChips(details);
       renderCompareChart(details);
       renderTable(details);
@@ -439,10 +540,30 @@ const jsonLd = {
     });
 
     chipsEl?.addEventListener('click', async (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-remove-slug]');
+      const target = e.target as HTMLElement;
+      if (target.closest('button[data-clear-all]')) {
+        selectedSlugs = [];
+        await refresh();
+        return;
+      }
+      const btn = target.closest<HTMLButtonElement>('button[data-remove-slug]');
       if (!btn?.dataset.removeSlug) return;
       selectedSlugs = selectedSlugs.filter((s) => s !== btn.dataset.removeSlug);
       await refresh();
+    });
+
+    tableBody?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      const row = target.closest<HTMLTableRowElement>('tr[data-compare-row]');
+      const href = row?.dataset.href;
+      if (!href) return;
+      if (e.metaKey || e.ctrlKey) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = href;
+      }
     });
 
     document.querySelectorAll<HTMLButtonElement>('button[data-preset]').forEach((btn) => {

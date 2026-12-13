@@ -194,4 +194,15 @@ export interface FunFactsPayload {
   smallestYearly: Array<{ name: string; slug: string; avgAcc: number; totalAcc: number; numConf: number }>;
   oldestConferences: Array<{ name: string; slug: string; year: number }>;
   youngestConferences: Array<{ name: string; slug: string; year: number }>;
+  disciplineEvolution: {
+    years: number[];
+    venueCounts: number[];
+    groups: Array<{
+      name: string;
+      subfields: string[];
+      conferences: Array<{ series: string; slug: string }>;
+      counts: number[];
+      shares: number[];
+    }>;
+  };
 }

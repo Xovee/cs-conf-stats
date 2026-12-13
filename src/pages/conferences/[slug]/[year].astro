@@ -95,18 +95,22 @@ const description = conference && event
 const canonicalPath = conference && event ? `/conferences/${conference.slug}/${event.year}/` : redirectTarget;
 
 const complete = Boolean(event && isCompleteTrack(event.main_track));
-const rate = complete && event ? (event.main_track!.num_acc! / event.main_track!.num_sub!) * 100 : null;
-const rejected = complete && event ? event.main_track!.num_sub! - event.main_track!.num_acc! : null;
+const numAcc = event && isKnownCount(event.main_track?.num_acc) ? event.main_track!.num_acc! : null;
+const numSub = event && isKnownCount(event.main_track?.num_sub) ? event.main_track!.num_sub! : null;
+const rate = complete && numAcc !== null && numSub !== null ? (numAcc / numSub) * 100 : null;
+const rejected = complete && numAcc !== null && numSub !== null ? numSub - numAcc : null;
 
 const prevComplete = prevEvent && isCompleteTrack(prevEvent.main_track) ? prevEvent : null;
+const prevSub = prevComplete ? prevComplete.main_track!.num_sub! : null;
+const prevRate = prevComplete
+  ? (prevComplete.main_track!.num_acc! / prevComplete.main_track!.num_sub!) * 100
+  : null;
 const yoySubChange =
-  complete && event && prevComplete
-    ? ((event.main_track!.num_sub! - prevComplete.main_track!.num_sub!) / prevComplete.main_track!.num_sub!) * 100
-    : null;
-const yoyRateDiff =
-  rate !== null && prevComplete
-    ? rate - (prevComplete.main_track!.num_acc! / prevComplete.main_track!.num_sub!) * 100
-    : null;
+  complete && numSub !== null && prevSub !== null ? ((numSub - prevSub) / prevSub) * 100 : null;
+const yoyRateDiff = rate !== null && prevRate !== null ? rate - prevRate : null;
+
+const overallAvg = conference?.overallAvgRate ?? null;
+const vsAvgDiff = rate !== null && overallAvg !== null ? rate - overallAvg : null;
 
 const secondTrackText = formatTrackSummary(event?.second_track, 'N/A');
 
@@ -147,7 +151,7 @@ const jsonLd: Array<Record<string, unknown>> =
     jsonLd={jsonLd}
   >
     <section class="border-b border-line bg-surface/65">
-      <div class="mx-auto max-w-5xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+      <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
         <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-sm font-medium text-ink-muted">
           <a href="/" class="text-ink-secondary hover:text-brand no-underline">Home</a>
           <span aria-hidden="true" class="text-ink-muted/60">›</span>
@@ -158,93 +162,149 @@ const jsonLd: Array<Record<string, unknown>> =
           <span class="font-mono text-ink">{event.year}</span>
         </nav>
 
-        <h1 class="font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          {label} {event.year} Acceptance Rate &amp; Statistics
-        </h1>
-        <p class="mt-2 text-sm text-ink-muted">
-          {conference.fullTitle}
-          <span class="mx-2 text-ink-muted/60">·</span>
-          <span>{conference.discipline}</span>
-          {event.ordinal && (
-            <>
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 class="font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              {label} {event.year} Acceptance Rate &amp; Statistics
+            </h1>
+            <p class="mt-2 text-sm text-ink-muted">
+              {conference.fullTitle}
               <span class="mx-2 text-ink-muted/60">·</span>
-              <span>{event.ordinal} Edition</span>
-            </>
-          )}
-        </p>
-        <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-secondary">{summary}</p>
+              <span>{conference.discipline}</span>
+              {event.ordinal && (
+                <>
+                  <span class="mx-2 text-ink-muted/60">·</span>
+                  <span>{event.ordinal} Edition</span>
+                </>
+              )}
+              {event.location && (
+                <>
+                  <span class="mx-2 text-ink-muted/60">·</span>
+                  <span>{event.location}</span>
+                </>
+              )}
+            </p>
+            <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-secondary">{summary}</p>
+          </div>
 
-        <div class="mt-5 flex flex-wrap items-center gap-2">
-          <a
-            href={`/conferences/${conference.slug}/`}
-            class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
-          >
-            ← Full {label} Archive
-          </a>
-          {prevEvent && (
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
             <a
-              href={`/conferences/${conference.slug}/${prevEvent.year}/`}
-              class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+              href={`/conferences/${conference.slug}/`}
+              class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover no-underline dark:text-canvas"
             >
-              ← {prevEvent.year}
+              ← Full {label} Archive
             </a>
-          )}
-          {nextEvent && (
-            <a
-              href={`/conferences/${conference.slug}/${nextEvent.year}/`}
-              class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
-            >
-              {nextEvent.year} →
-            </a>
-          )}
+            {prevEvent && (
+              <a
+                href={`/conferences/${conference.slug}/${prevEvent.year}/`}
+                class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+              >
+                ← {prevEvent.year}
+              </a>
+            )}
+            {nextEvent && (
+              <a
+                href={`/conferences/${conference.slug}/${nextEvent.year}/`}
+                class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 font-mono text-sm font-medium text-ink-secondary transition hover:border-brand hover:text-brand no-underline"
+              >
+                {nextEvent.year} →
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="editorial-card p-5 border-l-4 border-l-brand">
-          <div class="text-sm font-medium text-ink-secondary">Acceptance Rate</div>
-          <div class="mt-1.5 font-mono text-3xl font-bold text-brand tabular-nums">
-            {rate !== null ? `${rate.toFixed(1)}%` : 'N/A'}
-          </div>
-          {yoyRateDiff !== null && prevComplete && (
-            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
-              {yoyRateDiff >= 0 ? '+' : ''}{yoyRateDiff.toFixed(1)} pts vs {prevComplete.year}
+    <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      {/* Unified KPI Strip + Acceptance Proportion Bar */}
+      <section class="editorial-card overflow-hidden">
+        <div class="grid grid-cols-2 divide-y divide-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div class="p-5 sm:p-6">
+            <div class="text-sm font-medium text-ink-secondary">Acceptance Rate</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums sm:text-3xl">
+              {rate !== null ? `${rate.toFixed(1)}%` : 'N/A'}
             </div>
-          )}
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {yoyRateDiff !== null && prevComplete
+                ? `${yoyRateDiff >= 0 ? '+' : ''}${yoyRateDiff.toFixed(1)} pts vs ${prevComplete.year}`
+                : complete
+                  ? 'Main track'
+                  : 'Incomplete pair'}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div class="text-sm font-medium text-ink-secondary">Accepted Papers</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-accent tabular-nums sm:text-3xl">
+              {numAcc !== null ? formatNumber(numAcc) : 'N/A'}
+            </div>
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {rejected !== null ? `${formatNumber(rejected)} rejected` : 'Main track'}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div class="text-sm font-medium text-ink-secondary">Submissions</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums sm:text-3xl">
+              {numSub !== null ? formatNumber(numSub) : 'N/A'}
+            </div>
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {yoySubChange !== null && prevComplete
+                ? `${yoySubChange >= 0 ? '+' : ''}${yoySubChange.toFixed(1)}% vs ${prevComplete.year}`
+                : 'Valid review pool'}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div class="text-sm font-medium text-ink-secondary">vs. {label} All-Time Avg</div>
+            <div class="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums sm:text-3xl">
+              {overallAvg !== null ? `${overallAvg.toFixed(1)}%` : 'N/A'}
+            </div>
+            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
+              {vsAvgDiff !== null
+                ? `${vsAvgDiff >= 0 ? '+' : ''}${vsAvgDiff.toFixed(1)} pts this year`
+                : `${conference.completeEvents} complete editions`}
+            </div>
+          </div>
         </div>
 
-        <div class="editorial-card p-5">
-          <div class="text-sm font-medium text-ink-secondary">Accepted Papers</div>
-          <div class="mt-1.5 font-mono text-3xl font-bold text-accent tabular-nums">
-            {isKnownCount(event.main_track?.num_acc) ? formatNumber(event.main_track!.num_acc) : 'N/A'}
-          </div>
-          {rejected !== null && (
-            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
-              {formatNumber(rejected)} rejected
+        {rate !== null && numAcc !== null && rejected !== null && (
+          <div class="border-t border-line bg-surface-subtle/40 px-5 py-4 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span class="font-medium text-ink-secondary">
+                Accepted vs. Rejected Breakdown
+              </span>
+              <span class="font-mono text-ink-secondary tabular-nums">
+                <strong class="text-accent">{formatNumber(numAcc)}</strong> accepted ({rate.toFixed(1)}%)
+                <span class="mx-2 text-ink-muted/60">·</span>
+                <strong class="text-ink">{formatNumber(rejected)}</strong> rejected ({(100 - rate).toFixed(1)}%)
+              </span>
             </div>
-          )}
+            <div class="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-line">
+              <div
+                class="h-full bg-accent transition-all"
+                style={`width: ${Math.max(1, Math.min(100, rate)).toFixed(2)}%`}
+              ></div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Edition Details */}
+      <section class="editorial-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-editorial text-xl font-semibold text-ink sm:text-2xl">Edition Details</h2>
+          <a
+            href={`/compare/?confs=${conference.slug}`}
+            class="text-sm font-medium text-brand hover:underline no-underline"
+          >
+            Compare {label} with peer conferences →
+          </a>
         </div>
 
-        <div class="editorial-card p-5">
-          <div class="text-sm font-medium text-ink-secondary">Submissions</div>
-          <div class="mt-1.5 font-mono text-3xl font-bold text-ink tabular-nums">
-            {isKnownCount(event.main_track?.num_sub) ? formatNumber(event.main_track!.num_sub) : 'N/A'}
-          </div>
-          {yoySubChange !== null && prevComplete && (
-            <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
-              {yoySubChange >= 0 ? '+' : ''}{yoySubChange.toFixed(1)}% vs {prevComplete.year}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <section class="mt-6 editorial-card p-6">
-        <h2 class="font-editorial text-xl font-semibold text-ink">Edition Details</h2>
-        <dl class="mt-4 grid gap-4 sm:grid-cols-2 text-sm">
+        <dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm">
           <div>
-            <dt class="text-sm font-semibold text-ink-secondary">Conference</dt>
+            <dt class="font-semibold text-ink-secondary">Conference</dt>
             <dd class="mt-1 text-ink">
               <a href={`/conferences/${conference.slug}/`} class="font-semibold text-brand hover:underline">
                 {label}
@@ -253,23 +313,23 @@ const jsonLd: Array<Record<string, unknown>> =
             </dd>
           </div>
           <div>
-            <dt class="text-sm font-semibold text-ink-secondary">Location</dt>
+            <dt class="font-semibold text-ink-secondary">Location</dt>
             <dd class="mt-1 text-ink">
               {event.location || 'Not recorded'}
               {event.location_status === 'announced' && (
-                <span class="ml-2 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                <span class="ml-2 rounded-md bg-accent-soft px-2 py-0.5 text-sm font-medium text-accent">
                   Announced
                 </span>
               )}
             </dd>
           </div>
           <div>
-            <dt class="text-sm font-semibold text-ink-secondary">Main Track Scope</dt>
+            <dt class="font-semibold text-ink-secondary">Main Track Scope</dt>
             <dd class="mt-1 text-ink">{event.main_track?.track_name || 'Main Research / Full Paper Track'}</dd>
           </div>
           {event.second_track && (
             <div>
-              <dt class="text-sm font-semibold text-ink-secondary">
+              <dt class="font-semibold text-ink-secondary">
                 {conference.secondTrackName || 'Second Track'}
               </dt>
               <dd class="mt-1 font-mono text-ink tabular-nums">{secondTrackText}</dd>
@@ -277,7 +337,7 @@ const jsonLd: Array<Record<string, unknown>> =
           )}
           {event.note && (
             <div class="sm:col-span-2">
-              <dt class="text-sm font-semibold text-ink-secondary">Data Note</dt>
+              <dt class="font-semibold text-ink-secondary">Data Note</dt>
               <dd class="mt-1 text-ink-secondary leading-relaxed">{event.note}</dd>
             </div>
           )}
@@ -285,8 +345,11 @@ const jsonLd: Array<Record<string, unknown>> =
       </section>
 
       {/* All Years Navigation */}
-      <section class="mt-6 editorial-card p-6">
-        <h2 class="font-editorial text-xl font-semibold text-ink">All Recorded {label} Years</h2>
+      <section class="editorial-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="font-editorial text-xl font-semibold text-ink sm:text-2xl">All Recorded {label} Years</h2>
+          <span class="font-mono text-sm text-ink-muted">{conference.allEvents.length} editions</span>
+        </div>
         <div class="mt-4 flex flex-wrap gap-2">
           {conference.allEvents.map((yr) => (
             <a
