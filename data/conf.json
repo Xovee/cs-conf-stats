@@ -755,6 +755,18 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "15th",
+          "location": "San Francisco, California, USA",
+          "location_status": "announced",
+          "main_track": {
+            "track_name": "Research Track",
+            "num_acc": 10876,
+            "num_sub": 40205
+          },
+          "note": "The organizers reported nearly 45,000 submissions and about 24% acceptance overall. We count papers with at least one official review, including later withdrawals and excluding all desk rejections. The acceptance count excludes 19 conditional offers pending confirmation."
+        },
+        {
           "year": 2026,
           "ordinal": "14th",
           "location": "Rio de Janeiro, Brazil",

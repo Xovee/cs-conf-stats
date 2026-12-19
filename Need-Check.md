@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-12-13.
+Last reviewed: 2026-12-19.
 
 ## Purpose
 
@@ -12,7 +12,11 @@ Keep this file specific to current evidence and work status. It must not overrid
 
 ## 2027 Records
 
-Reviewed on December 6, 2026. Additional sources checked December 12.
+Reviewed on December 6, 2026. Additional sources checked December 12 and 19.
+
+- **ICLR, complete at decision release.** On December 19 the maintainer approved 10,876 main conference acceptances out of 40,205 reviewed submissions (27.05%). [ICLR](https://iclr.cc/Conferences/2027) confirms the 15th edition in San Francisco. The organizers' decision email reported nearly 45,000 submissions and roughly 24% acceptance overall. It did not give an exact reviewed count or explain the difference from the public total.
+  - In the [December 18 snapshot](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/2326cc2c1059e9ea8188fb7261a58d031c462ce4/data) of [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Conference), matching distinct `reviews.forum_id` to `submissions.id` gave 40,777 papers with an official review among 42,762 public submissions. Excluding the 572 reviewed desk rejections leaves 32,951 decided papers and 7,254 reviewed withdrawals. The 1,985 papers without reviews comprised 1,678 desk rejections and 307 withdrawals.
+  - [HackMyPaper](https://iclr.hackmypaper.com/decisions) and [Winfred Tai's decision counts](https://winfredtai.github.io/iclr2027-score-stats/data/decisions.json) report 10,895 including 19 conditional accepts, plus 22,056 rejections. Count only unconditional accepts. Revisit the 19 when final decisions or an official accepted-paper list become available.
 
 - **AAAI, complete.** The maintainer confirmed 5,545 accepted papers out of 42,024 valid Main Technical Track submissions (13.19%, desk-rejected papers already excluded). Both universities report the same pair. The conference confirms the November 30 final decision date, 41st edition and Montréal venue. [AAAI](https://aaai.org/conference/aaai/aaai-27/), [Wuhan University of Science and Technology](https://www.wust.edu.cn/info/1571/482052.htm), [Chang'an University](https://wljtxy.chd.edu.cn/info/1022/2632.htm).
   - December 12: [Northwest University](https://cs.nwu.edu.cn/info/1070/2439.htm) explicitly identifies the reviewed full papers. [L3S](https://www.l3s.de/two-l3s-papers-accepted-for-aaai-2027/) also reports the Main Technical Track pair.
