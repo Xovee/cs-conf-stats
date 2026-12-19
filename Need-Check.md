@@ -25,9 +25,25 @@ Reviewed on December 6, 2026. Additional sources checked December 12 and 19.
 - **POPL, complete.** The Research Papers track's Accepted Papers table contains 108 distinct event IDs and 108 distinct titles. The count excludes keynotes, co-located events and guest presentations in the program. ACM identifies the 54th edition in Mexico City. [HotCRP](https://popl27.hotcrp.com/) reports 108 of 585. The public [homepage code](https://github.com/kohler/hotcrp/blob/master/src/pages/p_home.php) calls [count_submitted_accepted](https://github.com/kohler/hotcrp/blob/master/src/conference.php), which uses submission status and can include late withdrawals. It does not test for substantive review. The maintainer approved 108/585 using the system total with this limitation noted. [Research Papers list](https://popl27.sigplan.org/track/POPL-2027-popl-research-papers#event-overview), [POPL](https://popl27.sigplan.org/), [ACM event listing](https://supportletters.acm.org/).
 - **KDD, awaiting the second cycle.** The November 14 Research Track notification covers the first cycle. Both cycles feed the 2027 edition, and a resubmit decision can carry a paper into the second cycle. Annual counts remain open. [Research Track call](https://kdd2027.kdd.org/research-track-call-for-papers/), [KDD FAQ](https://kdd2027.kdd.org/frequently-asked-questions/).
 
+### December 19 weekly follow-up
+
+- **INFOCOM, complete at decision release.** [IEEE ComSoc](https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-2027) confirms Honolulu. [BISTU](https://news.bistu.edu.cn/kjxs/4074f630748246beaa59a6ffd57c1823.html) (Sketchlet), [HuangLab](https://xintelligence.pro/blogs) (December 8) and [Korea University](https://icnl.korea.ac.kr/) (AutoDraft) report 400 accepted out of 2,388 received. The maintainer confirmed 2,243 reviewed and 145 desk rejects on December 19. Use 400/2,243 (17.83%). Round two covers 1,184 of those reviewed. The breakdown was supplied directly, as the [conference site](https://infocom2027.ieee-infocom.org/) rejected access. Do not infer withdrawal counts from the round transition.
+- **FAST.** [USENIX](https://www.usenix.org/conference/fast27) confirms the 25th edition in Renton. The February 23–25 [technical program](https://www.usenix.org/conference/fast27/technical-sessions) has 58 paper nodes. Excluding the keynote leaves 57 distinct titles and presentation URLs in 13 sessions. The panel, WiPs and posters contribute none. All 17 [spring links](https://www.usenix.org/conference/fast27/spring-accepted-papers) occur in that set. The [call](https://www.usenix.org/conference/fast27/call-for-papers) removes format prefixes. Preserve the series' technical-paper scope: the [2020 chair report, p. 1](https://files.usenix.org/s3fs-public/cdn/fast20_message.pdf#page=1) includes short and deployed systems papers in the recorded 23, matching the [program](https://www.usenix.org/conference/fast20/technical-sessions) excluding its keynote. Look for the 2027 chairs' annual review count accounting for one-shot revisions.
+- **HPCA, complete on the published list.** [Series](https://www.hpca-conf.org/) and [Main Track](https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference/) confirm the 33rd edition in Salt Lake City. Count 199 distinct normalized h4 titles in the Accepted Papers tab, excluding the separate [Industry Track](https://conf.researchr.org/track/hpca-2027/hpca-2027-industry-track). The maintainer approved the roster count. [HUST](https://oei.hust.edu.cn/info/1091/10499.htm) quotes 1,113 submissions after initial screening, 190 direct accepts and nine conditional offers. [Minjia Zhang](https://minjiazhang.github.io/) reports 190/1,113 on November 2. [Xiamen University's iSys lab](https://xmusys.github.io/publications/) and [Ying Li](https://yingliphd.com/) report 199/1,113. The list supports the total without certifying each conditional outcome. Check the final program or proceedings after the [January 22 camera-ready deadline](https://conf.researchr.org/track/hpca-2027/hpca-2027-camera-ready-submission) for changes.
+- **PPoPP, complete by maintainer decision.** [SIGPLAN](https://ppopp27.sigplan.org/track/PPoPP-2027-papers) confirms the 32nd edition in Salt Lake City. The count of 69 comes from [HotCRP](https://ppopp27-summer.hotcrp.com/) and the [tentative program](https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program): 69 distinct Talk titles across 17 Main Conference sessions, excluding posters. The decision email as reported by the maintainer gives 398 submissions, 62 direct accepts and seven conditional offers. [Zhenman Fang](https://zhenman.github.io/publications.html) and [Yu Hua](https://csyhua.github.io/csyhua/) report 62/398. [Chengdu University of Information Technology](https://www.cuit.edu.cn/info/1007/17252.htm) and [Changgang Zheng](https://changgang-zheng.github.io/publications.html) report 69/398. All four papers appear in the program. On December 19 the maintainer approved 69/398 (17.34%) using the decision notice for the denominator. The notice does not specify the review filter or explain the 22-paper gap from HotCRP’s 420. Revisit only if the chairs explain the difference or the final program or proceedings change the count.
+- **ICSE.** [Research Track](https://conf.researchr.org/track/icse-2027/icse-2027-research-track) and [HotCRP](https://icse2027.hotcrp.com/) confirm Dublin and the 49th edition. One cycle with direct accepts and December 18 major-revision decisions. Recheck for a combined Research Track list after the January 25 camera-ready deadline or earlier if published.
+- **NSDI.** [USENIX](https://www.usenix.org/conference/nsdi27) confirms the 24th edition in Providence. Only the [spring list](https://www.usenix.org/conference/nsdi27/spring_accepted_papers) was linked after [December 8 fall notifications](https://www.usenix.org/conference/nsdi27/call-for-papers). Wait for a combined program or both lists and a unique annual review pool.
+- **ECIR.** [49th edition in Southampton](https://www.ecir2027.co.uk/). Following December 7 notifications the [accepted tracks](https://www.ecir2027.co.uk/accepted-tracks) page had no complete Full or Short lists. Check for both separately, excluding Findings per the [Full Paper call](https://www.ecir2027.co.uk/call-for-full-papers).
+- **WWW.** [Series](https://thewebconf.org/) and [edition](https://www2027.thewebconf.org/about/) confirm Dublin. The [dates](https://www2027.thewebconf.org/important-dates/) place December 15 at the start of rebuttal. Check Research separately from Industry and Short after January 4.
+
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
+
+### Targeted follow-up: 2026-12-19
+
+- **UbiComp.** [Shanghai](https://www.ubicomp.org/ubicomp-iswc-2026/) hosted the joint event. [IMWUT mapping](https://www.ubicomp.org/ubicomp-iswc-2026/imwut-papers/) covers 2025 issue 4 and 2026 issues 1–3. The [Paper Sessions](https://www.ubicomp.org/ubicomp-iswc-2026/accepted-papers/) page lists 266 papers across 40 sessions. Filtering the paper type to IMWUT gives 233 distinct normalized titles and 233 distinct DOIs. Exclude 30 ISWC Notes and three Briefs. Seek an edition-specific count of unique reviewed papers across revision rounds.
+- **VIS and SIGSPATIAL.** The [VIS review instructions](https://ieeevis.org/year/2026/info/call-participation/review-instructions/) describe two phases. The [SIGSPATIAL Research call](https://sigspatial2026.sigspatial.org/research-submission.html) and [conference site](https://sigspatial2026.sigspatial.org/) separate tracks. No exact reviewed totals surfaced in the calls or searches for opening reports. Revisit with the VIS full-paper editorial or SIGSPATIAL research chairs' figures.
 
 ### Targeted follow-up: 2026-12-13
 
@@ -202,8 +218,6 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://link.springer.com/book/10.1007/978-3-032-26204-2
   - https://conf.researchr.org/track/fm-2026/fm-2026-research-paper
   - https://conf.researchr.org/track/fm-2026/fm-2026-tap
-- FOCS 2026: 174 accepted papers counted from the official list; submission count missing.
-  Source: https://focs.computer.org/2026/accepted-papers/
 - VIS 2026: 145 accepted VIS full papers counted from the official page after excluding 63 papers marked TVCG and 11 marked CG&A; submission count missing. Boston is recorded as the flagship location, while Paris and Tianjin are satellite locations.
   Sources:
   - https://www.ieeevis.org/year/2026/info/program/papers_list/
@@ -234,6 +248,9 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://www.linkedin.com/in/sang-geon-yun
 
 ## 2026 Completed In This Sweep
+
+- **SOSP 2026, December 19.** The [PC chairs, p. xv](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3830418#page=15) explicitly assign 390 submissions meeting formatting and anonymity rules to the PC for review. They confirm 62 papers. In the [proceedings](https://dl.acm.org/doi/proceedings/10.1145/3830418), PDF pp. 3–8 have 63 distinct numbered contents entries including the author index, leaving 62 papers. All 62 [conditional titles](https://www.sigops.org/s/conferences/sosp/2026/accepted.html) match the [final schedule](https://sigops.org/s/conferences/sosp/2026/schedule.html) with 62 distinct ACM paper DOIs. Prefer these sources over the artifact evaluation message on p. xviii, which cites 60. [Series history](https://www.sosp.org/) confirms the 32nd edition in Prague.
+- **FOCS 2026, December 19.** The maintainer approved 174/673 from the [PC chair report, pp. 29, 31–32](https://www.cs.columbia.edu/~rocco/FOCS2026-Business-Meeting.pdf#page=29). Of 686 submissions, 13 were withdrawn. The [accepted list](https://focs.computer.org/2026/accepted-papers/) has 174 papers across 172 talk slots. The report flags 31 low-substance or AI-generated submissions without specifying pre-review rejection. No further subtraction.
 
 - **EMNLP 2026, December 12.** The maintainer approved the [program chairs’ official denominator, p. viii](https://aclanthology.org/2026.emnlp-main.0.pdf#page=8) of 17,661 for both Main and Findings. It includes 1,422 desk rejections and 2,033 withdrawals before or after three reviews, without a breakdown by stage. Main accepted 2,704 papers (2,626 long and 78 short, 15.31%) and Findings accepted 2,478 (2,380 long and 98 short, 14.03%). These decisions supersede the October roster counts of 2,710 and 2,487 and the preliminary denominator of 17,669.
 
@@ -366,7 +383,7 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 ## Next Online-Check Candidates
 
-After resolving the partial records above, continue with conferences whose 2026 proceedings or chair reports may now be available. The first 2026 candidate sweep is complete; choose the next batch from conferences that still lack a 2026 entry.
+The December 19 additions cover the last two absent 2026 editions apart from the non-events above. Prioritize newly released 2027 decisions and 2026 chair reports for open fields.
 
 ## Bounded 2025 Follow-up: 2026-10-02
 
@@ -476,6 +493,7 @@ The maintainer requested another data update. This bounded historical batch cove
   - https://www.usenix.org/legacy/events/fast08/tech/
   - https://www.usenix.org/legacy/publications/login/2008-06/openpdfs/fast08reports.pdf
   - https://dl.acm.org/doi/pdf/10.1145/1416944.1416945
+  - December 19: the USENIX [conference report](https://www.usenix.org/legacy/publications/login/2008-06/openpdfs/fast08reports.pdf) is now readable. Its session summaries do not give the review pool. Revisit only with new chair or proceedings evidence.
 
 ### Additional half-hour exploration: 2026-10-22
 
@@ -970,7 +988,7 @@ Policy section 12 requires an explicit conference-year mapping before counts are
   - https://cscw.acm.org/2026/
   - https://dl.acm.org/journal/pacmhci
 - UbiComp / IMWUT: UbiComp/ISWC 2023 is recorded with 149 IMWUT full papers counted from the official paper-session listing (accepted only; the submission count is not published). The 2017-2022 and 2024-2025 editions remain unresolved because their programs do not expose a countable accepted list (2024 and 2025 link to an Angular SIGCHI program app). Backlog: 2017-2022, 2024-2025.
-  The official 2025 mapping is IMWUT 2024 Issue 4 plus IMWUT 2025 Issues 1-3; see the bounded follow-up above.
+  The official 2025 mapping is IMWUT 2024 Issue 4 plus IMWUT 2025 Issues 1-3. For 2026 see the December 19 follow-up above (233 IMWUT presentations, unique submission count open).
   Sources:
   - https://www.ubicomp.org/ubicomp-iswc-2025/imwut_papers/
   - https://www.ubicomp.org/ubicomp-iswc-2023/program/paper_sessions/
@@ -985,4 +1003,4 @@ Policy section 12 requires an explicit conference-year mapping before counts are
 These are visible from `data/conf.json` and are separate from the 2026 sweep:
 
 - ICWSM 2021-2024 remain absent; 2025 and 2026 are recorded as partial entries. The mapping is tracked under Journal / Rolling-Review Venue Mapping.
-- UbiComp latest local year is 2023 (accepted count only); the journal/rolling mapping is defined in policy section 12 and tracked under Journal / Rolling-Review Venue Mapping.
+- UbiComp 2023 and 2026 have accepted counts only; the journal/rolling mapping is defined in policy section 12 and tracked under Journal / Rolling-Review Venue Mapping.

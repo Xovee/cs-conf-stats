@@ -193,6 +193,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## FAST
 
+- FAST 2027 unique reviewed submissions across both deadlines (57 technical papers listed).
 - FAST 2008 submission count (21 accepted papers recorded)
 
 ## FM
@@ -205,7 +206,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## FOCS
 
-- FOCS 2026 submission count. The official accepted-paper list contains 174 papers.
 - FOCS 1997
 - FOCS 1984
 - FOCS 1976
@@ -610,7 +610,8 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## UbiComp
 
-- UbiComp 2017-now. Main technical papers are published through IMWUT journal issues; we need submission and acceptance counts that map consistently to each conference year.
+- UbiComp 2026 and 2023 unique reviewed IMWUT submissions (233 and 149 papers in the respective main programs).
+- UbiComp 2017–2022 and 2024–2025 IMWUT submissions and acceptances mapped to each conference year.
 
 ## UIST
 

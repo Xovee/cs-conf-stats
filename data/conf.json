@@ -5871,6 +5871,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "49th",
+          "location": "Southampton, UK",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "48th",
           "location": "Delft, The Netherlands",
@@ -6947,6 +6953,11 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "location": "Dublin, Ireland",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "35th",
           "location": "Online, Online",
@@ -7849,6 +7860,14 @@
       },
       "yearly_data": [
         {
+          "year": 2026,
+          "location": "Shanghai, China",
+          "main_track": {
+            "num_acc": 233
+          },
+          "note": "The main program lists 233 IMWUT papers from 2025 issue 4 and 2026 issues 1–3. ISWC Notes and Briefs are excluded."
+        },
+        {
           "year": 2023,
           "location": "Cancun, Mexico",
           "main_track": {
@@ -8249,6 +8268,16 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "location": "Honolulu, Hawaii, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 400,
+            "num_sub": 2243
+          },
+          "note": "Of 2,388 submissions, 145 were desk-rejected and 2,243 were reviewed. The 1,184 papers in round two are a subset of the reviewed papers."
+        },
+        {
           "year": 2026,
           "ordinal": "45th",
           "location": "Tokyo, Japan",
@@ -8559,6 +8588,12 @@
         "note": "Wow! This conference's data are complete! 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "24th",
+          "location": "Providence, Rhode Island, USA",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "23rd",
@@ -11912,6 +11947,17 @@
         "note": "Wow! This conference's data are complete! 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "33rd",
+          "location": "Salt Lake City, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 199,
+            "num_sub": 1113
+          },
+          "note": "The Main Track list contains 199 papers. The initial notice reported 190 direct and 9 conditional acceptances from 1,113 submissions after screening."
+        },
         {
           "year": 2026,
           "ordinal": "32nd",
@@ -18581,6 +18627,17 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "32nd",
+          "location": "Salt Lake City, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 69,
+            "num_sub": 398
+          },
+          "note": "The preliminary program lists 69 papers after 62 direct and 7 conditional acceptances. We use the decision notice’s 398 submissions. HotCRP reports 420, and the 22-paper difference is unexplained."
+        },
+        {
           "year": 2026,
           "ordinal": "31st",
           "location": "Sydney, Australia",
@@ -20082,6 +20139,16 @@
       },
       "yearly_data": [
         {
+          "year": 2026,
+          "ordinal": "32nd",
+          "location": "Prague, Czech Republic",
+          "main_track": {
+            "num_acc": 62,
+            "num_sub": 390
+          },
+          "note": "The program chairs and proceedings contents confirm 62 papers. The artifact evaluation message cites 60."
+        },
+        {
           "year": 2025,
           "ordinal": "31st",
           "location": "Seoul, Korea",
@@ -20545,6 +20612,16 @@
         "note": "For FAST proceedings, see each conference website's Technical Sessions page."
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "25th",
+          "location": "Renton, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 57
+          },
+          "note": "The count covers all technical papers, including short and deployed-systems formats. The keynote, panel, posters and work-in-progress reports are excluded."
+        },
         {
           "year": 2026,
           "ordinal": "24th",
@@ -23143,7 +23220,14 @@
         "second_track_name": "",
         "note": ""
       },
-      "yearly_data": [{
+      "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "49th",
+          "location": "Dublin, Ireland",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "48th",
           "location": "Rio de Janeiro, Brazil",
@@ -24006,8 +24090,10 @@
           "ordinal": "67th",
           "location": "New York City, USA",
           "main_track": {
-            "num_acc": 174
-          }
+            "num_acc": 174,
+            "num_sub": 673
+          },
+          "note": "The PC chair used 673 submissions after 13 withdrawals from 686. The report does not separately identify pre-review rejections."
         },
         {
           "year": 2025,
