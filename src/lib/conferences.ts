@@ -205,6 +205,11 @@ export function formatNumber(value: number | null | undefined): string {
   return new Intl.NumberFormat('en-US').format(value);
 }
 
+// Round only when rendering or exporting. Rounding to two decimals first can change a one-decimal label.
+export function acceptanceRatePercent(accepted: number, submitted: number): number {
+  return (accepted / submitted) * 100;
+}
+
 export function formatRate(ratePercent: number | null | undefined, digits = 1): string {
   if (ratePercent === null || ratePercent === undefined || !Number.isFinite(ratePercent)) {
     return 'N/A';
@@ -215,8 +220,8 @@ export function formatRate(ratePercent: number | null | undefined, digits = 1): 
 export function formatTrackSummary(track?: TrackStats | null, emptyText = '—'): string {
   if (!track) return emptyText;
   if (isCompleteTrack(track)) {
-    const pct = ((track.num_acc / track.num_sub) * 100).toFixed(1);
-    return `${formatNumber(track.num_acc)} / ${formatNumber(track.num_sub)} (${pct}%)`;
+    const rate = acceptanceRatePercent(track.num_acc, track.num_sub);
+    return `${formatNumber(track.num_acc)} / ${formatNumber(track.num_sub)} (${formatRate(rate)})`;
   }
   if (isKnownCount(track.num_acc)) {
     return `${formatNumber(track.num_acc)} accepted`;
@@ -231,7 +236,7 @@ export function buildEditionTableRows(conference: ConferenceDetailPayload) {
   let noteCounter = 0;
   return conference.allEvents.map((ev, index) => {
     const complete = isCompleteTrack(ev.main_track);
-    const rate = complete ? (ev.main_track!.num_acc! / ev.main_track!.num_sub!) * 100 : null;
+    const rate = complete ? acceptanceRatePercent(ev.main_track!.num_acc!, ev.main_track!.num_sub!) : null;
     const noteText = ev.note ? stripHtml(ev.note) : '';
     const noteIndex = noteText ? ++noteCounter : null;
     return {
@@ -311,7 +316,7 @@ function buildTrackPoints(events: YearlyEvent[], trackKey: 'main_track' | 'secon
         num_acc,
         num_rej: num_sub - num_acc,
         num_sub,
-        acc_rate: Number(((num_acc / num_sub) * 100).toFixed(2)),
+        acc_rate: acceptanceRatePercent(num_acc, num_sub),
         location: event.location ?? '',
         note: event.note ?? '',
       };
@@ -368,12 +373,12 @@ export function getAllConferenceDetails(): ConferenceDetailPayload[] {
       const recentFive = mainDesc.slice(0, Math.min(5, mainDesc.length));
       const recentFiveAvgRate =
         recentFive.length > 0
-          ? Number((recentFive.reduce((sum, item) => sum + item.acc_rate, 0) / recentFive.length).toFixed(2))
+          ? recentFive.reduce((sum, item) => sum + item.acc_rate, 0) / recentFive.length
           : null;
 
       const overallAvgRate =
         mainTrack.length > 0
-          ? Number((mainTrack.reduce((sum, item) => sum + item.acc_rate, 0) / mainTrack.length).toFixed(2))
+          ? mainTrack.reduce((sum, item) => sum + item.acc_rate, 0) / mainTrack.length
           : null;
 
       let totalAccepted = 0;
@@ -496,9 +501,9 @@ export function getGlobalSummaryCounts() {
 export function describeEventSummary(conf: ConferenceDetailPayload, event: YearlyEvent): string {
   const facts: string[] = [];
   if (isCompleteTrack(event.main_track)) {
-    const rate = ((event.main_track.num_acc / event.main_track.num_sub) * 100).toFixed(1);
+    const rate = acceptanceRatePercent(event.main_track.num_acc, event.main_track.num_sub);
     facts.push(
-      `accepted ${formatNumber(event.main_track.num_acc)} papers out of ${formatNumber(event.main_track.num_sub)} submissions, for an acceptance rate of ${rate}%`
+      `accepted ${formatNumber(event.main_track.num_acc)} papers out of ${formatNumber(event.main_track.num_sub)} submissions, for an acceptance rate of ${formatRate(rate)}`
     );
   } else {
     if (isKnownCount(event.main_track?.num_acc)) {

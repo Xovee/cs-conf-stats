@@ -2,7 +2,7 @@
 
 This is the authoritative policy for researching, deciding, recording, and maintaining conference statistics in CS Conf Stats. Keep authoritative data-collection rules here. `AGENTS.md` and other project documentation may contain short operational summaries linked to this policy; synchronize affected summary text when policy changes. Keep event evidence and work status in the tracking files.
 
-Last reviewed: 2026-12-13.
+Last reviewed: 2026-12-26.
 
 ## 1. Project Scope
 
@@ -11,18 +11,28 @@ The project primarily tracks the main Research, Technical, or Full Paper track o
 - Track a secondary track only when it is already intentionally included in the series or the maintainer explicitly requests it. If an untracked secondary track appears important, recommend it without adding it.
 - Keep Main, Short, Industry, Applied, Findings, Journal, demo, workshop, and other pools separate.
 - Do not combine tracks merely because a proceedings preface reports one overall total.
-- Preserve a conference's established historical scope when possible. If a newly available number uses a different scope, leave the field incomplete instead of breaking comparability.
+- Preserve each series' historical track boundaries. Within the same edition and track, use section 4 to choose the closest supported count when the exact figure is unavailable.
 - For rolling or journal-first venues, establish a conference-year mapping before adding annual counts; see section 12.
 
 ## 2. What Counts as a Submission
 
-Use the number of valid papers that entered the substantive review or decision pool.
+The rate measures the share of valid peer-reviewed papers that the conference accepted in its regular selection process. For each edition and track, divide `num_acc` by `num_sub` using the same cohort. Round only for display or export. The definitions below are the target for every year. Use section 4 when records are incomplete and section 12 to map rolling or journal submissions to an edition.
 
-- Exclude desk-rejected, invalid, duplicate, and non-compliant papers. Exclude withdrawals that left before substantive review or decision; investigate later withdrawals instead of applying a blanket rule.
-- Prefer explicit labels such as `valid submissions`, `eligible submissions`, or `papers sent for review` over an undifferentiated received total.
+### Submissions (`num_sub`)
+
+- Count each valid paper once if reviewers actually assessed it. Exclude desk rejections, invalid or non-compliant papers, duplicates and withdrawals before substantive peer review. A chair's decision alone does not establish peer review.
+- Prefer an official count of papers reviewed. For individual papers, a substantive referee report or official review score establishes review. Eligibility, reviewer assignment and dispatch for review alone do not. Check what the organizers mean by labels such as `valid submissions` and `papers sent for review`.
+- Count a reviewed paper even if the author withdrew it before notification. A withdrawal label alone does not establish whether review took place.
+- Distinguish full submissions received, papers still active when reviews were released and papers with decisions. A snapshot can omit earlier reviewed withdrawals. Check the date and exclusions before using any of these counts. Do not attribute a difference to withdrawals, desk rejections or duplicates without evidence.
 - Do not sum multiple cycles or resubmission pools unless the source states that the annual figures are unique and non-overlapping.
-- Do not treat an initial or conditional acceptance as final when shepherding or a later decision stage can change the count.
-- If only an overall total including excluded papers is known, record other verified fields as a partial entry and keep the submission count unresolved.
+
+### Acceptances (`num_acc`)
+
+- Use the conference's regular decision notification as the cutoff. Count each unconditional acceptance in the reviewed cohort at that point. For a formal multi-stage process, count a conditional or shepherded paper only when the required decision stage ends in unconditional acceptance.
+- Keep both counts fixed after notification. An accepted paper that is later withdrawn remains in both counts. A later waitlist promotion, replacement or other addition does not increase the original acceptance count. If the replacement was reviewed in that cohort, it already counts in the denominator.
+- Correct errors in the record of the original decisions when supported by evidence. Distinguish such corrections from later changes to the program or publication list. Record material differences and the decision date or stage in the ledger. A schedule alone cannot establish attendance or explain an omission.
+- Count oral, spotlight and poster papers once each. Add categories only when they are disjoint. Deduplicate overlapping presentation lists by paper ID. An invitation to another track does not count as a main-track acceptance.
+- Describe `num_sub - num_acc` as papers **not accepted** in that track. This remainder can include reviewed withdrawals and invitations to other tracks as well as rejections.
 
 ## 3. Source Standard
 
@@ -37,26 +47,44 @@ One direct official source is sufficient when it clearly states or enumerates th
 - official accepted-paper lists or programs;
 - official transparency reports or submission-system summaries.
 
-Counting a clearly scoped official accepted-paper list is allowed. Record any material exclusions or category boundaries in the research ledger.
+Counting a clearly scoped official accepted-paper list is allowed. Prefer a decision notification, decision list or chair report covering the regular selection round. A program or proceedings list establishes the original count only if it represents those decisions. Otherwise assess it as a possible proxy under section 4.
 
 ### Independent corroboration
 
 When no official source is available, two genuinely independent sources may validate the same exact field and scope. Suitable sources include author homepages, CVs, research-group pages, institutional news, blogs, and public reports.
 
-Two pages copying the same announcement are not independent. An approximate percentage and an exact count do not mutually verify an exact ratio unless the arithmetic and rounding leave only one possible value.
+Two pages copying the same announcement are not independent. Trace each field to its source. A study that takes a value from CS Conf Stats cannot corroborate that value. Check any new primary evidence it identifies directly. An approximate percentage and an exact count do not mutually verify an exact ratio unless the arithmetic and rounding leave only one possible value.
 
-### Inference and estimates
+### Reconstructions and estimates
 
-Do not add inferred or estimated counts by default. The maintainer may explicitly approve a defensible estimate or reverse calculation. When approved, store a concise `note` explaining the inference, rounding, or range. Never use an estimate merely as a placeholder for an unknown field.
+For a reconstruction, record source versions, stages, inclusion criteria, exclusions and arithmetic in [Need Check](../Need-Check.md). Match stable IDs first. If IDs change, document how titles, abstracts or reviews establish identity and which matches remain uncertain. Correct for documented, non-overlapping differences. For example, subtract known desk rejections from a submission total that includes them. Never assume all missing papers had the same outcome.
+
+An observed count for a nearby stage is a **proxy**. A count derived from assumptions about missing papers or by reversing a rounded percentage is an **estimate**. Estimates require explicit maintainer approval for that field and edition. Explain any approved inference, rounding or range in the event `note`. Never use an estimate as a placeholder.
 
 ## 4. Conflicts and Decisions
 
-- First determine whether apparently conflicting figures use different tracks, cycles, validity filters, or decision stages.
-- Prefer an official value only after confirming that it matches the project's scope.
-- For comparable counts for the same edition, field, track, statistical population, and decision stage that differ by at most three papers, the maintainer authorizes choosing one supported source without another approval. Prefer an explicit official accepted-paper/decision list or chair report over a presentation schedule when applicable. Record the chosen value, alternative counts, sources, and reason in the research ledger, and retain a concise discrepancy note in the event record. Do not average or combine the conflicting values.
-- This small-count tolerance does not resolve ambiguous scopes, mixed tracks, overlapping review cycles, conditional versus final acceptances, or unknown substantive-review denominators. Keep those affected fields unresolved. For larger count discrepancies or a policy choice not covered above, present the values, sources, and likely scope difference to the maintainer and continue independent work.
-- A missing submission count or missing accepted count is not a reason to reject verified facts; it produces a partial record.
-- A concise event `note` should explain an unusual statistical convention or approved inference. It is not a general citation dump.
+### Choose the closest supported count
+
+Apply the same standard to recent and historical editions. Check the original sources for each field under section 3. Choose by the papers covered, exclusions and decision stage. Numerical closeness to a previous entry or a typical acceptance rate carries no weight.
+
+1. **Direct count.** Prefer a reported total or a complete list that matches section 2.
+2. **Reconstruction.** Reconstruct the target from documented counts or paper records when possible. If coverage is uncertain, compare the reconstruction with other proxies and use the best-supported match.
+3. **Proxy.** When the exact count is unavailable, record the closest reliable count for that edition and track without waiting for separate approval. Prefer a source that links the two counts to the same cohort when other evidence is comparable.
+
+| Field | How to choose a proxy |
+| --- | --- |
+| Submissions | Prefer a review-stage count or a decision list with documented coverage. Check for reviewed withdrawals that the snapshot may omit. Use full papers received as a last resort and flag any known or possible inclusion of unreviewed papers. Abstract registrations alone are insufficient. |
+| Acceptances | Prefer the list closest to regular notification. If only the program or proceedings survive, deduplicate papers, account for documented later changes and explain any remaining uncertainty about the original decisions. |
+
+The same source requirements apply to proxies. Verify what the source actually counted. Keep the edition, track and cohort compatible across both fields. Never combine mixed tracks, overlapping cycles or counts known to describe unrelated groups of papers.
+
+### Resolve disagreements and record the choice
+
+- Separate different populations or stages before comparing counts. Choose the better match above even if the gap exceeds three papers. A one-paper difference between decisions and publication still represents two stages.
+- For the **same field, population and stage**, use a documented correction first. If comparable sources still differ by at most three papers, choose the better-supported source. Prefer a direct decision list or chair report to a schedule. Never average competing values.
+- If a larger same-scope conflict persists, the track or edition is unclear, or no defensible count exists, leave only that field open. Give the maintainer the candidates, sources and unresolved issue. Keep independently supported fields.
+- Store the chosen counts in `num_sub` and `num_acc` and compute the rate normally when both are available. For each reconstruction, proxy or resolved discrepancy, explain the method or actual stage and material limitations in the event `note`. Label a proxy as such. Keep source links, alternative counts, the reason for the choice and what would improve it in [Need Check](../Need-Check.md).
+- Replace a proxy when stronger evidence establishes a closer match to the original cohort, subject to section 5. A later publication date alone gives a source no priority.
 
 ## 5. Protected Recent Data
 
@@ -71,7 +99,7 @@ This protected-year list is deliberate and should be updated explicitly when the
 
 ## 6. Partial Records and Display Behavior
 
-In `yearly_data`, `year` is required. `ordinal`, `location`, `main_track.num_sub`, `main_track.num_acc`, `second_track`, and `note` are independently optional when verified. Do not use `0`, `null`, empty track objects, or invented values for missing facts.
+In `yearly_data`, `year` is required. Record `ordinal`, `location`, `main_track.num_sub`, `main_track.num_acc` and `second_track` independently as evidence permits. Include a `note` when required by sections 3–4. Do not use `0`, `null`, empty track objects, or invented values for missing facts.
 
 The current application handles partial records as follows:
 
@@ -99,14 +127,14 @@ The location registry controls spelling and identity consistency; it does not re
 
 Classify each researched event into one of four states:
 
-- **Complete:** main-track submission and accepted counts are both verified and recorded.
-- **Partial:** at least one useful fact is verified and recorded, but the main-track pair is incomplete.
+- **Complete:** both main-track counts are recorded under sections 2–4. A complete pair may include a documented proxy and remain open to better evidence.
+- **Partial:** at least one useful fact is recorded, but the main-track pair is incomplete.
 - **Unresolved:** evidence is insufficient, conflicting, or uses an incompatible scope. Track it without adding an unsupported field.
 - **Non-event:** the conference did not hold an edition that year. Record this in the research ledger and do not add a yearly record.
 
 ## 9. File Responsibilities
 
-- [data/conf.json](../data/conf.json): published conference metadata and verified or explicitly approved yearly facts.
+- [data/conf.json](../data/conf.json): published conference metadata, yearly facts, selected counts and explanatory notes.
 - [data/locations.json](../data/locations.json): canonical location spellings and aliases.
 - [Need-Check.md](../Need-Check.md): operational research ledger, current partial records, source links, conflicts, and next candidates.
 - [If-You-Know.md](../If-You-Know.md): concise public list of missing or uncertain statistics where outside help is useful.
@@ -118,8 +146,8 @@ Classify each researched event into one of four states:
 1. Consult this policy unless its current contents are already available in context. Read only relevant event, year, and field entries in both tracking lists and `data/conf.json`; consult `data/locations.json` when locations are involved. Read broader ledger sections only when selecting or reviewing a broader research batch. Code-only changes and instruction-only reviews do not require loading conference records.
 2. Skip routine re-checking of protected recent records unless an exception applies.
 3. Research official sources first. Use two independent secondary sources only when official evidence is unavailable.
-4. Confirm track scope, denominator rules, cycle overlap, and decision stage before accepting a number.
-5. Classify each event as complete, partial, unresolved, or non-event. Resolve apparent discrepancies from source scope where possible, and apply the small-count selection rule in section 4 when its conditions hold. For remaining conflicts or policy choices, report the competing values and sources and leave only the affected field unresolved. Continue independent research and record verified fields within the requested scope. An unresolved field does not block completion of the remaining authorized work.
+4. Check the edition, track, cycle overlap, evidence of actual peer review and regular decision cutoff. Compare available counts with section 2 and select each field under section 4.
+5. Classify each event as complete, partial, unresolved, or non-event. Report any remaining conflicts with the competing values and sources. Continue independent work within the requested scope.
 6. Update `data/conf.json`, `data/locations.json`, and the two tracking files as appropriate. Keep source URLs and unresolved details in `Need-Check.md`.
 7. For data, site code, build configuration, or generator changes, run `npm run build`, `npm run check`, and `git diff --check`. For Markdown-only documentation or instruction changes that do not affect generated output, run `npm run check:docs` and `git diff --check`. Reuse successful checks for the same file state; rerun affected checks after relevant changes or new failure evidence. Read-only reviews require no build.
 8. Review the full diff for accidental generated-file churn or unrelated edits.
@@ -143,9 +171,9 @@ Some venues publish their main track through a journal or review it in rolling o
 
 - Anchor every record to a single conference edition. Attribute a paper to the edition at which it is presented, or, when presentation data is unavailable, to the journal volume or issue that the venue's own materials associate with that edition. Record the mapping in [Need-Check](../Need-Check.md).
 - Count each paper once, in its final-decision edition. Do not count a paper again because it was revised or resubmitted across cycles; a paper that was first reviewed earlier but finally accepted for edition Y counts at Y.
-- Use the number of unique papers that entered substantive review for that edition's main track as the denominator. Sum per-cycle unique submission counts only when the venue states that the cycles are unique and non-overlapping. Otherwise leave the submission count unresolved.
+- Count unique, valid papers that received substantive peer review for that edition's main track under section 2. Sum per-cycle reviewed counts only when the venue states that the cycles are unique and non-overlapping. Otherwise look for a deduplicated edition total under section 4.
 - Never derive counts from an overall rate. A volume-wide or period-wide acceptance rate is not an edition figure.
 - Keep journal-only papers, conference-only papers, and secondary tracks separate; do not merge them merely to match a published total.
-- Prefer a partial record. When the mapping or a count is unavailable, record only the verified fields and leave the rest unresolved.
+- Use a proxy only when the edition mapping is established. Keep a partial record when no compatible annual count is available.
 
 Venue-specific mappings are operational and belong in [Need-Check](../Need-Check.md), not in this policy.

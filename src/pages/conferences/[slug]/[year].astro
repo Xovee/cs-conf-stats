@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RedirectPage from '../../../components/RedirectPage.astro';
 import {
+  acceptanceRatePercent,
   describeEventSummary,
   displaySeriesName,
   formatNumber,
@@ -97,13 +98,13 @@ const canonicalPath = conference && event ? `/conferences/${conference.slug}/${e
 const complete = Boolean(event && isCompleteTrack(event.main_track));
 const numAcc = event && isKnownCount(event.main_track?.num_acc) ? event.main_track!.num_acc! : null;
 const numSub = event && isKnownCount(event.main_track?.num_sub) ? event.main_track!.num_sub! : null;
-const rate = complete && numAcc !== null && numSub !== null ? (numAcc / numSub) * 100 : null;
-const rejected = complete && numAcc !== null && numSub !== null ? numSub - numAcc : null;
+const rate = complete && numAcc !== null && numSub !== null ? acceptanceRatePercent(numAcc, numSub) : null;
+const notAccepted = complete && numAcc !== null && numSub !== null ? numSub - numAcc : null;
 
 const prevComplete = prevEvent && isCompleteTrack(prevEvent.main_track) ? prevEvent : null;
 const prevSub = prevComplete ? prevComplete.main_track!.num_sub! : null;
 const prevRate = prevComplete
-  ? (prevComplete.main_track!.num_acc! / prevComplete.main_track!.num_sub!) * 100
+  ? acceptanceRatePercent(prevComplete.main_track!.num_acc!, prevComplete.main_track!.num_sub!)
   : null;
 const yoySubChange =
   complete && numSub !== null && prevSub !== null ? ((numSub - prevSub) / prevSub) * 100 : null;
@@ -239,7 +240,7 @@ const jsonLd: Array<Record<string, unknown>> =
               {numAcc !== null ? formatNumber(numAcc) : 'N/A'}
             </div>
             <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
-              {rejected !== null ? `${formatNumber(rejected)} rejected` : 'Main track'}
+              {notAccepted !== null ? `${formatNumber(notAccepted)} not accepted` : 'Main track'}
             </div>
           </div>
 
@@ -251,7 +252,9 @@ const jsonLd: Array<Record<string, unknown>> =
             <div class="mt-1 font-mono text-sm text-ink-muted tabular-nums">
               {yoySubChange !== null && prevComplete
                 ? `${yoySubChange >= 0 ? '+' : ''}${yoySubChange.toFixed(1)}% vs ${prevComplete.year}`
-                : 'Valid review pool'}
+                : numSub === null
+                  ? 'Count unconfirmed'
+                  : 'Main track'}
             </div>
           </div>
 
@@ -268,16 +271,16 @@ const jsonLd: Array<Record<string, unknown>> =
           </div>
         </div>
 
-        {rate !== null && numAcc !== null && rejected !== null && (
+        {rate !== null && numAcc !== null && notAccepted !== null && (
           <div class="border-t border-line bg-surface-subtle/40 px-5 py-4 sm:px-6">
             <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span class="font-medium text-ink-secondary">
-                Accepted vs. Rejected Breakdown
+                Main track outcomes
               </span>
               <span class="font-mono text-ink-secondary tabular-nums">
                 <strong class="text-accent">{formatNumber(numAcc)}</strong> accepted ({rate.toFixed(1)}%)
                 <span class="mx-2 text-ink-muted/60">·</span>
-                <strong class="text-ink">{formatNumber(rejected)}</strong> rejected ({(100 - rate).toFixed(1)}%)
+                <strong class="text-ink">{formatNumber(notAccepted)}</strong> not accepted ({(100 - rate).toFixed(1)}%)
               </span>
             </div>
             <div class="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-line">

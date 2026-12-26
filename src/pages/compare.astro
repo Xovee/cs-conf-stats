@@ -611,7 +611,8 @@ const jsonLd = {
         yr,
         ...details.map((c) => {
           const pt = c.mainTrack.find((p) => p.year === yr);
-          return pt ? pt[metric] : '';
+          if (!pt) return '';
+          return metric === 'acc_rate' ? pt.acc_rate.toFixed(2) : pt[metric];
         }),
       ]);
       downloadCsv(headers, rows, `cs-conf-compare-${metric}.csv`);

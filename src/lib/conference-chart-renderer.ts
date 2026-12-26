@@ -31,7 +31,7 @@ export function renderSingleConferenceChart(
   const visibleCount = Math.min(ordered.length, maxVisible);
 
   const barAcceptedColor = theme.isDark ? '#F59E3F' : '#F08300';
-  const barRejectedColor = theme.isDark ? '#2B4C7E' : '#004098';
+  const barNotAcceptedColor = theme.isDark ? '#2B4C7E' : '#004098';
   const rateLineColor = theme.isDark ? '#F1F5F9' : '#141923';
   const markerSize = visibleCount > 22 ? 5 : 6;
 
@@ -110,7 +110,7 @@ export function renderSingleConferenceChart(
               <div style="display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-variant-numeric:tabular-nums;">
                 <span style="color:${theme.textMuted}">Accepted</span>
                 <strong style="color:${theme.amber}">${pt.num_acc.toLocaleString('en-US')}</strong>
-                <span style="color:${theme.textMuted}">Rejected</span>
+                <span style="color:${theme.textMuted}">Not accepted</span>
                 <strong>${pt.num_rej.toLocaleString('en-US')}</strong>
                 <span style="color:${theme.textMuted}">Submitted</span>
                 <strong>${pt.num_sub.toLocaleString('en-US')}</strong>
@@ -187,13 +187,13 @@ export function renderSingleConferenceChart(
           },
         },
         {
-          name: 'Rejected',
+          name: 'Not accepted',
           type: 'bar',
           stack: 'papers',
           barMaxWidth: 30,
           data: ordered.map((d) => d.num_rej),
           itemStyle: {
-            color: barRejectedColor,
+            color: barNotAcceptedColor,
             borderRadius: [3, 3, 0, 0],
           },
         },

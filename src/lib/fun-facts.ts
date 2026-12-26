@@ -1,6 +1,7 @@
 import {
   DISCIPLINE_FULL_NAMES,
   FOUNDING_YEARS,
+  acceptanceRatePercent,
   getAllConferenceDetails,
   isCompleteTrack,
   isKnownCount,
@@ -202,7 +203,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
       }
 
       if (complete) {
-        const rate = Number(((numAcc! / numSub!) * 100).toFixed(2));
+        const rate = acceptanceRatePercent(numAcc!, numSub!);
         stat.accRates.push(rate);
         pairedAccepted += numAcc!;
         pairedSubmitted += numSub!;
@@ -280,7 +281,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
   const acceptances = years.map((yr) => yearlyCounts.get(yr)!.totalAcc);
   const rates = years.map((yr) => {
     const item = yearlyCounts.get(yr)!;
-    return item.pairedSub > 0 ? Number(((item.pairedAcc / item.pairedSub) * 100).toFixed(2)) : 0;
+    return item.pairedSub > 0 ? acceptanceRatePercent(item.pairedAcc, item.pairedSub) : null;
   });
 
   // Submission growth (5th-latest to latest recorded submission event)
@@ -327,7 +328,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
       const growthPct = Number(
         (((latest.num_sub - baseline.num_sub) / baseline.num_sub) * 100).toFixed(1)
       );
-      const rateShiftPts = Number((latest.acc_rate - baseline.acc_rate).toFixed(2));
+      const rateShiftPts = latest.acc_rate - baseline.acc_rate;
       return {
         series: conf.series,
         slug: conf.slug,
@@ -383,7 +384,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
     .map(([name, s]) => ({
       name,
       slug: s.slug,
-      value: Number((s.accRates.reduce((a, b) => a + b, 0) / s.accRates.length).toFixed(2)),
+      value: s.accRates.reduce((a, b) => a + b, 0) / s.accRates.length,
     }));
 
   const mostPicky = [...aggregatedAccRates].sort((a, b) => a.value - b.value).slice(0, 20);
@@ -485,7 +486,7 @@ export function buildFunFactsPayload(): FunFactsPayload {
       totalAccepted,
       totalSubmitted,
       overallAcceptanceRate:
-        pairedSubmitted > 0 ? Number(((pairedAccepted / pairedSubmitted) * 100).toFixed(2)) : 0,
+        pairedSubmitted > 0 ? acceptanceRatePercent(pairedAccepted, pairedSubmitted) : null,
       popularCountry: sortedCountries[0]?.name ?? 'N/A',
       popularCity,
       topSubject: disciplines[0]?.name ?? 'N/A',

@@ -485,7 +485,7 @@ export const FUN_FACT_RENDERERS: Record<string, ChartRenderer> = {
             symbol: 'circle',
             symbolSize: 5,
             showSymbol: false,
-            data: rates,
+            data: rates.map((rate) => rate === null ? null : Number(rate.toFixed(2))),
             lineStyle: {
               width: 2.3,
               cap: 'round',

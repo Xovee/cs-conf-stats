@@ -852,9 +852,10 @@
           "location": "Vancouver, Canada",
           "main_track": {
             "track_name": "Research Track", 
-            "num_acc": 314,
-            "num_sub": 981
-          }
+            "num_acc": 337,
+            "num_sub": 984
+          },
+          "note": "The conference accepted 314 posters and 23 orals. One accepted poster was later withdrawn, leaving 336 scheduled papers. We reconstructed the review pool from 934 reviewed papers with decisions and 50 additional reviewed withdrawals. The archives may omit other reviewed withdrawals."
         },
         {
           "year": 2017,
@@ -1159,8 +1160,9 @@
           "main_track": {
             "track_name": "Research Track", 
             "num_acc": 2672,
-            "num_sub": 10411
-          }
+            "num_sub": 9634
+          },
+          "note": "The main track accepted 2,672 papers and published 2,671. We use the 9,634 full submissions reported when initial reviews were released as a proxy for papers reviewed. The decision email reported 10,411 full submissions. The 777-paper difference remains unexplained."
         },
         {
           "year": 2021,

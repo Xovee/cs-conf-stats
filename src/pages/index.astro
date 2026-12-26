@@ -354,8 +354,8 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
             </summary>
             <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
               Numbers are gathered primarily from official conference proceedings, PC chair reports, and official
-              announcements. When an official source is unavailable, at least two independent sources must verify
-              the same scope; otherwise the figure is withheld and tracked in{' '}
+              announcements. When no official source is available, we require two independent sources covering
+              the same group of papers. We list open questions in{' '}
               <a href="https://github.com/Xovee/cs-conf-stats/blob/main/If-You-Know.md" target="_blank" rel="noopener noreferrer" class="underline">
                 If-You-Know.md
               </a>.
@@ -363,13 +363,29 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
           </details>
           <details class="group py-3.5">
             <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
-              <span>What is included in the submission denominator and track scope?</span>
+              <span>How do you calculate acceptance rates?</span>
               <span class="font-mono text-ink-muted transition-transform group-open:rotate-45">+</span>
             </summary>
             <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              By default we track the main Research / Technical / Full Paper track, using the valid substantive
-              review pool as the denominator (excluding desk rejections, invalid, and duplicate submissions where
-              reported). Selected venues also include a secondary major track such as Short Paper or Applied Track.
+              We divide the number of papers accepted at the regular decision announcement by the number
+              of valid papers that reviewers actually assessed. We exclude desk rejections, invalid or
+              duplicate papers and withdrawals before review. Papers withdrawn after review but before
+              decisions count only in the denominator.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              If a conference accepts 100 papers and two are later withdrawn, the count stays at 100.
+              Later additions to the program also leave the rate unchanged.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              We count each paper once, even if it appears in both the oral and poster programs. We track the
+              main Research, Technical or Full Paper track by default and report selected secondary tracks
+              separately.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              When exact counts are unavailable, we use the closest reliable figures for that year and track.
+              For example, a count taken when reviews were released may miss papers withdrawn after review.
+              The edition note explains how we reconstructed a count or which figure we used as a proxy.
+              We leave the rate blank if either count lacks reliable evidence.
             </p>
           </details>
           <details class="group py-3.5">
@@ -380,7 +396,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
             <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
               For venues with multiple submission cycles or journal proceedings (such as VLDB, ACL, CSCW, or
               PACMPL/PACMMOD venues), papers are mapped to a single conference edition using official volume, issue,
-              or cycle statements, and only verified fields are recorded. See the full{' '}
+              or cycle statements. We avoid double-counting papers revised across cycles. See the full{' '}
               <a href="https://github.com/Xovee/cs-conf-stats/blob/main/docs/data-collection-policy.md" target="_blank" rel="noopener noreferrer" class="underline">
                 data collection policy
               </a>.

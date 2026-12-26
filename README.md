@@ -120,7 +120,11 @@ Number of submissions and number of accepted papers for the following conference
 
 ## Data Curation
 
-The authoritative rules for track scope, valid submission counts, source confidence, conflicts, partial records, locations, and journal/rolling-review conference-year mapping are in the [data collection policy](./docs/data-collection-policy.md).
+For each edition and track, divide unconditional acceptances at regular decision notification by the number of unique valid papers that received substantive peer review. Reviewed withdrawals count in the denominator. Count each paper once across oral, spotlight and poster lists. Later withdrawals, replacements and additions leave the original rate unchanged.
+
+Calculate rates from the original counts and round only for display or export. The conference JSON API retains the legacy field `num_rej` for all papers not accepted in the track, including reviewed withdrawals.
+
+When direct counts are unavailable, reconstruct them from documented records where possible. Otherwise use the closest reliable count for the same edition and track. Compare which papers were included and when they were counted. Explain reconstructions, proxies and their limitations in the edition note. Keep sources and alternative counts in the research ledger. See the [data collection policy](./docs/data-collection-policy.md#4-conflicts-and-decisions) for the selection rules.
 
 The two tracking lists have separate roles:
 
@@ -158,7 +162,7 @@ Generated files in `dist/` are ignored by Git and built automatically by GitHub 
 
 ### Partial yearly records
 
-An entry in `yearly_data` may be added as soon as any verified fact is known. `year` is required; `ordinal`, `location`, `main_track.num_sub`, and `main_track.num_acc` are independently optional. Do not use `0`, `null`, or an estimate as a placeholder for missing data. Explicitly approved estimates must follow the exception and note requirements in the data collection policy.
+A `yearly_data` entry requires `year`. Record `ordinal`, `location`, `main_track.num_sub` and `main_track.num_acc` independently as evidence permits. Leave an unsupported field out. Never use `0`, `null` or a guess as a placeholder. Estimates based on assumptions or reverse calculations require explicit approval under [section 3](./docs/data-collection-policy.md#3-source-standard).
 
 For example, a location-only record is valid:
 

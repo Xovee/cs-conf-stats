@@ -11,12 +11,14 @@ Do not reconstruct policy from old chat history or individual event notes. Use t
 ## Data Work
 
 - The default statistical scope is the main Research, Technical, or Full Paper track. Add a secondary track only when it is already intentionally tracked or the user explicitly requests it.
-- Use the valid substantive review or decision pool as the denominator. Exclude desk-rejected, invalid, duplicate, and non-compliant submissions; handle withdrawals according to whether they entered that pool.
+- Count unique valid papers that received substantive peer review, including reviewed withdrawals. Assignment or a chair decision alone is insufficient. Exclude desk rejections, invalid submissions, duplicates, policy violations and withdrawals before review.
+- Count unconditional acceptances at regular decision notification, once across presentation formats. Later withdrawals, replacements and additions leave the original counts unchanged. See [policy section 2](./docs/data-collection-policy.md#2-what-counts-as-a-submission) for conditional decisions and corrections.
+- Follow [policy section 4](./docs/data-collection-policy.md#4-conflicts-and-decisions) for every year. Seek direct counts, then reconstruct from evidence. If exact counts are unavailable, use the closest supported proxy for the same edition and track without separate approval. Compare coverage and stage. Describe the method and limits in the event note and document alternatives, sources and deduplication in the ledger. Estimates based on assumptions or reverse calculations still require approval.
 - Treat existing 2024-2026 records as confirmed. Do not re-check or replace them unless `If-You-Know.md` marks the field as missing or uncertain, or the user asks for a review.
 - Official sources are preferred. Without an official source, require two independent sources that verify the same field and scope.
 - Partial yearly records are valid. Never invent missing values or use `0` or `null` as placeholders.
 - Every location must use the exact canonical display form in `data/locations.json`, after the event location itself has been verified from an official source.
-- For comparable counts differing by at most three papers, choose a supported source under policy section 4 and document the choice and discrepancy in the ledger and event note. Surface larger unresolved differences or ambiguous scopes to the user; leave only the affected fields unresolved and continue independent work within the requested scope.
+- The three-paper tolerance applies only to the same field, population and stage. Document the choice and discrepancy in the ledger and event note. Surface larger unresolved same-scope conflicts or unclear track boundaries to the user. Leave only unsupported fields open and continue independent work within scope.
 
 ## Weekly Updates
 

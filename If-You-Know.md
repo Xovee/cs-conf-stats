@@ -408,6 +408,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## NeurIPS
 
+- NeurIPS 2022 main track. We use the 9,634 full submissions reported at initial review release as a proxy. How many valid papers did reviewers actually assess, including later withdrawals? A breakdown of the 777-paper gap from the 10,411 full submissions in the decision email would help.
 - NIPS 2001
 - Before 1993
 

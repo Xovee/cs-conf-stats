@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatNumber, SITE_URL } from '../lib/conferences';
+import { formatNumber, formatRate, SITE_URL } from '../lib/conferences';
 import { buildFunFactsPayload } from '../lib/fun-facts';
 
 const data = buildFunFactsPayload();
@@ -24,7 +24,7 @@ const scaleCards = [
   { label: 'Host Cities', value: formatNumber(summary.numCities), accent: 'ink' },
   { label: 'Total Accepted', value: formatNumber(summary.totalAccepted), accent: 'accent' },
   { label: 'Total Submitted', value: formatNumber(summary.totalSubmitted), accent: 'brand' },
-  { label: 'Weighted Acc. Rate', value: `${summary.overallAcceptanceRate.toFixed(1)}%`, accent: 'brand' },
+  { label: 'Weighted Acc. Rate', value: formatRate(summary.overallAcceptanceRate), accent: 'brand' },
   { label: 'Most Submitted Venue', value: summary.topConference, accent: 'brand' },
 ];
 
@@ -169,7 +169,7 @@ const jsonLd = {
               Yearly Submitted &amp; Accepted Papers Across All Venues
             </h2>
             <p class="mt-1 text-sm text-ink-secondary">
-              Aggregate main-track submissions, acceptances, and weighted acceptance rate across all tracked venues by year.
+              Totals include every known main-track count. The weighted rate uses only editions with both counts.
             </p>
           </div>
           <button type="button" data-download-chart="viz-yearly-num" class={pngBtnClass}>PNG</button>

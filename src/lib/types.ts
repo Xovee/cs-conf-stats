@@ -41,6 +41,7 @@ export interface CompleteTrackPoint {
   year: number;
   ordinal: string;
   num_acc: number;
+  /** Legacy API name for all submissions not accepted in this track, including reviewed withdrawals. */
   num_rej: number;
   num_sub: number;
   acc_rate: number;
@@ -123,7 +124,7 @@ export interface FunFactsPayload {
     numCities: number;
     totalAccepted: number;
     totalSubmitted: number;
-    overallAcceptanceRate: number;
+    overallAcceptanceRate: number | null;
     popularCountry: string;
     popularCity: string;
     topSubject: string;
@@ -137,7 +138,7 @@ export interface FunFactsPayload {
     years: number[];
     submissions: number[];
     acceptances: number[];
-    rates: number[];
+    rates: Array<number | null>;
   };
   countries: Array<{ name: string; value: number }>;
   cities: Array<{
