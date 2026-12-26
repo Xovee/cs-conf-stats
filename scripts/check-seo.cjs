@@ -80,13 +80,20 @@ function expectedRedirects() {
   return redirects;
 }
 
+function checkIndexing(pathname, html) {
+  if (/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])[^>]*\bnoindex\b/i.test(html)) {
+    addError(`dist/${pathname}: unexpected noindex on a canonical page or permanent redirect.`);
+  }
+}
+
 function checkRedirect(redirect) {
   const html = readDistText(redirect.path);
   if (!html) return;
-  if (!html.includes(`url=${redirect.target}`)) {
+  checkIndexing(redirect.path, html);
+  if (!html.includes(`<meta http-equiv="refresh" content="0; url=${redirect.target}"`)) {
     addError(`dist/${redirect.path}: missing redirect to ${redirect.target}.`);
   }
-  if (!html.includes(`href="${SITE_URL}${redirect.target}"`)) {
+  if (!html.includes(`<link rel="canonical" href="${SITE_URL}${redirect.target}"`)) {
     addError(`dist/${redirect.path}: canonical does not match ${SITE_URL}${redirect.target}.`);
   }
 }
@@ -94,6 +101,7 @@ function checkRedirect(redirect) {
 function checkPage(page, seenTitles) {
   const html = readDistText(page.path);
   if (!html) return;
+  checkIndexing(page.path, html);
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   if (!titleMatch || titleMatch[1].trim() === '') {
@@ -138,6 +146,13 @@ function checkSitemapAndAssets(pages) {
 
   if (sitemapUrls.length !== uniqueSitemapUrls.size) {
     addError('dist/sitemap.xml contains duplicate URLs.');
+  }
+
+  const canonicalUrls = new Set(pages.map(page => page.canonical));
+  for (const url of uniqueSitemapUrls) {
+    if (!canonicalUrls.has(url)) {
+      addError(`dist/sitemap.xml contains a non-canonical URL: ${url}`);
+    }
   }
 
   for (const page of pages) {

@@ -11658,6 +11658,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "32nd",
+          "location": "Heraklion, Greece",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "31st",
           "location": "Pittsburgh, USA",
@@ -14107,6 +14113,11 @@
         "note": ""
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "location": "Seoul, Korea",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "33rd",
@@ -18642,7 +18653,8 @@
           "ordinal": "31st",
           "location": "Sydney, Australia",
           "main_track": {
-            "num_acc": 51
+            "num_acc": 51,
+            "num_sub": 276
           }
         },
         {
@@ -18890,6 +18902,13 @@
         "note": "Some history: IPDPS was founded in 1987 named IPPS, and merged with SPDP in 1998 and 1999, then in 2000 renamed to IPDPS."
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "41st",
+          "location": "Bellevue, Washington, USA",
+          "location_status": "announced",
+          "note": "The conference advertises the Seattle metropolitan area. The venue is the Hyatt Regency Bellevue."
+        },
         {
           "year": 2026,
           "ordinal": "40th",
@@ -20377,9 +20396,15 @@
         "website": "https://www.eurosys.org/home",
         "proceedings": "https://dl.acm.org/conference/eurosys/proceedings",
         "second_track_name": "Poster",
-        "note": "Wow! This conference's data are complete! 🏆"
+        "note": "Main-track statistics are complete through 2026. 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "22nd",
+          "location": "Rabat, Morocco",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "21st",
@@ -20861,7 +20886,12 @@
       "yearly_data": [
         {
           "year": 2026,
-          "location": "Hong Kong, China"
+          "location": "Hong Kong, China",
+          "main_track": {
+            "num_acc": 135,
+            "num_sub": 940
+          },
+          "note": "Long and short papers are combined across the Regular and Operational Systems tracks. The denominator excludes 33 desk rejections from 973 submissions and retains eight withdrawals during review."
         },
         {
           "year": 2025,
@@ -24777,8 +24807,10 @@
           "ordinal": "58th",
           "location": "Salt Lake City, USA",
           "main_track": {
-            "num_acc": 212
-          }
+            "num_acc": 212,
+            "num_sub": 740
+          },
+          "note": "The denominator uses the 740 submissions reported at the business meeting. The chairs counted 752 at the deadline. The committee accepted 212 papers and one was later withdrawn, leaving 211 published."
         },
         {
           "year": 2025,
@@ -26721,9 +26753,15 @@
         "website": "https://tacas.info/index.php",
         "proceedings": "https://link.springer.com/conference/tacas",
         "second_track_name": "Regular Tool Paper Track",
-        "note": "Wow! This conference has complete data! 🏆"
+        "note": "Main-track statistics are complete through 2026. 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "33rd",
+          "location": "Copenhagen, Denmark",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "32nd",
@@ -29407,6 +29445,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "34th",
+          "location": "Melbourne, Australia",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "33rd",
           "location": "Daegu, Korea",
@@ -29587,6 +29631,14 @@
           }
         },
         {
+          "year": 2006,
+          "location": "Alexandria, USA",
+          "main_track": {
+            "num_acc": 27
+          },
+          "note": "Counts the nine Papers sessions. Application and Research Sketches, survey reports and posters are excluded."
+        },
+        {
           "year": 2005,
           "ordinal": "12th",
           "location": "Bonn, Germany",
@@ -29641,6 +29693,22 @@
           }
         },
         {
+          "year": 1999,
+          "location": "Houston, USA",
+          "main_track": {
+            "num_acc": 35
+          },
+          "note": "The nine technical sessions contain 35 papers. Posters, panels, the keynote and the invited talk are excluded."
+        },
+        {
+          "year": 1998,
+          "location": "Atlanta, USA"
+        },
+        {
+          "year": 1997,
+          "location": "Albuquerque, USA"
+        },
+        {
           "year": 1996,
           "ordinal": "3rd",
           "location": "Santa Clara, California, USA",
@@ -29649,6 +29717,23 @@
             "num_sub": 86
           },
           "note": "Acceptance rate 36%. I count the number of papers seems to be 30."
+        },
+        {
+          "year": 1995,
+          "location": "Research Triangle Park, USA",
+          "main_track": {
+            "num_acc": 27
+          },
+          "note": "The proceedings list 27 technical papers across eight sessions, excluding two panels and two invited talks."
+        },
+        {
+          "year": 1993,
+          "ordinal": "1st",
+          "location": "Seattle, USA",
+          "main_track": {
+            "num_acc": 72
+          },
+          "note": "The first VRAIS symposium in Seattle. The separate Research Frontiers in Virtual Reality meeting in San Jose is excluded."
         }
       ]
     },
@@ -30615,6 +30700,17 @@
         "note": "The long paper acceptance rate is extremely low (around ~5%), therefore I combined the data of long and short papers."
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "31st",
+          "location": "Toronto, Canada",
+          "location_status": "announced",
+          "main_track": {
+            "num_acc": 73,
+            "num_sub": 510
+          },
+          "note": "The denominator is the submission total reported by an author. The 73 accepted papers form one list. Long and short talks are assigned at random."
+        },
         {
           "year": 2026,
           "ordinal": "30th",

@@ -452,7 +452,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## PPoPP
 
-- PPoPP 2026 submission count. The official main-conference list contains 51 accepted papers.
 - PPoPP 2001 (acc 14)
 - PPoPP 1995
 - PPoPP 1993
@@ -590,7 +589,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## STOC
 
-- STOC 2026 submission count. The official accepted-paper list contains 212 papers.
 - STOC 1999
 - STOC 1995
 - STOC 1994
@@ -619,7 +617,6 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ATC
 
-- ATC 2026 main-track submission and accepted counts
 - USENIX ATC 2007
 - USENIX ATC 2006
 - USENIX ATC 2005
@@ -656,12 +653,10 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## VR
 
-- VR 2006
-- VR 1999
-- VR 1998
-- VR 1997
-- VR 1995
-- VR 1994
+- VR 2006 research submission count (27 papers in the main sessions).
+- VR 1999 technical submission count (35 accepted papers across nine sessions).
+- VR 1997–1998 reviewed and accepted research papers, excluding other presentation categories.
+- VRAIS 1995 and 1993 technical submission counts (27 and 72 accepted, respectively).
 
 # Conferences that Need to Check
 

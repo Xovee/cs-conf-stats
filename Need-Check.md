@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-12-19.
+Last reviewed: 2026-12-26.
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Keep this file specific to current evidence and work status. It must not overrid
 
 ## 2027 Records
 
-Reviewed on December 6, 2026. Additional sources checked December 12 and 19.
+Reviewed on December 6, 2026. Additional sources checked December 12, 19 and 26.
 
 - **ICLR, complete at decision release.** On December 19 the maintainer approved 10,876 main conference acceptances out of 40,205 reviewed submissions (27.05%). [ICLR](https://iclr.cc/Conferences/2027) confirms the 15th edition in San Francisco. The organizers' decision email reported nearly 45,000 submissions and roughly 24% acceptance overall. It did not give an exact reviewed count or explain the difference from the public total.
   - In the [December 18 snapshot](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/2326cc2c1059e9ea8188fb7261a58d031c462ce4/data) of [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Conference), matching distinct `reviews.forum_id` to `submissions.id` gave 40,777 papers with an official review among 42,762 public submissions. Excluding the 572 reviewed desk rejections leaves 32,951 decided papers and 7,254 reviewed withdrawals. The 1,985 papers without reviews comprised 1,678 desk rejections and 307 withdrawals.
@@ -36,9 +36,25 @@ Reviewed on December 6, 2026. Additional sources checked December 12 and 19.
 - **ECIR.** [49th edition in Southampton](https://www.ecir2027.co.uk/). Following December 7 notifications the [accepted tracks](https://www.ecir2027.co.uk/accepted-tracks) page had no complete Full or Short lists. Check for both separately, excluding Findings per the [Full Paper call](https://www.ecir2027.co.uk/call-for-full-papers).
 - **WWW.** [Series](https://thewebconf.org/) and [edition](https://www2027.thewebconf.org/about/) confirm Dublin. The [dates](https://www2027.thewebconf.org/important-dates/) place December 15 at the start of rebuttal. Check Research separately from Industry and Short after January 4.
 
+### December 26 weekly follow-up
+
+- **RECOMB.** [Series](https://recomb.org/) and [call](https://recomb.org/recomb2027/call_for_papers) confirm the 31st edition in Toronto and December 22 notifications. The [program](https://recomb.org/recomb2027/program) link still says 2026. Its [target](https://recomb.org/recomb2027/accepted_papers), [source file](https://github.com/recomb-conference/recomb2027/blob/main/accepted_papers.md) and [December 24 announcement](https://bsky.app/profile/recombconf.bsky.social/post/3n5gyplpdw22r) all identify 2027. Count 73 list items and 73 distinct normalized titles before the first line break in each item, including the split emphasis in item 50. [Long and short talks are randomly assigned](https://bsky.app/profile/recombconf.bsky.social/post/3n5gypmwbz22r), so count each paper once. Exclude [poster abstracts](https://recomb.org/recomb2027/call_for_abstracts) and satellites. The maintainer read [coauthor Swakkhar Shatabda’s post](https://bd.linkedin.com/in/swakkhar-shatabda-9b411784) and confirmed 73/510 (14.31%). The official list includes his MirrorDNA paper. Use this reported denominator. The [paper call](https://recomb.org/recomb2027/call_for_papers) separates abstract registration from full submissions and notes possible desk rejections.
+  <!-- Recheck RECOMB 2027 only if chairs clarify which papers entered review or revise the roster after February 15. The post was verified by the maintainer. [Rob Patro](https://bsky.app/profile/robp.bsky.social/post/3n5boiqk4622a) mentions 16% including conditional offers without an exact count or pool. Do not back-calculate. -->
+- **ASPLOS.** The [series](https://www.asplos-conference.org/), [edition](https://www.asplos-conference.org/asplos2027/) and [ACM directory](https://supportletters.acm.org/) confirm the 32nd edition in Heraklion. [Volume 1](https://doi.org/10.1145/3845814) covers only part of the year. The [call](https://www.asplos-conference.org/asplos2027/cfp/) allows major revisions six weeks after notification. December 21 [September-cycle](https://asplos27-sep.hotcrp.com/) results cannot close the annual count. Wait for final revision outcomes and a deduplicated review pool.
+- **TACAS.** [Series](https://tacas.info/), [ETAPS](https://etaps.org/2027/) and [edition](https://etaps.org/2027/conferences/tacas/) confirm the 33rd edition in Copenhagen. The [joint call](https://etaps.org/2027/cfp/) gives December 22 decisions and January 25 final versions. No split roster found. Look for Regular Research and Regular Tool counts separately, excluding case studies and demonstrations.
+- **IPDPS.** The [41st edition's venue section](https://www.ipdps.org/) and [tutorial call](https://www.ipdps.org/ipdps2027/2027-call-for-tutorials.html) identify the Hyatt Regency Bellevue in the Seattle area. Use Bellevue. The [main call](https://www.ipdps.org/ipdps2027/2027-call-for-papers.html) separates December 18 first decisions from February 2 final decisions after revisions.
+- **VR.** The [series](https://ieeevr.org/), [Melbourne edition](https://ieeevr.org/2027/) and [conference heading](https://ieeevr.org/2027/contribute/demos/) confirm the 34th edition. The [paper call](https://ieeevr.org/2027/contribute/papers/) places final decisions on January 7. Do not count November conditional offers.
+- **NDSS.** The [series](https://www.ndss-symposium.org/) and [edition](https://www.ndss-symposium.org/ndss2027/) confirm Seoul. The accepted-paper navigation still targets 2026. Check both cycles after January 25 fall major-revision decisions under the [technical call](https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/).
+- **EuroSys.** [Series](https://www.eurosys.org/home), [edition](https://2027.eurosys.org/) and [ACM directory](https://supportletters.acm.org/) confirm the 22nd edition in Rabat, Morocco. Recheck after January 29 fall notifications. The [call](https://2027.eurosys.org/cfp) allows revisions into the next cycle.
+- **Roster checks.** [ECIR](https://www.ecir2027.co.uk/accepted-tracks) lists doctoral consortium, workshops and tutorials only. [ICSE Research](https://conf.researchr.org/track/icse-2027/icse-2027-research-track) has no combined list yet. [NSDI](https://www.usenix.org/conference/nsdi27) still links only spring. Resume when the missing lists appear.
+
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
+
+### Targeted follow-up: 2026-12-26
+
+- **Other publication checks.** The maintainer's follow-up supplied readable ACM front matter for PPoPP, STOC and ATC after initial HTTP 403 responses. See [completed records](#2026-completed-in-this-sweep) for PPoPP and STOC. Access still failed for [ICS](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3797905) and [SIGSPATIAL](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3841645). ICS [cycle one](https://ics2026-cycle-1.hotcrp.com/) and [cycle two](https://ics2026-cycle-2.hotcrp.com/) supply no public unique annual count. The [PODS list](https://2026.sigmod.org/pods_papers.shtml) gives no submission total. Revisit with accessible chair reports.
 
 ### Targeted follow-up: 2026-12-19
 
@@ -203,14 +219,8 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   Source: https://www.siam.org/conferences-events/siam-conferences/sdm26/
 - VLDB 2026: official location recorded; rolling Research Track submission and accepted counts missing.
   Source: https://vldb.org/2026/
-- PPoPP 2026: 51 accepted main-conference papers; submission count missing.
-  Source: https://ppopp26.sigplan.org/track/PPoPP-2026-papers
-- ATC 2026: official Hong Kong location recorded; main-track submission and accepted counts are not yet available. From 2026, the former USENIX ATC continues as the ACM SIGOPS Annual Technical Conference (ATC).
-  Source: https://sigops.org/s/conferences/atc/2026/index.html
 - ICS 2026: 102 accepted main-conference papers counted from the official program; submission count missing.
   Source: https://dipsa-qub.github.io/ICS2026-webpage/program/program.html
-- STOC 2026: 212 accepted papers counted from the official accepted-paper list; submission count missing.
-  Source: https://acm-stoc.org/stoc2026/accepted-papers.html
 - ICFP 2026: 38 accepted PACMPL papers counted from the unique paper DOIs on the official Accepted Papers page; submission count missing.
   Source: https://icfp26.sigplan.org/track/icfp-2026/icfp-2026-icfp-papers
 - FM 2026: 45 Research Track papers are recorded. The proceedings report 239 combined Research and TAP submissions and 51 accepted papers overall; the official TAP list contains 6 accepted papers, so the combined submission count cannot be used for the Research Track.
@@ -248,6 +258,13 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://www.linkedin.com/in/sang-geon-yun
 
 ## 2026 Completed In This Sweep
+
+- **ATC 2026, December 26.** The maintainer approved 135/940 (14.36%) for this edition, combining long and short papers across Regular and Operational Systems. The [call](https://atc.sigops.org/2026/cfp.html) and [PC chairs, PDF pp. 23–24](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3828523#page=23) distinguish Long (12 pages) and Short (6 pages) in both Regular and Operational Systems. They report 973 submissions, 33 desk rejections before technical review, eight withdrawals during review, and 135 acceptances overall. Two senior reviewers assessed the extended abstract on merit before full-paper review. The denominator is 973 minus 33. It retains the eight withdrawals. The chairs did not state when each paper was withdrawn.
+  - The [list](https://atc.sigops.org/2026/accepted.html) has 135 distinct titles including all six award winners. The [schedule](https://atc.sigops.org/2026/schedule.html) has 135 paper rows in 29 sessions. Neither gives the length breakdown. The contents (PDF pp. 3–16) and [ACM metadata](https://doi.org/10.1145/3828523) give 135 distinct papers on pp. 1–2084. Four span 7–9 pages (786–794, 1075–1083, 1305–1312, 1700–1706) and 131 span 14–18. [Final limits](https://atc.sigops.org/2026/authors.html) cover technical content, while published spans include references. The page spans do not establish submission categories. No separate Short count is recorded.
+  <!-- Recheck ATC 2026 only if the chairs clarify whether any of the eight withdrawals preceded substantive assessment. No split by length is needed. -->
+- **PPoPP 2026, December 26.** The maintainer approved 51/276 (18.48%). The [ACM chair message, PDF pp. 3–4](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3774934#page=3) reports 332 initial submissions and 276 full submissions, two reviews per submission in stage one and 127 advances. The 32 direct accepts and all 19 successfully shepherded papers match the 51 distinct [main conference](https://ppopp26.sigplan.org/track/PPoPP-2026-papers) DOIs and 51 contents entries before the author index on p. 702. Prefer this first-hand account over the [Elastor report](https://hub.baai.ac.cn/view/51686) giving 280 without a filter. The chairs do not break down the initial 56-paper difference.
+- **STOC 2026, December 26.** Use the maintainer-approved 212/740 (28.65%). The [ACM chair message, PDF p. 4](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3798129#page=4) reports 752 received by the deadline, 212 selected by the PC and one subsequent withdrawal. The [acceptance list](https://acm-stoc.org/stoc2026/accepted-papers.html) has 212 distinct titles. The [contents](https://acm-stoc.org/stoc2026/toc.html) and [program](https://acm-stoc.org/stoc2026/stoc26-program.html) have 211 papers each after excluding a rescheduling placeholder. Entry 155 on the acceptance list is absent from both. Keep the PC decision count. [Bentert’s business meeting account, PDF p. 4](https://bulletin.eatcs.org/index.php/beatcs/article/download/907/969#page=4) reports 740 submissions and 211 papers.
+  <!-- Recheck STOC 2026 when PC slides or a chair breakdown explain 740 versus 752. The difference of 12 is unexplained. Neither source specifies the substantive review count. -->
 
 - **SOSP 2026, December 19.** The [PC chairs, p. xv](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3830418#page=15) explicitly assign 390 submissions meeting formatting and anonymity rules to the PC for review. They confirm 62 papers. In the [proceedings](https://dl.acm.org/doi/proceedings/10.1145/3830418), PDF pp. 3–8 have 63 distinct numbered contents entries including the author index, leaving 62 papers. All 62 [conditional titles](https://www.sigops.org/s/conferences/sosp/2026/accepted.html) match the [final schedule](https://sigops.org/s/conferences/sosp/2026/schedule.html) with 62 distinct ACM paper DOIs. Prefer these sources over the artifact evaluation message on p. xviii, which cites 60. [Series history](https://www.sosp.org/) confirms the 32nd edition in Prague.
 - **FOCS 2026, December 19.** The maintainer approved 174/673 from the [PC chair report, pp. 29, 31–32](https://www.cs.columbia.edu/~rocco/FOCS2026-Business-Meeting.pdf#page=29). Of 686 submissions, 13 were withdrawn. The [accepted list](https://focs.computer.org/2026/accepted-papers/) has 174 papers across 172 talk slots. The report flags 31 low-substance or AI-generated submissions without specifying pre-review rejection. No further subtraction.
@@ -383,7 +400,7 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 ## Next Online-Check Candidates
 
-The December 19 additions cover the last two absent 2026 editions apart from the non-events above. Prioritize newly released 2027 decisions and 2026 chair reports for open fields.
+All 2026 editions are recorded apart from the two non-events above. Prioritize new 2027 lists, WWW decisions on January 4, VR finals on January 7 and accessible 2026 chair reports. The December 26 independent follow-up was reconciled. Revisit only with new evidence.
 
 ## Bounded 2025 Follow-up: 2026-10-02
 
@@ -409,6 +426,16 @@ The maintainer requested one limited attempt at IMC, ICWSM, CSCW, and UbiComp, w
   Sources:
   - https://www.ubicomp.org/ubicomp-iswc-2025/imwut_papers/
   - https://www.ubicomp.org/ubicomp-iswc-2025/program/
+
+## Historical Follow-up: 2026-12-26
+
+The [IEEE VR archive](https://ieeevr.org/2027/past-conferences/) establishes the locations below. The linked IEEE Xplore tables were inaccessible.
+
+- **VR 1993 and 1994.** The [1995 foreword, PDF p. 9](https://www.richgossweiler.place/projects/uva/VRSymposium1995.pdf#page=9) identifies Seattle as the first VRAIS, distinguishes the separate San Jose meeting and explicitly says 1994 was skipped. No 1994 row. [Program co-chair Caudell, PDF p. 3](https://robertmarks.org/InTheNews/1993_Caudell.pdf#page=3) reports 72 technical papers selected by review, separate from video proceedings.
+- **VR 1995.** Research Triangle Park. The [IEEE proceedings, PDF pp. 6–10](https://www.richgossweiler.place/projects/uva/VRSymposium1995.pdf#page=6) list 27 distinct technical papers in eight sections (3 + 4 + 3 + 3 + 4 + 3 + 3 + 4). Exclude the two panels starting on printed pages 226 and 230 and the two invited talks identified by the program chairs.
+- **VR 1997–1998.** Record Albuquerque and Atlanta. Seek the original programs or chairs' introductions.
+- **VR 1999.** Houston. The [DBLP session index](https://dblp.org/db/conf/vr/vr1999.html) separates nine technical sessions (eight with four papers and Tracking with three) from ten posters, three panels, one keynote and one invited talk. Matched all 35 technical entries by first page and normalized title to 35 distinct IEEE DOIs in [Crossref](https://api.crossref.org/works?query.container-title=Proceedings%20IEEE%20Virtual%20Reality%20%28Cat.%20No.%2099CB36316%29&filter=prefix:10.1109&rows=200&select=DOI,title,page,container-title), suffixes 756917–756924 and 756938–756964 under 10.1109/VR.1999. Only the trademark markup on p. 213 differed after normalization. [Skarbez and Jiang, pp. 1–2](https://richardskarbez.com/wp-content/uploads/2025/08/Skarbez-and-Jiang-2024-A-Scientometric-History-of-IEEE-VR.pdf#page=1) report 48 without separating those categories. Do not use that aggregate or infer the split from it. Seek a technical-paper submission count.
+- **VR 2006.** Alexandria. The [program map](https://conferences.computer.org/vr/2006/program.htm) links nine consecutive Papers sessions with 27 distinct normalized title headings. [Monday](https://conferences.computer.org/vr/2006/program/monday.htm) has 12, [Tuesday](https://conferences.computer.org/vr/2006/program/tuesday.htm) five and [Wednesday](https://conferences.computer.org/vr/2006/program/wednesday.htm) ten. The last page repeats Tuesday in its header but covers sessions 7–9. Exclude the separate [sketches, surveys and posters](https://conferences.computer.org/vr/2006/cfp.htm). For 1993, 1995 and 2006 seek only the main technical review pools.
 
 ## Historical Follow-up: 2026-10-07
 
@@ -713,7 +740,7 @@ The maintainer authorized one hour of further exploration, starting at 12:23:35 
 
 Additional unresolved checks:
 
-- ATC 2026: the official accepted list explicitly contains 135 unique papers, but neither it nor the schedule separates Long, Short, and Operational Systems submissions. The CFP identifies these categories; preserve the established Long/Short series split and do not assign 135 to the main track. The two-page extended abstract is review material attached to the same submission, not an extra paper category. Sources: https://sigops.org/s/conferences/atc/2026/accepted.html ; https://sigops.org/s/conferences/atc/2026/schedule.html ; https://atc26.hotcrp.com/
+- ATC 2026: the [December 26 decision](#2026-completed-in-this-sweep) supersedes the earlier request for separate counts. The two-page extended abstract is review material for the same submission. [Conference](https://sigops.org/s/conferences/atc/2026/index.html) and [HotCRP](https://atc26.hotcrp.com/).
 - ICDM 2026: a newly indexed official Accepted Papers page is only a heading/introduction, with no paper entries, file links, iframe, or linked paper dataset in the checked document. Its existence does not supply an accepted count. The NEU main site links the same accepted-page path. Sources: https://www3.cs.stonybrook.edu/~icdm2026/11676/list.htm ; https://icdm2026.neu.edu.cn/
 - ICFP 2026: the official program lists Manuel Serrano's PC-chair report in the business meeting, but the checked page has no attached report or statistics. Keep the submission field open. Source: https://icfp26.sigplan.org/track/icfp-2026-icfp-papers
 - ACL 1987-1990 follow-up: the checked official 1987 and 1988 prefaces give no exact main-track submission total. The 1989 front-matter page and 1990 PDF requests ended with TLS transport errors; no statistic was imported from those failed requests. Sources: https://aclanthology.org/P87-1000.pdf ; https://aclanthology.org/P88-1000.pdf ; https://aclanthology.org/events/acl-1989/ ; https://aclanthology.org/events/acl-1990/
