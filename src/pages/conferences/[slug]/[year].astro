@@ -115,6 +115,14 @@ const vsAvgDiff = rate !== null && overallAvg !== null ? rate - overallAvg : nul
 
 const secondTrackText = formatTrackSummary(event?.second_track, 'N/A');
 
+let datasetDescription = summary;
+if (event && !complete && [...summary.trim()].length < 50) {
+  const missingCounts = [];
+  if (numSub === null) missingCounts.push('submissions');
+  if (numAcc === null) missingCounts.push('accepted papers');
+  datasetDescription += ` This record lacks main-track counts for ${missingCounts.join(' and ')}.`;
+}
+
 const jsonLd: Array<Record<string, unknown>> =
   conference && event
     ? [
@@ -122,7 +130,7 @@ const jsonLd: Array<Record<string, unknown>> =
           '@context': 'https://schema.org',
           '@type': 'Dataset',
           name: `${label} ${event.year} Acceptance Rate and Submissions`,
-          description: summary,
+          description: datasetDescription,
           url: `${SITE_URL}${canonicalPath}`,
           temporalCoverage: String(event.year),
           isPartOf: `${SITE_URL}/conferences/${conference.slug}/`,

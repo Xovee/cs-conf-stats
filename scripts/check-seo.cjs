@@ -7,6 +7,7 @@ const distDir = path.join(rootDir, 'dist');
 const conferences = readConferences(rootDir);
 const slugBySeries = buildSlugMap(conferences);
 const errors = [];
+let datasetCount = 0;
 
 function addError(message) {
   errors.push(message);
@@ -18,7 +19,9 @@ function readDistText(relativePath) {
     addError(`dist/${relativePath} is missing.`);
     return '';
   }
-  return fs.readFileSync(filePath, 'utf8');
+  const text = fs.readFileSync(filePath, 'utf8');
+  if (!text) addError(`dist/${relativePath} is empty.`);
+  return text;
 }
 
 function expectedPagePaths() {
@@ -26,19 +29,21 @@ function expectedPagePaths() {
     { path: 'index.html', canonical: `${SITE_URL}/` },
     { path: 'conferences/index.html', canonical: `${SITE_URL}/conferences/` },
     { path: 'compare/index.html', canonical: `${SITE_URL}/compare/` },
-    { path: 'fun-facts/index.html', canonical: `${SITE_URL}/fun-facts/` },
+    { path: 'fun-facts/index.html', canonical: `${SITE_URL}/fun-facts/`, dataset: true },
   ];
 
   for (const conference of conferences) {
     const slug = slugBySeries.get(conference.series);
     pages.push({
       path: path.join('conferences', slug, 'index.html'),
+      dataset: true,
       canonical: `${SITE_URL}/conferences/${slug}/`,
     });
 
     for (const event of conference.yearly_data) {
       pages.push({
         path: path.join('conferences', slug, String(event.year), 'index.html'),
+        dataset: true,
         canonical: `${SITE_URL}/conferences/${slug}/${event.year}/`,
       });
     }
@@ -86,10 +91,49 @@ function checkIndexing(pathname, html) {
   }
 }
 
+function checkJsonLd(pathname, html, expectDataset) {
+  const scripts = html.matchAll(/<script\b[^>]*\stype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  let scriptCount = 0;
+  let datasets = 0;
+
+  function visit(node) {
+    if (!node || typeof node !== 'object') return;
+    const type = node['@type'];
+    if (type === 'Dataset' || (Array.isArray(type) && type.includes('Dataset'))) {
+      datasets++;
+      const description = node.description;
+      if (typeof description !== 'string') {
+        addError(`dist/${pathname}: Dataset.description must be a string.`);
+      } else {
+        const length = [...description.trim()].length;
+        if (length < 50 || length > 5000) {
+          addError(`dist/${pathname}: Dataset.description has ${length} characters (expected 50–5000).`);
+        }
+      }
+    }
+    Object.values(node).forEach(visit);
+  }
+
+  for (const [, json] of scripts) {
+    scriptCount++;
+    try {
+      visit(JSON.parse(json));
+    } catch (error) {
+      addError(`dist/${pathname}: invalid JSON-LD in script ${scriptCount}: ${error.message}`);
+    }
+  }
+  if (expectDataset && datasets !== 1) {
+    addError(`dist/${pathname}: expected one Dataset, found ${datasets}.`);
+  }
+  datasetCount += datasets;
+  return scriptCount;
+}
+
 function checkRedirect(redirect) {
   const html = readDistText(redirect.path);
   if (!html) return;
   checkIndexing(redirect.path, html);
+  checkJsonLd(redirect.path, html);
   if (!html.includes(`<meta http-equiv="refresh" content="0; url=${redirect.target}"`)) {
     addError(`dist/${redirect.path}: missing redirect to ${redirect.target}.`);
   }
@@ -124,7 +168,7 @@ function checkPage(page, seenTitles) {
     addError(`dist/${page.path}: missing h1.`);
   }
 
-  if (!/<script type="application\/ld\+json">/.test(html)) {
+  if (!checkJsonLd(page.path, html, page.dataset)) {
     addError(`dist/${page.path}: missing JSON-LD structured data.`);
   }
 }
@@ -192,6 +236,13 @@ for (const redirect of redirects) {
   checkRedirect(redirect);
 }
 
+const checkedPaths = new Set([...pages, ...redirects].map(page => path.normalize(page.path)));
+for (const file of fs.readdirSync(distDir, { recursive: true })) {
+  if (file.endsWith('.html') && !checkedPaths.has(file)) {
+    checkJsonLd(file, readDistText(file));
+  }
+}
+
 checkSitemapAndAssets(pages);
 
 if (errors.length > 0) {
@@ -206,5 +257,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `SEO check passed: ${pages.length} static pages, ${redirects.length} redirects, dist/sitemap.xml, dist/robots.txt, and dist/data/conf.json verified.`
+  `SEO check passed: ${pages.length} static pages, ${redirects.length} redirects, ${datasetCount} Dataset descriptions, dist/sitemap.xml, dist/robots.txt, and dist/data/conf.json verified.`
 );
