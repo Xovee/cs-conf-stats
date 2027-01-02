@@ -17,7 +17,7 @@ Do not reconstruct policy from old chat history or individual event notes. Use t
 - Treat existing 2024-2026 records as confirmed. Do not re-check or replace them unless `If-You-Know.md` marks the field as missing or uncertain, or the user asks for a review.
 - Official sources are preferred. Without an official source, require two independent sources that verify the same field and scope.
 - Partial yearly records are valid. Never invent missing values or use `0` or `null` as placeholders.
-- Every location must use the exact canonical display form in `data/locations.json`, after the event location itself has been verified from an official source.
+- Every location must use the exact canonical display form in `data/locations.json`, after the event location itself has been verified from an official source. Recheck the venue when finalizing statistics. Include recently concluded editions marked `announced` in weekly checks, even if counts are complete. Clear the flag only after verifying and documenting the actual venue under [policy section 7](./docs/data-collection-policy.md#7-conference-names-and-locations).
 - The three-paper tolerance applies only to the same field, population and stage. Document the choice and discrepancy in the ledger and event note. Surface larger unresolved same-scope conflicts or unclear track boundaries to the user. Leave only unsupported fields open and continue independent work within scope.
 
 ## Weekly Updates

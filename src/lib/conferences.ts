@@ -510,7 +510,7 @@ export function describeEventSummary(conf: ConferenceDetailPayload, event: Yearl
       facts.push(`has ${formatNumber(event.main_track!.num_acc)} accepted papers recorded`);
     }
     if (isKnownCount(event.main_track?.num_sub)) {
-      facts.push(`received ${formatNumber(event.main_track!.num_sub)} submissions`);
+      facts.push(`has ${formatNumber(event.main_track!.num_sub)} submissions recorded`);
     }
   }
   if (event.location) {

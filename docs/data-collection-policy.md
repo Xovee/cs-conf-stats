@@ -2,7 +2,7 @@
 
 This is the authoritative policy for researching, deciding, recording, and maintaining conference statistics in CS Conf Stats. Keep authoritative data-collection rules here. `AGENTS.md` and other project documentation may contain short operational summaries linked to this policy; synchronize affected summary text when policy changes. Keep event evidence and work status in the tracking files.
 
-Last reviewed: 2026-12-26.
+Last reviewed: 2027-01-02.
 
 ## 1. Project Scope
 
@@ -116,8 +116,9 @@ This behavior allows useful facts to be published early without pretending that 
 
 - `series` is the current canonical short name. Historical or alternate names belong in `metadata.aliases`.
 - A rename that changes the canonical series must be handled as a repository-wide data and link migration, not as a note-only edit.
-- Verify the actual host city or primary venue from an official conference source.
-- Then use the exact `City, Country` display value registered in [canonical locations](../data/locations.json).
+- Verify the host city or primary venue against an official source. Recheck the edition site when finalizing the statistics. For upcoming meetings, set `"location_status": "announced"` and retain it even when both paper counts are complete.
+- After the meeting, verify where it took place using the official final program, a chair report or proceedings. Check for late moves, postponements and changes to online delivery. Update `location` if needed (use `Online, Online` for a fully virtual event), then remove `location_status` only when the actual venue is confirmed. Record the source and check date in [Need Check](../Need-Check.md), even when the city is unchanged. If evidence is inconclusive, keep the flag and record what to check next.
+- Use the exact `City, Country` display value registered in [canonical locations](../data/locations.json).
 - Reuse the repository's existing country and city spelling. Add common alternate forms to `aliases`, pointing to one canonical value.
 - For distributed or satellite events, record the principal conference location and explain material exceptions in a note or the research ledger.
 
@@ -155,7 +156,7 @@ Classify each researched event into one of four states:
 
 ### Weekly research and independent checks
 
-Start with new decisions, newly published chair reports and proceedings, and partial records with fresh evidence. Check both the conference series site and the edition site. Rotate older gaps when time permits. In the research ledger, record which fields were checked, the primary links and relevant table, page or counting method, and what new evidence would justify another search.
+Start with new decisions, newly published chair reports and proceedings, and partial records with fresh evidence. Include recently concluded meetings still marked `announced`, even for complete records, and apply [section 7](#7-conference-names-and-locations). Check both the conference series site and the edition site. Rotate older gaps when time permits. In the research ledger, record which fields were checked, the primary links and relevant table, page or counting method, and what new evidence would justify another search.
 
 After local verification, give the maintainer one copyable prompt for any fields that need independent research. Include only public venue names, years, tracks, questions and evidence requirements. Withhold candidate answers and omit fields the maintainer has already settled. The maintainer runs the independent search and returns the results.
 

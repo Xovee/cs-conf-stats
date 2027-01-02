@@ -2,7 +2,7 @@
 
 A list of events that need further check.
 
-Last reviewed: 2026-12-26.
+Last reviewed: 2027-01-02.
 
 ## Purpose
 
@@ -10,9 +10,18 @@ This is the operational research ledger for partial records, source links, unres
 
 Keep this file specific to current evidence and work status. It must not override the policy.
 
+## 2028 Announcements
+
+Checked January 2, 2027. All locations are announced. Check the edition sites again when programs appear.
+
+- [ICSE](https://www.icse-conferences.org/) and the [50th edition](https://conf.researchr.org/home/icse-2028) identify Hilton Waikoloa Village in Waikoloa, Hawaii.
+- [USENIX](https://www.usenix.org/conferences) lists [FAST](https://www.usenix.org/conference/fast28) (26th, Grand Hyatt Seattle) and NSDI (25th, Hyatt Regency Santa Clara). The [NSDI page](https://www.usenix.org/conference/nsdi28) has only a heading. [FAST](https://www.usenix.org/conference/fast28/call-for-papers) has two deadlines, so wait for an annual count.
+- [IEEE RAS](https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/icra-venues-and-archive/) lists Rio de Janeiro for ICRA. The [event page](https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-74101/) names Riocentro.
+- [FSE](https://www.esec-fse.org/upcoming_events) lists Milan and [Eurographics](https://www.eg.org/wp/conference/eurographics/) lists Zaragoza. The [FSE edition site](https://conf.researchr.org/home/fse-2028) denied access. [ICML](https://icml.cc/Conferences/FutureMeetings) gives only a region, so no 2028 row yet.
+
 ## 2027 Records
 
-Reviewed on December 6, 2026. Additional sources checked December 12, 19 and 26.
+Reviewed on December 6, 2026. Additional sources checked December 12, 19 and 26, and January 2, 2027.
 
 - **ICLR, complete at decision release.** On December 19 the maintainer approved 10,876 main conference acceptances out of 40,205 reviewed submissions (27.05%). [ICLR](https://iclr.cc/Conferences/2027) confirms the 15th edition in San Francisco. The organizers' decision email reported nearly 45,000 submissions and roughly 24% acceptance overall. It did not give an exact reviewed count or explain the difference from the public total.
   - In the [December 18 snapshot](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/2326cc2c1059e9ea8188fb7261a58d031c462ce4/data) of [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Conference), matching distinct `reviews.forum_id` to `submissions.id` gave 40,777 papers with an official review among 42,762 public submissions. Excluding the 572 reviewed desk rejections leaves 32,951 decided papers and 7,254 reviewed withdrawals. The 1,985 papers without reviews comprised 1,678 desk rejections and 307 withdrawals.
@@ -48,9 +57,22 @@ Reviewed on December 6, 2026. Additional sources checked December 12, 19 and 26.
 - **EuroSys.** [Series](https://www.eurosys.org/home), [edition](https://2027.eurosys.org/) and [ACM directory](https://supportletters.acm.org/) confirm the 22nd edition in Rabat, Morocco. Recheck after January 29 fall notifications. The [call](https://2027.eurosys.org/cfp) allows revisions into the next cycle.
 - **Roster checks.** [ECIR](https://www.ecir2027.co.uk/accepted-tracks) lists doctoral consortium, workshops and tutorials only. [ICSE Research](https://conf.researchr.org/track/icse-2027/icse-2027-research-track) has no combined list yet. [NSDI](https://www.usenix.org/conference/nsdi27) still links only spring. Resume when the missing lists appear.
 
+### January 2, 2027 weekly follow-up
+
+- **CHI Papers, partial.** [Pittsburgh](https://chi2027.acm.org/) and [December 17 notification](https://chi2027.acm.org/authors/papers/) confirmed. [Analytics chairs, October 23, Table 1](https://chi2027.acm.org/2026/10/23/chi-2027-papers-desk-rejects-and-adr/) report 7,743 complete submissions. Removing 608 desk rejections, 20 withdrawals and 2,308 assisted desk rejections leaves 4,807 advanced to full review. Use this observed stage as a proxy. It may miss [successful appeals](https://chi2027.acm.org/2026/10/30/on-desk-rejections-and-assisted-desk-rejections-at-chi-2027/) or include further pre-review withdrawals. The conference [confirmed on December 18 that decisions were out](https://bsky.app/profile/chi.acm.org/post/3n4xeu65avh25) and [reported 5,634 external reviewers and 14,292 first-round reviews](https://bsky.app/profile/chi.acm.org/post/3n527oxevtv2z). Review totals cannot establish a unique paper count. The [chairs' blog](https://chi2027.acm.org/blog/) and [publication instructions](https://chi2027.acm.org/publication-ready-author-instructions/) give no revised total or unconditional acceptance count. [POSTECH](https://his.postech.ac.kr/publications) lists conditional offers. Check for a chair report or complete decision list after the February 18 publication-ready deadline, excluding separate [Posters](https://chi2027.acm.org/authors/posters/) and [Journals](https://chi2027.acm.org/authors/journals/).
+- **Rosters and reports.** [SODA](https://www.siam.org/conferences-events/siam-conferences/soda27/program/) and [HotCRP](https://soda27.hotcrp.com/) give no review count. Check for a preface around January 24. [FAST](https://www.usenix.org/conference/fast27) still lacks a public annual review count. [NSDI](https://www.usenix.org/conference/nsdi27) links spring only, [ICSE](https://conf.researchr.org/track/icse-2027/icse-2027-research-track) lacks a combined decision list, and [ECIR](https://www.ecir2027.co.uk/accepted-tracks) lists doctoral consortium, workshops and tutorials. Wait for complete track lists.
+- **Upcoming decisions.** [AISTATS](https://aistats.org/aistats2027/) confirms the 30th edition in Montreal and [January 20 notification](https://virtual.aistats.org/Conferences/2027/Dates). [IEEE RAS](https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/) gives January 31 for [ICRA in Seoul](https://2027.ieee-icra.org/). Exclude journal transfers. [FSE](https://www.esec-fse.org/upcoming_events) confirms Shenzhen. [Research Papers](https://conf.researchr.org/track/fse-2027/fse-2027-papers) allow major revisions between the [January 22 and March 31 decisions](https://conf.researchr.org/dates/fse-2027).
+- **Eurographics.** The [series page](https://www.eg.org/wp/conference/eurographics/) says Pisa, but the [48th edition](https://eg2027.isti.cnr.it/), [venue](https://eg2027.isti.cnr.it/conference-venue/) and [submission system](https://srmv2.eg.org/COMFy/Conference/EG_2027) identify Lucca. Use the IMT campus city. [Full Papers](https://eg2027.isti.cnr.it/call-for-papers/) have December 18 conditional decisions and February 9 final decisions.
+- **Multi-cycle decisions.** [KDD Research](https://kdd2027.kdd.org/research-track-call-for-papers/) confirms [San Jose, California](https://kdd2027.kdd.org/) and May 3 second-cycle notification. [USENIX Security](https://www.usenix.org/conference/usenixsecurity27) confirms the 36th edition in Denver. The [call](https://www.usenix.org/conference/usenixsecurity27/call-for-papers) gives December 3 and May 6 decisions. Do not add cycle totals without deduplication.
+- **Other announced sites.** [CVF](https://www.thecvf.com/) confirms [CVPR in Seattle](https://cvpr.thecvf.com/) and [ICCV in Hong Kong](https://iccv.thecvf.com/). Check [CVPR February 25](https://cvpr.thecvf.com/Conferences/2027/Dates) and [ICCV June 9](https://iccv.thecvf.com/Conferences/2027/Dates). [ICML](https://icml.cc/Conferences/2027) confirms the 44th edition in Rio de Janeiro with [May 3 decisions](https://icml.cc/Conferences/2027/Dates). [OSDI](https://www.usenix.org/conference/osdi27) confirms the 21st edition in Baltimore. Separate conditional outcomes from [March 16 notifications](https://www.usenix.org/conference/osdi27/call-for-papers).
+
 ## 2026 Partial Records
 
 These events now have confirmed partial data in `data/conf.json`. Keep the known fields and continue looking only for the missing complements.
+
+### Targeted follow-up: 2027-01-02
+
+Only publicly flagged denominators were considered. See [completed records](#2026-completed-in-this-sweep) for MICRO, SODA, SIGGRAPH Asia, ICS and SIGSPATIAL under the December 26 proxy policy. The follow-up supplied the ICS front matter and independent SIGSPATIAL reports. No VIS Full Papers review total surfaced in searches for the issue editorial. Revisit with accessible chair reports.
 
 ### Targeted follow-up: 2026-12-26
 
@@ -206,7 +228,6 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 - PODS 2026: 41 accepted research papers; submission count missing.
   Source: https://2026.sigmod.org/pods_papers.shtml
-- SODA 2026: 243 accepted papers. The substantive-review count remains open; see the [December 6 follow-up](#targeted-follow-up-2026-12-06).
 - RSS 2026: 203 accepted papers; submission count missing.
   Source: https://roboticsconference.org/program/papers/
 - RECOMB 2026: 65 accepted papers; submission count missing.
@@ -219,8 +240,6 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   Source: https://www.siam.org/conferences-events/siam-conferences/sdm26/
 - VLDB 2026: official location recorded; rolling Research Track submission and accepted counts missing.
   Source: https://vldb.org/2026/
-- ICS 2026: 102 accepted main-conference papers counted from the official program; submission count missing.
-  Source: https://dipsa-qub.github.io/ICS2026-webpage/program/program.html
 - ICFP 2026: 38 accepted PACMPL papers counted from the unique paper DOIs on the official Accepted Papers page; submission count missing.
   Source: https://icfp26.sigplan.org/track/icfp-2026/icfp-2026-icfp-papers
 - FM 2026: 45 Research Track papers are recorded. The proceedings report 239 combined Research and TAP submissions and 51 accepted papers overall; the official TAP list contains 6 accepted papers, so the combined submission count cannot be used for the Research Track.
@@ -232,12 +251,6 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   Sources:
   - https://www.ieeevis.org/year/2026/info/program/papers_list/
   - https://www.ieeevis.org/year/2026/satellites/
-- SIGSPATIAL 2026: 58 accepted Research Papers counted from the official list before the separate Short Papers section; Research Paper submission count missing.
-  Source: https://sigspatial2026.sigspatial.org/research-accepted/
-- MICRO 2026: 213 accepted main Research Track papers recorded from the official program and program co-chair report; submission count remains unresolved. The 7 inaugural Industry Track papers are excluded. Researcher-reported 842 submissions still lack substantive-review pool clarification; see the one-hour exploration below.
-  Sources:
-  - https://microarch.hosting.acm.org/micro59/
-  - https://www.microarch.org/micro59/submit/industrial.php
 - MobiCom 2026: 88 accepted main-conference papers counted from the official accepted-paper page (29 Summer + 59 Winter); the annual submission count is still missing.
   Sources:
   - https://www.sigmobile.org/mobicom/2026/
@@ -258,6 +271,17 @@ These are source-reported figures, not newly confirmed main-track records. Perce
   - https://www.linkedin.com/in/sang-geon-yun
 
 ## 2026 Completed In This Sweep
+
+- **ICS 2026, January 2 follow-up.** Use 102/476 (21.43%). The [program chairs, PDF p. 6](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3797905#page=6) explicitly report 476 submissions received across two cycles (233 and 243) and 102 accepted. The [call](https://dipsa-qub.github.io/ICS2026-webpage/call-for/call-for-papers.html) bars the same paper from both cycles. The second deadline (February 9) preceded first-cycle rebuttal and notification (February 10 and 24). Use the chairs' annual intake as a proxy pending counts of desk rejections, violations and withdrawals before review.
+  - The general chairs confirm 102 on p. 5. The contents on pp. 13–22 give 105 distinct starting pages. After excluding the three keynote abstracts on pp. 1–3, all 102 normalized titles match the [program](https://dipsa-qub.github.io/ICS2026-webpage/program/program.html) across 25 technical sessions, including Best Paper Candidates once. [Chul-Ho Lee](https://sites.google.com/site/chulholeesite/) also reports 102/476.
+  - [Jianping Zeng](https://jianpingzeng.github.io/) gives 52/233 without a cycle label. [Sogang](https://computing.sogang.ac.kr/en/community/news/detail/248) and [the same group](https://sites.google.com/site/youkim/publication_1) give 51/243 for cycle two, but the reported 20.0% is inconsistent with 51/243 (20.99%). The chairs give no per-cycle acceptance split. Do not add these numerators or infer counts from percentages.
+- **SIGSPATIAL 2026, January 2 follow-up.** Use 58/248 (23.39%). [Nagoya's report, 発表論文](https://ucl.nuee.nagoya-u.ac.jp/blog/2026/2026-11-03-sigspatial2026/), [Foad Namjoo, Sampling for Region-Aggregated Spatial Scan Statistics](https://users.cs.utah.edu/~foad27/publications/) and [Fandel Lin, Cross-domain Polygon Extraction](https://fandel-lin.github.io/) report this pair for the same Research Track. The [research call](https://sigspatial2026.sigspatial.org/research-submission.html) allows desk rejection and short-paper offers. The [direct Short track](https://sigspatial2026.sigspatial.org/short-submission.html) has a separate submission system and PC. Use 248 as a proxy pending a post-screening count.
+  - All 58 full titles on the [official list](https://sigspatial2026.sigspatial.org/research-accepted/) match the [program](https://sigspatial2026.sigspatial.org/detailed-program.html) after normalization (56 in Research 1–10 and two in Application 7 + Research). The 68 Research Short titles match the same 68 IDs in lightning talks and posters. These two lists account for the [announced 126](https://sigspatial2026.sigspatial.org/). Nagoya reports 71 short papers without identifying the decision stage. The three-paper difference is unexplained and does not affect full acceptances. Neither list overlaps the 46 direct Short papers or the Applications, Industrial, Vision, Demo or TSAS lists.
+  - The [proceedings DOI](https://doi.org/10.1145/3841645) and [Crossref record](https://api.crossref.org/works/10.1145/3841645) returned 404 on January 2. Direct ACM access returned 403. Recheck the front matter when accessible for screening figures and the short-paper discrepancy.
+
+- **MICRO 2026, January 2.** Use 213/842 (25.30%). [Tsinghua](https://www.ee.tsinghua.edu.cn/info/1076/5441.htm) explicitly attributes the intake to the Research Track. [HUST](https://grid.hust.edu.cn/info/1053/3059.htm), [HIT Shenzhen](https://carc.hitsz.edu.cn/info/1022/3951.htm) and [Tor Aamodt](https://people.ece.ubc.ca/aamodt/publications/) report the same pair for different papers. [Jianping Zeng](https://jianpingzeng.github.io/) also gives 842 but reports 215 acceptances. Retain the confirmed [program](https://www.microarch.org/micro59/program/) numerator and exclude [Industry](https://www.microarch.org/micro59/submit/industrial.php) despite a [shared system](https://www.microarch.org/micro59/submit/papers.php). The intake is a proxy pending a main-track screening breakdown.
+- **SODA 2026, January 2.** Use 243/809 (30.04%). The [chairs' preface, p. 1](https://epubs.siam.org/doi/pdf/10.1137/1.9781611978971.fm#page=1) connects both figures and reports external feedback. The [submission rules](https://www.siam.org/conferences-events/past-event-archive/soda26/submissions/) allow summary rejection. Use papers received as a proxy until the chairs quantify exclusions before review. See the [December 6 review](#targeted-follow-up-2026-12-06) for presentation overlap.
+- **SIGGRAPH Asia 2026, January 2.** Use 322/1,313 (24.52%). The [chair's editorial](https://doi.org/10.1145/3842938), verified through its [publisher-deposited abstract](https://api.crossref.org/works/10.1145/3842938), links 1,315 full Technical Papers to the 1,313 remaining after two withdrawals. Prefer the sort over gross intake and the earlier unexplained 1,303. The [review process, steps 1–2](https://asia.siggraph.org/2026/submissions/technical-papers/) permits further exclusions. Replace the proxy if a post-screening count becomes available. Keep the confirmed joint journal and conference numerator.
 
 - **ATC 2026, December 26.** The maintainer approved 135/940 (14.36%) for this edition, combining long and short papers across Regular and Operational Systems. The [call](https://atc.sigops.org/2026/cfp.html) and [PC chairs, PDF pp. 23–24](https://dl.acm.org/action/showFmPdf?doi=10.1145%2F3828523#page=23) distinguish Long (12 pages) and Short (6 pages) in both Regular and Operational Systems. They report 973 submissions, 33 desk rejections before technical review, eight withdrawals during review, and 135 acceptances overall. Two senior reviewers assessed the extended abstract on merit before full-paper review. The denominator is 973 minus 33. It retains the eight withdrawals. The chairs did not state when each paper was withdrawn.
   - The [list](https://atc.sigops.org/2026/accepted.html) has 135 distinct titles including all six award winners. The [schedule](https://atc.sigops.org/2026/schedule.html) has 135 paper rows in 29 sessions. Neither gives the length breakdown. The contents (PDF pp. 3–16) and [ACM metadata](https://doi.org/10.1145/3828523) give 135 distinct papers on pp. 1–2084. Four span 7–9 pages (786–794, 1075–1083, 1305–1312, 1700–1706) and 131 span 14–18. [Final limits](https://atc.sigops.org/2026/authors.html) cover technical content, while published spans include references. The page spans do not establish submission categories. No separate Short count is recorded.
@@ -400,7 +424,9 @@ These are source-reported figures, not newly confirmed main-track records. Perce
 
 ## Next Online-Check Candidates
 
-All 2026 editions are recorded apart from the two non-events above. Prioritize new 2027 lists, WWW decisions on January 4, VR finals on January 7 and accessible 2026 chair reports. The December 26 independent follow-up was reconciled. Revisit only with new evidence.
+All 2026 editions are recorded apart from the two non-events above. For the 2027 and 2028 editions marked `announced`, recheck the venue at finalization and follow up after each meeting under [section 7](./docs/data-collection-policy.md#7-conference-names-and-locations). Include the eight 2027 editions already complete on January 2 (AAAI, HPCA, ICLR, INFOCOM, POPL, PPoPP, RECOMB and WSDM).
+
+Prioritize [WWW Research on January 4](https://www2027.thewebconf.org/important-dates/), [VR finals on January 7](https://ieeevr.org/2027/contribute/papers/), CHI post-appeal evidence and the SODA preface. Check AISTATS on January 20. Revisit 2026 proxies with new screening figures. Check the SIGSPATIAL chair report when available.
 
 ## Bounded 2025 Follow-up: 2026-10-02
 
@@ -446,6 +472,16 @@ The maintainer approved **337 / 984** on December 26, 2026. The [original entry]
 - **Submissions.** The [August 1 update](https://blog.neurips.cc/2022/08/01/updates-from-the-program-chairs/) gives **9,634** full submissions as of July 26, when initial reviews were released. The [opening slides, page 4](https://slideslive-slides.b-cdn.net/38996029/slides/original/IiLHfflErrgpDNXb.png?class=720) pair that count with 2,672 acceptances. The [September 14 decision email, slide 12](https://www.informatics-europe.org/images/ECSS/ECSS2025/slides/ECSS25-Cini.pdf#page=12) gives **10,411** full submissions. The [official retrospective](https://blog.neurips.cc/2023/12/09/reflections-on-the-neurips-2023-ethics-review-process/) lists 10,411 main-track submissions and 447 D&B submissions separately.
 - **Choice.** Use **2,672 / 9,634** under [section 4](./docs/data-collection-policy.md#4-conflicts-and-decisions). The July count is tied to the release of reviews and the chairs paired it with the accepted count at opening. This makes it a closer proxy for the reviewed cohort than total submissions received. It may omit reviewed withdrawals. Neither source establishes the exact number of papers reviewed.
 - **Open question.** The [prior revision](https://github.com/Xovee/cs-conf-stats/commit/d0d22058dc4a7c19e3684bfe8f62383a39ea8dfc) replaced 2,905 / 9,634 with 2,672 / 10,411. [The previous year's chairs](https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment/) distinguished original submissions from papers still active at review release. That mechanism is plausible for 2022, but the 777-paper difference remains unexplained. Revisit with a chair report or system count of valid papers actually reviewed, or a reconciliation that distinguishes reviewed papers from unreviewed withdrawals and policy exclusions. Reviewer assignments alone cannot establish that count.
+
+## Historical Follow-up: 2027-01-02
+
+The [AISTATS series archive](https://aistats.org/aistats2027/other.html) and [workshop history](https://www.gatsby.ucl.ac.uk/aistats/workshops.html) distinguish the original workshops from later selections for books or journals. Seek submission totals for all seven editions and original decisions where missing.
+
+- **AISTATS 1997, sixth edition, Fort Lauderdale.** The [accepted list](https://aistats.org/aistats1997/papers.html) has 55 bullets. Three more titles follow the author lines ending in McCulloch, Vidakovic and Grunwald. Splitting these gives 58 distinct titles. [PMLR R1](https://proceedings.mlr.press/r1/) has 58 papers after excluding the preface. Normalizing case and punctuation matches 51 directly. The other seven align by authors and title variants, including two instances of “Leaming” for “Learning”. The [call](https://aistats.org/aistats1997/cfp.html) treats posters and plenaries equally. Prefer the acceptance list over the [preface, PDF p. 2](https://proceedings.mlr.press/r1/madigan97a/madigan97a.pdf#page=2) reporting 18 plenaries and 38 posters. No reason for the two-paper difference is given.
+- **AISTATS 1999, Fort Lauderdale.** The [edition page](https://aistats.org/aistats1999/) repeats “6th”. [PMLR R2](https://proceedings.mlr.press/r2/), the workshop history and [contemporary announcement, Technical Program](https://www.kdnuggets.com/news/98/n24.html) establish the seventh edition and a single research pool. The [program](https://aistats.org/aistats1999/program.html) has 20 plenaries in eight sessions and 25 posters, 45 distinct normalized titles. Count titles including unlinked rows, excluding tutorials, banquet and poster summaries. Several rows reuse the same URL. The 20 reissued papers correspond to the plenaries by title or author. [Both formats](https://aistats.org/aistats1999/submission.html) had proceedings instructions. Use the fuller roster as a proxy pending the decision list.
+- **AISTATS 2001, [eighth edition in Key West](https://aistats.org/aistats2001/index.html).** The [papers archive](https://aistats.org/aistats2001/papers.html) has 46 unique file numbers and 46 normalized titles matching [PMLR R3](https://proceedings.mlr.press/r3/). The [program](https://aistats.org/aistats2001/program.html) has 17 talks and two sets of 14 posters. The Freund, Mansour and Schapire paper (file 154) has no matching slot. Freund's tutorial has a different title. Use 46 as the publication proxy, without inferring a withdrawal.
+- **Earlier editions.** [1985](https://aistats.org/aistats1985/) was the first workshop in Princeton. [1989](https://aistats.org/aistats1989/), [1991](https://aistats.org/aistats1991/) and [1993](https://aistats.org/aistats1993/) were the second through fourth workshops in Fort Lauderdale. Record metadata only until original proceedings or complete programs surface.
+- **SODA 1990–2005.** The previously inaccessible [ACM report, slide 45](https://www.acm.org/binaries/content/assets/sigs/sgb/minutes/archives/march-19-20-2005/agenda031905_8.pdf#page=45) now opens. The chart lacks numeric point labels and track splits. Do not infer counts from plot positions.
 
 ## Historical Follow-up: 2026-12-26
 

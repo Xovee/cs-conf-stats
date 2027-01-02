@@ -24,13 +24,8 @@ First, we need **ALL** new stats in the upcoming years.
 ## AISTATS
 
 - AISTATS 2020 submission count (423 accepted papers recorded)
-- AISTATS 2001
-- AISTATS 1999
-- AISTATS 1997
-- AISTATS 1993
-- AISTATS 1991
-- AISTATS 1989
-- AISTATS 1985
+- AISTATS 1997, 1999 and 2001 submission counts. The accepted list gives 58 in 1997. The 1999 program and 2001 proceedings give proxies of 45 and 46 respectively. Original decision totals for those two years would help.
+- AISTATS 1985, 1989, 1991 and 1993 submission and acceptance counts (editions and locations recorded).
 
 ## ASE or KBSE
 
@@ -66,6 +61,10 @@ First, we need **ALL** new stats in the upcoming years.
 - CCC 1990
 - CCC 1989
 - CCC 1988
+
+## CHI
+
+- CHI 2027 Papers after appeals. How many received reviews and how many were unconditionally accepted? The current proxy counts 4,807 papers advanced to full review in October.
 
 ## CIKM 
 
@@ -282,7 +281,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## ICS
 
-- ICS 2026 submission count. The official program contains 102 main-conference papers.
+- ICS 2026 reviewed submission count across both cycles. The current proxy uses all 476 submissions reported by the chairs.
 - ICS 1993
 - ICS 1992
 - ICS 1991
@@ -391,7 +390,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## MICRO
 
-- MICRO 2026 valid main-track submission count (213 accepted Research Track papers recorded; researcher pages report 842 without review-pool exclusions)
+- MICRO 2026 Research Track review count. The current proxy uses all 842 papers received. How many received reviews after initial screening?
 - Before 1991
 
 ## NDSS
@@ -511,7 +510,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## SIGGRAPH Asia
 
-- SIGGRAPH Asia 2026 valid Technical Papers submission count. Of 1,315 full submissions, 1,313 entered the paper sort. How many entered substantive review? The chair confirms 322 final acceptances.
+- SIGGRAPH Asia 2026 Technical Papers review count. How many of the 1,313 papers at the sort (current proxy) received substantive reviews?
 
 
 ## SIGIR
@@ -550,7 +549,7 @@ First, we need **ALL** new stats in the upcoming years.
 
 ## SIGSPATIAL
 
-- SIGSPATIAL 2026 Research Paper submission count. The official accepted-paper page contains 58 Research Papers before the separate Short Papers section.
+- SIGSPATIAL 2026 Research Track review count. Did the reported 248 submissions exclude desk rejections and withdrawals before review?
 - SIGSPATIAL 2000
 - SIGSPATIAL 1999
 - SIGSPATIAL 1997
@@ -563,7 +562,7 @@ First, we need **ALL** new stats in the upcoming years.
 ## SODA
 
 - SODA 2027 reviewed submission count (287 accepted papers recorded).
-- SODA 2026 reviewed submission count. The chairs report 809 total submissions and 243 acceptances.
+- SODA 2026 reviewed submission count. The current proxy uses all 809 submissions reported by the chairs.
 - SODA 2008 main-track counts and withdrawal treatment (a researcher reports 455 submitted, 135 accepted, and 5 withdrawn; the review-pool scope and final accepted count still need confirmation)
 - SODA 2001 Long/Short submission counts (95 Long and 32 Short accepted papers recorded; the preface totals 313 submissions versus 299 in a researcher table)
 - SODA 1999

@@ -397,6 +397,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "44th",
+          "location": "Rio de Janeiro, Brazil",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "43rd",
           "location": "Seoul, Korea",
@@ -1463,6 +1469,11 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "location": "Seattle, USA",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "39th",
           "location": "Denver, USA",
@@ -2084,6 +2095,11 @@
         "note": "Wow! This conference's data are complete! 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "location": "Hong Kong, China",
+          "location_status": "announced"
+        },
         {
           "year": 2025,
           "ordinal": "20th",
@@ -5015,6 +5031,11 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "location": "San Jose, California, USA",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "32nd",
           "location": "Jeju, Korea",
@@ -7263,6 +7284,15 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "location": "Pittsburgh, USA",
+          "location_status": "announced",
+          "main_track": {
+            "num_sub": 4807
+          },
+          "note": "Of 7,743 complete submissions, 4,807 advanced to full review as of October 23. The latter count serves as a proxy for papers reviewed. It may omit papers reinstated on appeal or include withdrawals before review."
+        },
+        {
           "year": 2026,
           "ordinal": "44th",
           "location": "Barcelona, Spain",
@@ -8590,6 +8620,12 @@
         "note": "Wow! This conference's data are complete! 🏆"
       },
       "yearly_data": [
+        {
+          "year": 2028,
+          "ordinal": "25th",
+          "location": "Santa Clara, California, USA",
+          "location_status": "announced"
+        },
         {
           "year": 2027,
           "ordinal": "24th",
@@ -11111,6 +11147,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "30th",
+          "location": "Montreal, Canada",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "29th",
           "location": "Tangier, Morocco",
@@ -11300,6 +11342,33 @@
           "note": "Estimated, not accurate."
         },
         {
+          "year": 2001,
+          "ordinal": "8th",
+          "location": "Key West, USA",
+          "main_track": {
+            "num_acc": 46
+          },
+          "note": "The acceptance proxy counts 46 distinct papers in the conference archive and proceedings. The program lists 45 presentations. The original decisions are unavailable."
+        },
+        {
+          "year": 1999,
+          "ordinal": "7th",
+          "location": "Fort Lauderdale, USA",
+          "main_track": {
+            "num_acc": 45
+          },
+          "note": "The acceptance proxy counts 20 plenary and 25 poster papers in the program. The reissue covers only the plenaries. Changes after notification are unknown."
+        },
+        {
+          "year": 1997,
+          "ordinal": "6th",
+          "location": "Fort Lauderdale, USA",
+          "main_track": {
+            "num_acc": 58
+          },
+          "note": "The accepted list and proceedings contain 58 distinct papers. The preface reports 56 presentations without explaining the difference."
+        },
+        {
           "year": 1995,
           "ordinal": "5th",
           "location": "Fort Lauderdale, USA",
@@ -11307,6 +11376,26 @@
             "num_acc": 62,
             "num_sub": 111
           }
+        },
+        {
+          "year": 1993,
+          "ordinal": "4th",
+          "location": "Fort Lauderdale, USA"
+        },
+        {
+          "year": 1991,
+          "ordinal": "3rd",
+          "location": "Fort Lauderdale, USA"
+        },
+        {
+          "year": 1989,
+          "ordinal": "2nd",
+          "location": "Fort Lauderdale, USA"
+        },
+        {
+          "year": 1985,
+          "ordinal": "1st",
+          "location": "Princeton, USA"
         }
       ]
     },
@@ -12764,9 +12853,10 @@
           "ordinal": "59th",
           "location": "Athens, Greece",
           "main_track": {
-            "num_acc": 213
+            "num_acc": 213,
+            "num_sub": 842
           },
-          "note": "Main Research Track only; excludes 7 Industry Track papers. The official program and program co-chair report both confirm 213; one researcher page reports 215, and the official count is used."
+          "note": "Main Research Track only; excludes 7 Industry Track papers. The official program and program co-chair report both confirm 213; one researcher page reports 215, and the official count is used. The submission proxy counts Research Track papers received. Desk rejections and withdrawals before review may be included."
         },
         {
           "year": 2025,
@@ -13834,6 +13924,12 @@
         "note": ""
       },
       "yearly_data": [
+        {
+          "year": 2027,
+          "ordinal": "36th",
+          "location": "Denver, USA",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "35th",
@@ -17992,8 +18088,10 @@
           "ordinal": "40th",
           "location": "Belfast, Northern Ireland, UK",
           "main_track": {
-            "num_acc": 102
-          }
+            "num_acc": 102,
+            "num_sub": 476
+          },
+          "note": "The submission proxy uses the chairs' annual total of 476 papers received across two cycles. Authors could submit each paper to only one cycle. The chairs did not report how many papers were excluded before review."
         },
         {
           "year": 2025,
@@ -19960,6 +20058,12 @@
       },
       "yearly_data": [
         {
+          "year": 2027,
+          "ordinal": "21st",
+          "location": "Baltimore, USA",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "20th",
           "location": "Seattle, USA",
@@ -20639,6 +20743,12 @@
         "note": "For FAST proceedings, see each conference website's Technical Sessions page."
       },
       "yearly_data": [
+        {
+          "year": 2028,
+          "ordinal": "26th",
+          "location": "Seattle, USA",
+          "location_status": "announced"
+        },
         {
           "year": 2027,
           "ordinal": "25th",
@@ -23254,6 +23364,12 @@
       },
       "yearly_data": [
         {
+          "year": 2028,
+          "ordinal": "50th",
+          "location": "Waikoloa, USA",
+          "location_status": "announced"
+        },
+        {
           "year": 2027,
           "ordinal": "49th",
           "location": "Dublin, Ireland",
@@ -23580,6 +23696,16 @@
         "note": "The FSE has a history or tradition that certain years ESES and FSE are merged. In 2017, the two conferences were merged into one, named FSE."
       },
       "yearly_data": [
+        {
+          "year": 2028,
+          "location": "Milan, Italy",
+          "location_status": "announced"
+        },
+        {
+          "year": 2027,
+          "location": "Shenzhen, China",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "34th",
@@ -24522,8 +24648,10 @@
           "ordinal": "37th",
           "location": "Vancouver, Canada",
           "main_track": {
-            "num_acc": 243
-          }
+            "num_acc": 243,
+            "num_sub": 809
+          },
+          "note": "The submission proxy uses all papers received, as reported by the chairs. It may include summary rejections and withdrawals before review."
         },
         {
           "year": 2025,
@@ -27910,9 +28038,10 @@
           "ordinal": "19th",
           "location": "Kuala Lumpur, Malaysia",
           "main_track": {
-            "num_acc": 322
+            "num_acc": 322,
+            "num_sub": 1313
           },
-          "note": "Technical Papers includes 94 journal papers and 228 conference papers accepted for publication."
+          "note": "Technical Papers includes 94 journal papers and 228 conference papers accepted for publication. The submission proxy counts papers entering the paper sort after two withdrawals. Screening could still exclude papers before review."
         },
         {
           "year": 2025,
@@ -28095,6 +28224,17 @@
       },
       "yearly_data": [
         {
+          "year": 2028,
+          "location": "Zaragoza, Spain",
+          "location_status": "announced"
+        },
+        {
+          "year": 2027,
+          "ordinal": "48th",
+          "location": "Lucca, Italy",
+          "location_status": "announced"
+        },
+        {
           "year": 2026,
           "ordinal": "47th",
           "location": "Aachen, Germany",
@@ -28270,6 +28410,16 @@
         "note": ""
       },
       "yearly_data": [
+        {
+          "year": 2028,
+          "location": "Rio de Janeiro, Brazil",
+          "location_status": "announced"
+        },
+        {
+          "year": 2027,
+          "location": "Seoul, Korea",
+          "location_status": "announced"
+        },
         {
           "year": 2026,
           "ordinal": "43rd",
@@ -30041,8 +30191,10 @@
           "ordinal": "34th",
           "location": "Riverside, California, USA",
           "main_track": {
-            "num_acc": 58
-          }
+            "num_acc": 58,
+            "num_sub": 248
+          },
+          "note": "Only full Research Papers count as acceptances. The submission proxy uses 248 reported Research Track submissions. The sources do not specify whether desk rejections or pre-review withdrawals were excluded."
         },
         {
           "year": 2025,
